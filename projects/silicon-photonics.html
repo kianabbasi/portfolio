@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Silicon photonic splitters and calibrated switching at 1550 nm: a Python simulation study with Meep, Tidy3D and GDS layouts.">
+  <meta name="theme-color" content="#101722">
+  <title>Silicon photonic switching | Kian Abbasi</title>
+<link rel="stylesheet" href="../styles.css?v=2">
+<style>
+.case-body .grid,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.2rem;margin:1.4rem 0}
+.stats div,aside{padding:1.2rem;border:1px solid var(--line);border-radius:.4rem}
+.stats strong{display:block;font-size:clamp(1.25rem,4vw,1.85rem);color:var(--teal)}
+.case-body{overflow-wrap:anywhere}
+.case-body img{display:block;width:100%;height:auto}
+.case-body nav{display:flex;flex-wrap:wrap;gap:1rem;margin:1.2rem 0}
+.case-body a{color:var(--teal);text-underline-offset:.2em}
+aside{margin-top:1.4rem;border-left:4px solid var(--teal)}
+figcaption{padding:1rem}
+</style></head><body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">KA</span> Kian Abbasi</a>
+      <nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-width">
+        
+<p class="eyebrow">Silicon photonics · Python · 1550 nm</p>
+<h1>Can a silicon switch keep its dark port dark?</h1>
+<p class="hero-description">A Mach–Zehnder switch steers light by interference. A heater can tune the phase, but it cannot make two unequal amplitudes cancel. Can a second coupling section and a passive delay help?</p>
+</div></header>
+<article class="wrap case-width case-body">
+<section><h2>One coupling section or two?</h2>
+<p>In this simulation study, the two-section design reduced leakage in the compact model. A separate mode calculation pushed it above the 1% limit. The conventional splitter failed its mesh check, and the composite design still needs independent 3D validation.</p>
+<p><a href="../assets/photonics/research_summary.pdf">One-page summary</a> · <a href="../assets/photonics/technical_report.pdf">Full report</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi">View source code</a></p>
+<figure class="evidence-figure"><a href="../assets/photonics/architecture.svg"><img src="../assets/photonics/architecture.png" alt="Conventional, composite and zero-delay splitters and a Mach–Zehnder interferometer"></a><figcaption>A uses one coupling section. B adds a second section and 200 nm of extra optical path geometry on one rail. B0 removes that delay.</figcaption></figure></section>
+
+<section>
+<h2>Compact model · A → B</h2>
+<p>4,096 paired scenarios, both switch states and 71 wavelengths from 1530 to 1565 nm. Each state’s command was calibrated per scenario at 1550 nm and then held fixed. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/research_protocol.md">Protocol</a> <small>C07</small></p>
+<div class="stats">
+<div>Maximum observed leakage<strong>7.420% → 0.429%</strong>of incident power · C08</div>
+<div>Minimum desired power<strong>92.580% → 99.569%</strong>of incident power · C09</div>
+<div>Joint passes<strong>1,828 → 4,096</strong>of 4,096 scenarios · C09</div>
+<div>Splitter area with leads<strong>1.000× → 1.441×</strong>relative to A, arms excluded · C10</div>
+</div>
+<figure class="evidence-figure">
+<a href="../assets/photonics/hero.png"><img loading="lazy" src="../assets/photonics/hero.png" alt="A and B power distributions and spectral envelopes. B reduces peak leakage while maintaining desired power. Open full image."></a>
+<figcaption>R1 · 4,096 paired compact simulations. Shading spans the 5th–95th percentiles of worse-state power at each wavelength, not confidence bounds. Passing requires ≤1% leakage and ≥80% desired power across every sampled wavelength and state. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/holdout/summary.json">Data</a> · C07–C09, C17</figcaption>
+</figure>
+<p>Maximum leakage fell by 6.991 percentage points, or 94.22% relative. The 95% paired bootstrap interval (93.67–94.31%) describes resampling only. Assumed uniform errors cannot establish wafer yield or continuous-band performance. <small>C07–C08</small></p>
+<aside><strong>Why the physical ranking is open:</strong> adjusting coupling rates using coarse vector modes pushed B to 1.23–1.25% peak leakage across three wavelengths, even at nominal dimensions. Both interface conventions broke the limit. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/mode_stress.json">Mode stress</a> · C12, C17</aside>
+</section>
+<section>
+<h2>Engineering decisions</h2>
+<nav aria-label="Study stages">
+<a href="../assets/photonics/modes.svg">Vector modes</a>
+<a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/lab3/report.md">Meep response</a>
+<a href="../assets/photonics/architecture.svg">Designs</a>
+<a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/research_protocol.md">Screen &amp; calibration</a>
+<a href="#quantum">Interference</a>
+<a href="#layout">Layout</a>
+</nav>
+<div class="grid">
+<article><h3>Include the curved approaches</h3>
+<p>The straight-section estimate was 12.6658 µm. For the bent 8.776228 µm candidate at 1550 nm, upper-input cross share rose from 49.9675% to 52.0313% at 16 → 20 pixels/µm. Both inputs <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/grid_diagnosis.md">failed the mesh check</a>: a 2.064 percentage point shift against a 0.25-point limit. Mesh convergence remains open. <small>C01–C04, C16</small></p></article>
+<article><h3>Keep track of phase</h3>
+<p>The <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/meep_mzi/report.md">forward cascade</a> omits repeated reflections. At 20 pixels/µm with ideal arms and held commands, the <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/reflection_bound/report.md">1550 nm leakage ceiling</a> for dark port 3 is 1.611% if only the right-return block is bounded by unity, or 0.235% assuming a passive splitter. These are conditional bounds, not predictions or reverse simulations. <small>C05</small></p></article>
+<article><h3>Isolate the passive delay</h3>
+<p>Removing B’s internal path difference unbalanced the splitter. Even a separately rebalanced zero-delay control reached 7.082% maximum leakage. This supports a phase contribution within the model. <a href="../assets/photonics/tradeoffs.svg">Controls</a> <small>C11</small></p></article>
+<article><h3>Limit the actuator</h3>
+<p>Restricting command range while changing arm loss and dispersion drove nominal peak leakage to 10.14% for A and 7.73% for B. Both failed this <a href="../assets/photonics/actuator.svg">hypothetical actuator test</a>. <small>C14.nom</small></p></article>
+</div>
+</section>
+<section id="quantum">
+<h2>Good routing can hide a phase error</h2>
+<p>Across R1, median band-minimum Hong–Ou–Mandel visibility rose from 0.9767 to 0.9989. Yet calibrated signed-bar conditional overlap fell from 0.9994 to 0.0480. Minimizing dark power does not set the relative phase required by a coherent gate. <small>C13</small></p>
+<figure class="evidence-figure">
+<a href="../assets/photonics/quantum.svg"><img loading="lazy" src="../assets/photonics/quantum.svg" alt="Predicted splitter coincidence and visibility, guided survival and switch overlap. Open full image."></a>
+<figcaption>Nominal and first perturbed example. Coincidences per injected pair and guided survival are distinct from conditional gate overlap. Preliminary compact predictions, not photon measurements. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/quantum.md">Definitions</a> · C13</figcaption>
+</figure>
+</section>
+<section id="layout">
+<h2>From geometry to a proposed test chip</h2>
+<figure class="evidence-figure">
+<a href="../assets/photonics/layout.svg"><img loading="lazy" src="../assets/photonics/layout.svg" alt="Readback of conceptual GDS with reference structures, splitters and switches. Open full image."></a>
+<figcaption>Original <a href="../assets/photonics/chip.gds">GDS</a> readback with enlarged vertical detail · <a href="../assets/photonics/ports.csv">Port map</a> · C10.mzi. The separate <a href="../assets/photonics/candidate.gds">candidate GDS</a> with matched A and exploratory B/B0 <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/layout_audit/report.md">passed the geometry audit</a>: 16 devices, 60 port faces and 15 µm minimum clearance between devices. No foundry signoff, fabrication or optical validation of this layout. C15</figcaption>
+</figure>
+<p><strong>Keep B for validation.</strong> Longer runtime and finer polygon sampling passed the <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/convergence/report.md">sensitivity checks</a> but did not resolve the mesh failure. Establish convergence and independently compare both designs’ complex responses before ranking devices. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/experimental_plan.md">Proposed experiments</a> <small>C06, C16</small></p>
+</section>
+
+<section><h2>Reproduce the study</h2>
+<p><a href="https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/docs">All documentation</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/src">Python source</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/runs">Solver archives</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/claim_evidence.csv">Claim ledger</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/archive/refs/heads/main.zip">Download project ZIP</a></p>
+<p>Kian Abbasi · Independent simulation study, R1. Coding agents assisted with implementation, analysis and reporting. No fabricated devices or experimental measurements.</p></section>
+<a class="text-link" href="../index.html#projects">← All projects</a></article></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>Kian Abbasi · Electrical Engineering</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+  </footer>
+</body></html>
