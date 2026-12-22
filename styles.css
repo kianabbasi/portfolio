@@ -65,19 +65,37 @@ nav a, .site-footer a { font-size: .95rem; font-weight: 550; text-decoration: no
 .section { padding-block: clamp(3.5rem, 6vw, 5.2rem); }
 #projects { padding-top: clamp(2.75rem, 4.5vw, 4.2rem); }
 .project-grid, .skill-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.55rem; margin-top: 2rem; }
-.card { text-decoration: none; display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: .9rem; box-shadow: 0 5px 20px #10273a06; }
-.card-image { width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: .85rem .85rem 0 0; background: #c1c8d2; }
+.card {
+  position: relative; display: flex; flex-direction: column; text-decoration: none;
+  background: white; border: 1px solid var(--accent, var(--line)); border-radius: .9rem;
+  box-shadow: var(--elevation, 0 5px 20px #10273a06);
+}
+.card h3 { color: var(--accent, var(--ink)); }
+.card-media { position: relative; aspect-ratio: 2; overflow: hidden; border-radius: .85rem .85rem 0 0; }
+.card-media > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card-media svg { pointer-events: none; }
+.card-media svg > * { opacity: 0; }
+.silicon-photonics::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(#98e4fc13 1px, transparent 1px),
+                    linear-gradient(90deg, #98e4fc13 1px, transparent 1px);
+  background-position: center;
+  background-size: 22px 22px;
+}
+.card-image { object-fit: cover; background: #c1c8d2; }
 .card-image.compass { object-fit: contain; background: #c2c9d3; }
 .schedulix { object-position: top; }
 .card-body { padding: clamp(1.2rem, 2vw, 1.6rem); flex: 1; display: flex; flex-direction: column; }
 .card-body .eyebrow { margin-bottom: .55rem; font-size: .74rem; }
 .card:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
-.card:hover { box-shadow: 0 12px 26px #10273a12; border-color: #8eafba; }
-.card:hover .text-link { text-decoration: underline; }
 .card-body > p:not(.eyebrow), .roles article > p:not(.eyebrow), .skill-grid p { color: var(--muted); margin-top: .8rem; text-wrap: pretty; }
 .text-link { display: inline-block; color: var(--teal); font-weight: 650; padding-top: 1rem; }
-.card .text-link { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; padding-top: 1.4rem; }
-.card .text-link span { font-size: 1.3rem; }
+.card .text-link { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-top: auto; padding-top: 1.4rem; }
+.card .text-link span {
+  display: grid; place-items: center; width: 2.1rem; aspect-ratio: 1;
+  border-radius: 50%; background: var(--accent, #e1f5f1); color: var(--arrow, var(--teal));
+  font-size: 1.25rem; line-height: 1;
+}
 .experience-band { background: #eaf1f4; }
 .experience { display: grid; grid-template-columns: .85fr 1.5fr; gap: 2rem; }
 .roles article + article { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid #c2d1db; }
@@ -195,7 +213,65 @@ thead { background: #eaf0f3; }
 
 @media (min-width: 641px) {
   .project-grid .card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
-  .card-image.silicon-photonics { width: 100%; height: 100%; object-fit: contain; background: #0d2d41; border-radius: .85rem 0 0 .85rem; }
+  .card-media.silicon-photonics { aspect-ratio: auto; border-radius: .85rem 0 0 .85rem; }
+  .silicon-photonics img { object-fit: contain; background: linear-gradient(90deg, #0a2135, #0e394c); }
   .card:first-child .card-body { justify-content: center; }
   .card:first-child .text-link { margin-top: 0; }
+}
+
+/* A single interaction per card, with the same visual cues for keyboard users. */
+.card:is(:focus-visible, :active) { --accent: #005d59; --arrow: white; --elevation: 0 14px 32px #092d4524; }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { --accent: #005d59; --arrow: white; --elevation: 0 14px 32px #092d4524; }
+}
+.home .site-header nav a {
+  background: linear-gradient(var(--mint),var(--mint)) left bottom / 0 2px no-repeat;
+}
+.home .site-header nav a:is(:hover, :focus-visible) { background-size: 100% 2px; text-decoration: none; }
+.home .secondary { border-color: #738fa3; }
+.home .secondary:is(:hover, :focus-visible) { color: var(--mint); border-color: var(--mint); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home .site-header nav a { transition: background-size .2s ease, color .2s ease; }
+  .card .text-link span { transition: transform .24s ease; }
+  .home .button, .card, .card h3 {
+    transition: transform .24s ease, box-shadow .24s ease, border-color .2s ease,
+                color .2s ease, background-color .2s ease;
+  }
+  .detail img { transition: transform .45s ease-out; }
+  .home .button:active, .card:active { transform: scale(.99); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .home .button:hover:not(:active) { transform: translateY(-2px); }
+  .card:hover:not(:active) { transform: translateY(-4px); }
+  /* Keep the lower edge clickable while the card rises. */
+  .card:hover::after { content: ""; position: absolute; inset: 100% 0 auto; height: 5px; }
+  .card:is(:hover, :focus-visible) .text-link span { transform: translateX(4px); }
+  .card:is(:hover, :focus-visible) .detail img { transform: scale(1.055); }
+  .card:is(:hover, :focus-visible) .trace path {
+    stroke-dasharray: 10 110;
+    filter: drop-shadow(0 0 6px #73ffea);
+    animation: transmit .95s ease-in-out;
+  }
+  .card:is(:hover, :focus-visible) :is(.radiation, .symbols) > * {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: highlight .62s ease-out var(--delay, 0s);
+  }
+  .card svg > :nth-child(2) { --delay: .12s; }
+  .card svg > :nth-child(3) { --delay: .24s; }
+  .card svg > :nth-child(4) { --delay: .36s; }
+}
+@keyframes transmit {
+  0% { stroke-dashoffset: 10; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes highlight {
+  0% { transform: scale(.68); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .card, .home .card *, .home .button, .home nav a { transition: none; animation: none; }
 }

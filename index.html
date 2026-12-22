@@ -16,9 +16,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081827">
   <title>Kian Abbasi | Electrical Engineering Portfolio</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
-<body id="top">
+<body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -51,49 +51,74 @@
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected work</h2>
       <div class="project-grid">
-        <a class="card" href="./projects/silicon-photonics.html" aria-labelledby="silicon-photonics-title">
-          <img class="card-image silicon-photonics" src="./assets/switch.svg" alt="" loading="lazy" width="600" height="300">
+        <a class="card" href="./projects/silicon-photonics.html">
+          <div class="card-media silicon-photonics" aria-hidden="true">
+            <img class="card-image" src="./assets/switch.svg" alt="" loading="lazy" width="600" height="300">
+            <svg class="trace" viewBox="0 0 600 300" fill="none" stroke="white" stroke-width="6" stroke-linecap="round">
+              <path pathLength="100" d="M-5 86H28C71 86 55 142 112 142H169C218 142 212 77 265 77H335C388 77 382 142 431 142H488C545 142 529 86 572 86H605"/>
+              <path pathLength="100" d="M-5 214H28C71 214 55 158 112 158H169C218 158 212 223 265 223H335C388 223 382 158 431 158H488C545 158 529 214 572 214H605"/>
+            </svg>
+          </div>
           <div class="card-body">
             <p class="eyebrow">Silicon photonics</p>
             <h3 id="silicon-photonics-title">Mach–Zehnder switch</h3>
             <p>Across 4,096 simulated scenarios, a two-section splitter cut peak leakage from 7.42% to 0.43% in a compact model. A second model put leakage above the 1% target.</p>
-            <span class="text-link" aria-hidden="true">Explore the study <span>→</span></span>
+            <span class="text-link">Explore the study <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="card" href="./projects/qset.html" aria-labelledby="qset-title">
-          <img class="card-image qset" src="./assets/patch.svg" alt="" loading="lazy" width="600" height="300">
+        <a class="card" href="./projects/qset.html">
+          <div class="card-media" aria-hidden="true">
+            <img class="card-image" src="./assets/patch.svg" alt="" loading="lazy" width="600" height="300">
+            <svg class="radiation" viewBox="0 0 600 300" fill="none" stroke="#bbfaff" stroke-width="3">
+              <ellipse cx="300" cy="111" rx="78" ry="23"/>
+              <ellipse cx="300" cy="82" rx="115" ry="32"/>
+              <ellipse cx="300" cy="55" rx="150" ry="41"/>
+            </svg>
+          </div>
           <div class="card-body">
             <p class="eyebrow">QSET · RF design</p>
             <h3 id="qset-title">CubeSat S-band antenna</h3>
             <p>I tuned a patch antenna in MATLAB. Its simulated axial ratio met the 3 dB target at 2.425 GHz but exceeded it at both band edges.</p>
-            <span class="text-link" aria-hidden="true">Inspect the antenna results <span>→</span></span>
+            <span class="text-link">Inspect the antenna results <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="card" href="./projects/compass.html" aria-labelledby="compass-title">
-          <img class="card-image compass" src="./assets/compass-cad.webp" alt="" loading="lazy" width="1210" height="775">
+        <a class="card" href="./projects/compass.html">
+          <div class="card-media detail">
+            <img class="card-image compass" src="./assets/compass-cad.webp" alt="" loading="lazy" width="1210" height="775">
+          </div>
           <div class="card-body">
             <p class="eyebrow">NSERC USRA · Optical sensing</p>
             <h3 id="compass-title">Skylight polarization compass</h3>
             <p>I designed a rotating-polarizer camera, collected sky images and built a Python model to estimate the Sun’s direction.</p>
-            <span class="text-link" aria-hidden="true">See the camera design <span>→</span></span>
+            <span class="text-link">See the camera design <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="card" href="./projects/simulator.html" aria-labelledby="simulator-title">
-          <img class="card-image simulator" src="./assets/iq.svg" alt="" loading="lazy" width="600" height="300">
+        <a class="card" href="./projects/simulator.html">
+          <div class="card-media" aria-hidden="true">
+            <img class="card-image" src="./assets/iq.svg" alt="" loading="lazy" width="600" height="300">
+            <svg class="symbols" viewBox="0 0 600 300" fill="none" stroke="#9cfff0" stroke-width="3">
+              <circle cx="221" cy="71" r="38"/>
+              <circle cx="379" cy="71" r="38"/>
+              <circle cx="379" cy="229" r="38"/>
+              <circle cx="221" cy="229" r="38"/>
+            </svg>
+          </div>
           <div class="card-body">
             <p class="eyebrow">Communications · DSP</p>
             <h3 id="simulator-title">Digital link simulator</h3>
             <p>I implemented QPSK and 16-QAM in Python, then compared simulated bit error rates with theory to check the receiver and noise model.</p>
-            <span class="text-link" aria-hidden="true">Follow the signal chain <span>→</span></span>
+            <span class="text-link">Follow the signal chain <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="card" href="./projects/schedulix.html" aria-labelledby="schedulix-title">
-          <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" alt="" loading="lazy" width="2000" height="1222">
+        <a class="card" href="./projects/schedulix.html">
+          <div class="card-media detail">
+            <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" alt="" loading="lazy" width="2000" height="1222">
+          </div>
           <div class="card-body">
             <p class="eyebrow">Software · Project controls</p>
             <h3 id="schedulix-title">Schedulix</h3>
             <p>I co-developed a web app that traces milestone delays through dependencies in Primavera P6 and Microsoft Project schedules.</p>
-            <span class="text-link" aria-hidden="true">View the application <span>→</span></span>
+            <span class="text-link">View the application <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </div>

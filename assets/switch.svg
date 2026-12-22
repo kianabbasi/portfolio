@@ -2,9 +2,8 @@
 <defs>
 <linearGradient id="sea"><stop stop-color="#0a2135"/><stop offset="1" stop-color="#0e394c"/></linearGradient>
 <linearGradient id="light"><stop stop-color="#34dad2"/><stop offset=".45" stop-color="#aeffec"/><stop offset="1" stop-color="#4a99ff"/></linearGradient>
-<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#98e4fc" stroke-opacity=".16" fill="none"/></pattern>
 <filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
-</defs><rect width="600" height="300" fill="url(#sea)"/><rect width="600" height="300" fill="url(#grid)"/><g fill="none" stroke-linecap="round">
+</defs><rect width="600" height="300" fill="url(#sea)"/><g fill="none" stroke-linecap="round">
 <path id="rails" d="M-5 86H28C71 86 55 142 112 142H169C218 142 212 77 265 77H335C388 77 382 142 431 142H488C545 142 529 86 572 86H605M-5 214H28C71 214 55 158 112 158H169C218 158 212 223 265 223H335C388 223 382 158 431 158H488C545 158 529 214 572 214H605" stroke="url(#light)" stroke-width="14" opacity=".6" filter="url(#halo)"/>
 <use href="#rails" stroke-width="5" style="filter:none"/>
 <path d="M-5 86H28C71 86 55 142 112 142H169C218 142 212 77 265 77H335C388 77 382 142 431 142H488C545 142 529 86 572 86H605M-5 214H28C71 214 55 158 112 158H169C218 158 212 223 265 223H335C388 223 382 158 431 158H488C545 158 529 214 572 214H605" stroke="url(#light)" stroke-width="4"/>
