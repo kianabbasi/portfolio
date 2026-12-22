@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<defs>
+<linearGradient id="sea"><stop stop-color="#0a2135"/><stop offset="1" stop-color="#0e394c"/></linearGradient>
+<linearGradient id="light"><stop stop-color="#34dad2"/><stop offset=".45" stop-color="#aeffec"/><stop offset="1" stop-color="#4a99ff"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#98e4fc" stroke-opacity=".16" fill="none"/></pattern>
+<filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs><rect width="600" height="300" fill="url(#sea)"/><rect width="600" height="300" fill="url(#grid)"/><defs><linearGradient id="copper" x2="1" y2="1"><stop stop-color="#ffcb92"/><stop offset=".6" stop-color="#cb7540"/><stop offset="1" stop-color="#ffa26a"/></linearGradient></defs>
+<g transform="matrix(.92 .36 -.85 .43 291 45)" stroke-linejoin="round">
+<path d="M0 0H264V264H0Z" fill="#18495b" stroke="#68a9c2" stroke-width="3" transform="translate(12 13)"/>
+<path d="M0 0H264V264H0Z" fill="#05665f" stroke="#71e2c1" stroke-width="2"/>
+<path d="M65 29H235V199L199 235H29V65Z" fill="url(#copper)" stroke="#ffe0a7" stroke-width="3"/>
+<g fill="#143244" stroke="#ffda99" stroke-width="4"><circle cx="14" cy="14" r="6"/><circle cx="250" cy="14" r="6"/><circle cx="14" cy="250" r="6"/><circle cx="250" cy="250" r="6"/><circle cx="132" cy="176" r="8"/></g></g>
+<g fill="none" stroke="#a0e9ff" opacity=".7"><path d="M300 175V5" stroke-dasharray="5 5"/><ellipse cx="300" cy="82" rx="115" ry="32"/><ellipse cx="300" cy="55" rx="150" ry="41" opacity=".6"/><ellipse cx="300" cy="111" rx="78" ry="23"/></g>
+</svg>
