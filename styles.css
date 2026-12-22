@@ -185,3 +185,17 @@ thead { background: #eaf0f3; }
   .nav-contact::after { content: none; }
   .button { font-size: .9rem; padding-inline: .85rem; }
 }
+
+
+/* Original internship page */
+.mark { display: grid; place-items: center; width: 2.3rem; aspect-ratio: 1; border: 1px solid #547d79; color: var(--mint); font: 700 .82rem var(--mono); }
+.contributions { max-width: 70ch; padding-left: 1.35rem; color: var(--muted); }
+.contributions li + li { margin-top: .6rem; }
+.case-body > .text-link { margin-top: 2.5rem; }
+
+@media (min-width: 641px) {
+  .project-grid .card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
+  .card-image.silicon-photonics { width: 100%; height: 100%; object-fit: contain; background: #0d2d41; border-radius: .85rem 0 0 .85rem; }
+  .card:first-child .card-body { justify-content: center; }
+  .card:first-child .text-link { margin-top: 0; }
+}
