@@ -45,13 +45,41 @@ nav a, .site-footer a { font-size: .95rem; font-weight: 550; text-decoration: no
 .nav-contact::after { content: " \2198"; }
 
 .hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero::after {
-  content: ""; position: absolute; inset: 0 0 0 max(45%, calc(50% - 65px)); z-index: -1;
-  background: url("assets/signal.svg") left center / 113% auto no-repeat,
-    radial-gradient(ellipse at 67% 50%, #103755, transparent 69%);
+.signal-display {
+  position: absolute; inset: 0 0 0 52%;
+  background: radial-gradient(ellipse at center, #113856, transparent 70%);
+}
+.signal-display canvas {
+  display: block; width: 100%; height: calc(100% - 75px);
+  background: url("assets/signal.svg") center / cover no-repeat;
+}
+.signal-display.ready canvas { background: none; }
+.display-controls:not([hidden]) {
+  display: flex; align-items: center; gap: .18rem;
+  width: max-content; margin: 0 auto; padding: .23rem;
+  border: 1px solid #38566a; border-radius: 2rem; background: #091e2f;
+}
+.display-controls button {
+  appearance: none; border: 0; background: transparent; color: #c4d8e8;
+  font: 680 .82rem/1 var(--display); padding: 0 .9rem; min-height: 38px;
+  border-radius: 2rem; cursor: pointer;
+}
+.display-controls button:hover { background: #18394c; color: white; }
+.display-controls button[aria-pressed="true"] { color: #06232c; background: var(--mint); }
+.display-controls button:focus-visible { outline: 3px solid #ffbd73; outline-offset: 2px; }
+.display-controls .playback { display: grid; place-items: center; width: 38px; padding: 0; }
+.playback:not(.paused) .play-icon, .playback.paused .pause-icon { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: name-in .7s cubic-bezier(.22,.8,.24,1) both; }
+  .hero-focus { animation: name-in .65s .09s cubic-bezier(.22,.8,.24,1) both; }
+  .display-controls button { transition: color .18s ease, background-color .18s ease; }
+}
+@keyframes name-in {
+  from { transform: translateY(10px); opacity: .45; color: var(--mint); }
+  to { transform: none; opacity: 1; color: #f6fafc; }
 }
 .hero-inner { padding-block: clamp(4.2rem, 6.5vw, 6.1rem); }
-.hero-inner > div { width: 54%; }
+.hero-inner > div { width: 50%; }
 .eyebrow { margin-bottom: .8rem; color: var(--teal); font: 700 .755rem/1.55 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
 .hero .eyebrow, .case-hero .eyebrow { color: var(--mint); }
 .hero-focus { font: 580 clamp(1.25rem, 2.24vw, 1.98rem)/1.35 var(--display); margin-top: .9rem; letter-spacing: -.03em; }
@@ -163,13 +191,15 @@ thead { background: #eaf0f3; }
 .iq-point span { position: absolute; left: 1.15rem; top: 50%; transform: translateY(-50%); }
 
 
-@media (min-width: 1700px) {
-  .hero::after { left: 48%; background-size: 112% 100%, auto; }
+@media (min-width: 1500px) {
+  .signal-display { right: calc(50% - 740px); }
+  .signal-display canvas { mask-image: linear-gradient(to right, black 84%, transparent); }
 }
 @media (max-width: 1020px) {
   .project-grid, .skill-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .hero-inner > div { width: 60%; }
-  .hero::after { left: 52%; background-size: 133% auto, auto; }
+  .hero-inner > div { width: 54%; }
+  .signal-display { left: 56%; }
+  .display-controls button { font-size: .77rem; padding-inline: .65rem; }
   .diagram { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
@@ -177,7 +207,9 @@ thead { background: #eaf0f3; }
   .header-inner { gap: .5rem; }
   .hero-inner > div { width: 100%; }
   .hero-inner { padding-block: 3.3rem 0; }
-  .hero::after { position: relative; display: block; inset: auto; height: clamp(150px, 41vw, 245px); margin-block: .5rem; background-size: 105% auto, auto; background-position: center; }
+  .signal-display { position: relative; inset: auto; margin: .25rem 0 1.65rem; }
+  .signal-display canvas { height: clamp(185px, 56vw, 290px); }
+  .display-controls button { min-height: 42px; }
   .hero-focus { font-size: clamp(1.18rem,4.8vw,1.65rem); }
   .hero h1 { font-size: clamp(2.8rem,13.5vw,4.8rem); }
   .experience { grid-template-columns: 1fr; }
@@ -199,6 +231,7 @@ thead { background: #eaf0f3; }
   .case-hero h1 { font-size: clamp(2rem,8vw,3rem); }
 }
 @media (max-width: 380px) {
+  .display-controls button { padding-inline: .45rem; }
   .wrap { width: calc(100% - 2rem); }
   .nav-contact::after { content: none; }
   .button { font-size: .9rem; padding-inline: .85rem; }

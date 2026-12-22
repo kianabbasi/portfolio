@@ -16,7 +16,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081827">
   <title>Kian Abbasi | Electrical Engineering Portfolio</title>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
+  <script src="./hero.js" defer></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +45,20 @@
             <a class="button" href="#projects">View my work <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="mailto:22QV34@queensu.ca">Email me <span aria-hidden="true">↗</span></a>
           </div>
+        </div>
+      </div>
+      <div class="signal-display">
+        <canvas aria-hidden="true"></canvas>
+        <div class="display-controls" role="group" aria-label="Engineering illustrations" hidden>
+          <button type="button" data-scene="light" aria-pressed="true">Light waves</button>
+          <button type="button" data-scene="rf" aria-pressed="false">RF pattern</button>
+          <button type="button" data-scene="qam" aria-pressed="false">16-QAM</button>
+          <button type="button" class="playback" aria-label="Pause animation">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path class="pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/>
+              <path class="play-icon" d="M5 3l12 7-12 7z"/>
+            </svg>
+          </button>
         </div>
       </div>
     </section>
