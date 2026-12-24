@@ -11,12 +11,14 @@
   <meta property="og:description" content="A Mach–Zehnder interferometer directs light by interference. This study tests whether a passive delay between two coupling sections can keep unwanted light below 1% as wavelength and device dimensions vary.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/silicon-photonics.html">
-  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
-  <meta property="og:image:alt" content="Kian Abbasi · Electrical engineering, photonics, RF and signal processing">
+  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/photonics/silicon-delay.webp">
+  <meta property="og:image:alt" content="CAD rendering of the silicon waveguides in the two-section splitter">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081827">
   <title>Silicon photonic switching | Kian Abbasi</title>
-<link rel="stylesheet" href="../styles.css?v=3">
+  <link rel="stylesheet" href="../styles.css?v=6">
+  <link rel="stylesheet" href="../photonics.css">
+  <script src="../photonics.js" defer></script>
 </head><body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -27,22 +29,91 @@
   </header>
   <main id="main">
     <header class="case-hero">
-      <div class="wrap case-width">
-
-<p class="eyebrow">Silicon photonics · Simulation study</p>
-        <h1>Can a silicon switch keep its dark port dark?</h1>
-        <p class="hero-description">A Mach–Zehnder interferometer directs light by interference. This study tests whether a passive delay between two coupling sections can keep unwanted light below 1% as wavelength and device dimensions vary.</p>
-        <div class="actions"><a class="button" href="../assets/photonics/research_summary.pdf">One-page summary ↗</a><a class="button secondary" href="https://github.com/kianabbasi/silicon-photonics-mzi">View source code ↗</a></div>
-</div></header>
+      <div class="wrap intro">
+        <div>
+          <p class="eyebrow">Silicon photonics · 1550 nm</p>
+          <h1>Mach–Zehnder<br>optical switch</h1>
+          <p class="hero-description">I compared two silicon splitters across 4,096 simulated scenarios. Adding a second coupling section and a short delay cut peak leakage from 7.42% to 0.43% in the compact model. A vector-mode check pushed it above the 1% target.</p>
+          <div class="actions">
+            <a class="button" href="#design">Explore the design ↓</a>
+            <a class="button secondary" href="https://github.com/kianabbasi/silicon-photonics-mzi">View source code ↗</a>
+          </div>
+        </div>
+        <figure>
+          <a href="../assets/photonics/silicon-delay.webp"><img src="../assets/photonics/silicon-delay.webp" width="1350" height="840" alt="Oblique CAD view of design B. The upper rail takes a longer path between the two coupling sections."></a>
+          <figcaption>Design B · CAD render from GDS</figcaption>
+        </figure>
+      </div>
+    </header>
+    <nav class="section-links" aria-label="Study sections">
+      <div class="wrap">
+        <a href="#design">Design</a><a href="#results">Results</a><a href="#checks">Verification</a><a href="#quantum">Interference</a><a href="#layout">Chip layout</a>
+        <a href="../assets/photonics/research_summary.pdf">One-page summary ↗</a>
+      </div>
+    </nav>
 <article class="wrap case-width case-body">
-<section><h2>One coupling section or two?</h2>
+<section id="design">
+<p class="eyebrow">Device geometry</p>
+<h2>One coupling section or two?</h2>
 <p>The switch splits light between two paths, changes their relative phase and recombines them. If the amplitudes differ, some light escapes through the port that should be dark.</p>
+<div class="viewer">
+  <div class="choices" role="group" aria-label="Select a splitter design" hidden>
+    <button type="button" data-design="a" aria-pressed="false">A · Single</button>
+    <button type="button" data-design="b" aria-pressed="true">B · Dual</button>
+    <button type="button" data-design="b0" aria-pressed="false">B0 · No delay</button>
+  </div>
+  <div class="device">
+    <a class="closeup" href="../assets/photonics/silicon-b.webp">
+      <img src="../assets/photonics/silicon-b.webp" width="1350" height="840" alt="Design B silicon rails diverge between coupling sections.">
+      <span>3D detail ↗</span>
+    </a>
+    <div class="specs" aria-live="polite" aria-atomic="true">
+      <h3>Two sections with a delay</h3>
+      <p>The upper rail travels an extra 200 nm. The added phase changes how light recombines in the second coupling section.</p>
+      <dl>
+        <div><dt>Edge gap</dt><dd>140 nm</dd></div>
+        <div><dt>Coupling lengths</dt><dd>4 + 10 µm</dd></div>
+        <div><dt>Extra path</dt><dd>200 nm</dd></div>
+        <div><dt>Total span</dt><dd>72 µm</dd></div>
+      </dl>
+    </div>
+  </div>
+  <a class="plan" href="../assets/photonics/plan-b.svg">
+    <span>Top view ↗</span><span class="scale">10 µm</span>
+    <img src="../assets/photonics/plan-b.svg" width="780" height="100" alt="Design B silicon mask with two coupling sections, drawn to scale.">
+  </a>
+</div>
+<p class="note">These CAD views use the silicon polygons from <a href="../assets/photonics/chip.gds">GDS layer 1/0</a>. The renders show the 450 nm wide strips at the modeled 220 nm thickness, with the oxide hidden and illustrative lighting. The top views share one scale. <a href="../assets/photonics/silicon-coupling.webp">Inspect the 140 nm gap ↗</a></p>
+<details>
+<summary>Compare the three splitters and the full interferometer</summary>
 <p><a href="../assets/photonics/technical_report.pdf">Read the full technical report (PDF)</a></p>
-<figure class="evidence-figure"><a href="../assets/photonics/architecture.svg"><img loading="lazy" src="../assets/photonics/architecture.png" alt="Conventional, composite and zero-delay splitters and a Mach–Zehnder interferometer" width="3600" height="2232"></a><figcaption>Design A uses one coupling section. Design B adds a second section and 200 nm of extra waveguide on one rail. B0 removes that delay.</figcaption></figure></section>
+<figure class="evidence-figure"><a href="../assets/photonics/architecture.svg"><img loading="lazy" src="../assets/photonics/architecture.png" alt="Conventional, composite and zero-delay splitters and a Mach–Zehnder interferometer" width="3600" height="2232"></a><figcaption>Design A uses one coupling section. Design B adds a second section and 200 nm of extra waveguide on one rail. B0 removes that delay.</figcaption></figure>
+</details></section>
 
-<section>
+<section id="results">
+<p class="eyebrow">Compact model</p>
 <h2>How much leakage did the model predict?</h2>
 <p>The compact model compared A and B under the same 4,096 sets of dimensional variations. Each switch state was calibrated at 1550 nm and held at that setting across 71 wavelengths from 1530 to 1565 nm. The figures below show A first and B second. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/research_protocol.md">Protocol</a></p>
+<div class="spectrum" hidden>
+  <div class="readings">
+    <label for="wavelength">Wavelength<strong id="nm">1550 nm</strong></label>
+    <div> A · Single<strong id="single"></strong></div>
+    <div> B · Two sections<strong id="double"></strong></div>
+  </div>
+  <div class="plot">
+    <span class="top-tick">8%</span><span class="mid-tick">4%</span><span class="limit">1%</span>
+    <svg viewBox="0 0 700 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H700M0 60H700M0 120H700M0 180H700M0 240H700" stroke="#35546a"/>
+      <path d="M0 210H700" stroke="#fcd28f" stroke-dasharray="5 5"/>
+      <polyline id="curve-a" stroke="#8fbaff"/>
+      <polyline id="curve-b" stroke="#65f4d2"/>
+    </svg>
+    <div class="guide"><i></i><i></i></div>
+    <input id="wavelength" type="range" min="1530" max="1565" step="0.5" value="1550" aria-describedby="curve-caption">
+  </div>
+  <div class="axis"><span>1530 nm</span><span>1565 nm</span></div>
+  <p id="curve-caption">Drag the marker to compare maximum leakage at each wavelength across both switch states and all scenarios. The dashed line marks the 1% limit. <a href="../assets/photonics/peak-leakage.csv" download>Download data</a></p>
+</div>
 <div class="stats">
 <div>Maximum simulated leakage<strong>7.420% → 0.429%</strong>of incident power</div>
 <div>Minimum desired power<strong>92.580% → 99.569%</strong>of incident power</div>
@@ -56,7 +127,8 @@
 <p>Maximum leakage fell by 6.991 percentage points, or 94.22% relative. The 95% paired bootstrap interval (93.67–94.31%) describes resampling only. Assumed uniform errors cannot establish wafer yield or continuous-band performance.</p>
 <aside><strong>Why the design needs further testing</strong> Adjusting coupling rates using coarse vector modes pushed B to 1.23–1.25% peak leakage across three wavelengths, even at nominal dimensions. Both interface conventions broke the limit. <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/mode_stress.json">Mode stress</a></aside>
 </section>
-<section>
+<section id="checks">
+<p class="eyebrow">Verification</p>
 <h2>Engineering decisions</h2>
 <nav aria-label="Study stages">
 <a href="../assets/photonics/modes.svg">Vector modes</a>
@@ -87,6 +159,17 @@
 </section>
 <section id="layout">
 <h2>From geometry to a proposed test chip</h2>
+<p>Two copies of each splitter connect through a pair of 100 µm arms. In the full layout, the three interferometers sit alongside straight waveguides and standalone couplers for comparison.</p>
+<div class="mask">
+  <a href="../assets/photonics/mask.svg"><img loading="lazy" src="../assets/photonics/mask.svg" width="2600" height="3080" alt="True-scale plan of the 16 silicon structures. Three long interferometers occupy the upper rows, with coupler sweeps and straight controls below."></a>
+  <div>
+    <h3>Silicon mask</h3>
+    <p>The full chip view preserves the relative dimensions of the waveguides and the spaces between devices. Open the vector file to zoom in on individual rails.</p>
+    <a href="../assets/photonics/mask.svg">Open the full mask ↗</a>
+    <a href="../assets/photonics/chip.gds" download>Download GDS ↓</a>
+    <a href="../assets/photonics/ports.csv" download>Download port map ↓</a>
+  </div>
+</div>
 <figure class="evidence-figure">
 <a href="../assets/photonics/layout.svg"><img loading="lazy" src="../assets/photonics/layout.svg" alt="Readback of conceptual GDS with reference structures, splitters and switches. Open full image." width="720" height="518"></a>
 <figcaption>Original <a href="../assets/photonics/chip.gds">GDS</a> readback with enlarged vertical detail · <a href="../assets/photonics/ports.csv">Port map</a>. The separate <a href="../assets/photonics/candidate.gds">candidate GDS</a> with matched A and exploratory B/B0 <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/results/layout_audit/report.md">passed the geometry audit</a>: 16 devices, 60 port faces and 15 µm minimum clearance between devices. No foundry signoff, fabrication or optical validation of this layout.</figcaption>
@@ -95,6 +178,7 @@
 </section>
 
 <section><h2>Reproduce the study</h2>
+<div class="actions"><a class="button" href="../assets/photonics/technical_report.pdf">Full report (PDF) ↗</a><a class="button" href="../assets/photonics/research_summary.pdf">One-page summary ↗</a></div>
 <p><a href="https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/docs">All documentation</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/src">Python source</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/runs">Solver archives</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/blob/main/docs/claim_evidence.csv">Evidence for each result</a> · <a href="https://github.com/kianabbasi/silicon-photonics-mzi/archive/refs/heads/main.zip">Download project ZIP</a></p>
 <p>Kian Abbasi · Independent simulation study, R1. Coding agents assisted with implementation, analysis and reporting. No fabricated devices or experimental measurements.</p></section>
 <nav class="case-end" aria-label="More work">
