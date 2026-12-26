@@ -11,14 +11,14 @@
   <meta property="og:description" content="A Mach–Zehnder interferometer directs light by interference. This study tests whether a passive delay between two coupling sections can keep unwanted light below 1% as wavelength and device dimensions vary.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/silicon-photonics.html">
-  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/photonics/silicon-delay.webp">
-  <meta property="og:image:alt" content="CAD rendering of the silicon waveguides in the two-section splitter">
+  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/photonics/klayout-ports.png">
+  <meta property="og:image:alt" content="KLayout view of the switch and splitter inputs with port labels and coupling lengths">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081827">
   <title>Silicon photonic switching | Kian Abbasi</title>
-  <link rel="stylesheet" href="../styles.css?v=6">
-  <link rel="stylesheet" href="../photonics.css">
-  <script src="../photonics.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=7">
+  <link rel="stylesheet" href="../photonics.css?v=2">
+  <script src="../photonics.js?v=2" defer></script>
 </head><body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -40,8 +40,8 @@
           </div>
         </div>
         <figure>
-          <a href="../assets/photonics/silicon-delay.webp"><img src="../assets/photonics/silicon-delay.webp" width="1350" height="840" alt="Oblique CAD view of design B. The upper rail takes a longer path between the two coupling sections."></a>
-          <figcaption>Design B · CAD render from GDS</figcaption>
+          <a href="../assets/photonics/klayout-ports.png"><img src="../assets/photonics/klayout-ports.png" width="1920" height="1140" alt="KLayout view of the MZI_B and DC_B input ports. Rulers mark the 4 µm and 10 µm coupling sections."></a>
+          <figcaption>KLayout · chip.gds · Design B</figcaption>
         </figure>
       </div>
     </header>
@@ -63,10 +63,15 @@
     <button type="button" data-design="b0" aria-pressed="false">B0 · No delay</button>
   </div>
   <div class="device">
-    <a class="closeup" href="../assets/photonics/silicon-b.webp">
-      <img src="../assets/photonics/silicon-b.webp" width="1350" height="840" alt="Design B silicon rails diverge between coupling sections.">
-      <span>3D detail ↗</span>
-    </a>
+    <div class="cad">
+      <div class="cad-bar"><span id="cell-name">DC_B · 1/0</span>
+        <button type="button" id="gap-toggle" aria-controls="cad-image" hidden>Inspect gap</button>
+      </div>
+      <a class="closeup" href="../assets/photonics/klayout-b.png">
+        <img id="cad-image" src="../assets/photonics/klayout-b.png" width="1600" height="900" alt="Design B in KLayout. The upper rail takes a longer route between the 4 µm and 10 µm sections.">
+        <span>Open KLayout image ↗</span>
+      </a>
+    </div>
     <div class="specs" aria-live="polite" aria-atomic="true">
       <h3>Two sections with a delay</h3>
       <p>The upper rail travels an extra 200 nm. The added phase changes how light recombines in the second coupling section.</p>
@@ -79,11 +84,11 @@
     </div>
   </div>
   <a class="plan" href="../assets/photonics/plan-b.svg">
-    <span>Top view ↗</span><span class="scale">10 µm</span>
+    <span>Full splitter ↗</span><span class="scale">10 µm</span>
     <img src="../assets/photonics/plan-b.svg" width="780" height="100" alt="Design B silicon mask with two coupling sections, drawn to scale.">
   </a>
 </div>
-<p class="note">These CAD views use the silicon polygons from <a href="../assets/photonics/chip.gds">GDS layer 1/0</a>. The renders show the 450 nm wide strips at the modeled 220 nm thickness, with the oxide hidden and illustrative lighting. The top views share one scale. <a href="../assets/photonics/silicon-coupling.webp">Inspect the 140 nm gap ↗</a></p>
+<p class="note">KLayout shows the silicon waveguides on layer 1/0 of <a href="../assets/photonics/chip.gds">chip.gds</a>. The gold rulers mark dimensions in the layout. The full splitter plans share the same scale.</p>
 <details>
 <summary>Compare the three splitters and the full interferometer</summary>
 <p><a href="../assets/photonics/technical_report.pdf">Read the full technical report (PDF)</a></p>
@@ -161,11 +166,12 @@
 <h2>From geometry to a proposed test chip</h2>
 <p>Two copies of each splitter connect through a pair of 100 µm arms. In the full layout, the three interferometers sit alongside straight waveguides and standalone couplers for comparison.</p>
 <div class="mask">
-  <a href="../assets/photonics/mask.svg"><img loading="lazy" src="../assets/photonics/mask.svg" width="2600" height="3080" alt="True-scale plan of the 16 silicon structures. Three long interferometers occupy the upper rows, with coupler sweeps and straight controls below."></a>
+  <a href="../assets/photonics/klayout-chip.png"><img loading="lazy" src="../assets/photonics/klayout-chip.png" width="2700" height="2376" alt="KLayout export of the CHIP cell with 16 structures and their port labels. Three long interferometers occupy the upper rows."></a>
   <div>
-    <h3>Silicon mask</h3>
-    <p>The full chip view preserves the relative dimensions of the waveguides and the spaces between devices. Open the vector file to zoom in on individual rails.</p>
-    <a href="../assets/photonics/mask.svg">Open the full mask ↗</a>
+    <h3>Full chip in KLayout</h3>
+    <p>The CHIP cell contains 16 devices and 60 ports. Teal traces show the silicon on layer 1/0. Blue labels identify each port on layer 11/0.</p>
+    <a href="../assets/photonics/klayout-chip.png">View full-resolution layout ↗</a>
+    <a href="../assets/photonics/mask.svg">Open silicon mask only ↗</a>
     <a href="../assets/photonics/chip.gds" download>Download GDS ↓</a>
     <a href="../assets/photonics/ports.csv" download>Download port map ↓</a>
   </div>

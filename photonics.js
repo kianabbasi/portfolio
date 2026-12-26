@@ -37,13 +37,31 @@
     }
   }
 
+  const gapToggle = document.querySelector("#gap-toggle");
+  let key = "b";
+  let inspectGap = false;
+  function updateCAD() {
+    const design = designs[key];
+    const label = "DC_" + key.toUpperCase();
+    document.querySelector("#cell-name").textContent = label + " · 1/0";
+    gapToggle.textContent = inspectGap ? "View coupler" : "Inspect gap";
+    const alt = inspectGap
+      ? label + " in KLayout. The two 450 nm waveguides have a " + design.dimensions[0] + " gap."
+      : design.view;
+    showImage(closeup, "klayout-" + (inspectGap ? "gap-" : "") + key + ".png", alt);
+  }
+  gapToggle.addEventListener("click", () => {
+    inspectGap = !inspectGap;
+    updateCAD();
+  });
+  gapToggle.hidden = false;
   const buttons = choices.querySelectorAll("button");
   buttons.forEach(button => button.addEventListener("click", () => {
     if (button.getAttribute("aria-pressed") === "true") return;
-    const key = button.dataset.design;
+    key = button.dataset.design;
     const design = designs[key];
     buttons.forEach(item => item.setAttribute("aria-pressed", item === button));
-    showImage(closeup, "silicon-" + key + ".webp", design.view);
+    updateCAD();
     showImage(plan, "plan-" + key + ".svg", design.mask);
     specs.querySelector("h3").textContent = design.title;
     specs.querySelector("p").textContent = design.description;

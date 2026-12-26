@@ -103,7 +103,9 @@ nav a, .site-footer a { font-size: .95rem; font-weight: 550; text-decoration: no
 .card-media > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .card-media svg { pointer-events: none; }
 .card-media svg > * { opacity: 0; }
-.silicon-photonics .silicon-preview { object-fit: cover; }
+.card-media.silicon-photonics { background: #091929; }
+.silicon-photonics img { object-fit: contain; background: #091929; }
+.silicon-preview { width: 100%; height: 100%; }
 .silicon-photonics .card-image { opacity: 0; }
 .card-image { object-fit: cover; background: #c1c8d2; }
 .card-image.compass { object-fit: contain; background: #c2c9d3; }
@@ -242,7 +244,6 @@ thead { background: #eaf0f3; }
 @media (min-width: 641px) {
   .project-grid .card:first-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; }
   .card-media.silicon-photonics { aspect-ratio: auto; border-radius: .85rem 0 0 .85rem; }
-  .silicon-photonics .card-image { object-fit: contain; background: linear-gradient(90deg, #0a2135, #0e394c); }
   .card:first-child .card-body { justify-content: center; }
   .card:first-child .text-link { margin-top: 0; }
 }
@@ -278,11 +279,6 @@ thead { background: #eaf0f3; }
   .card:is(:hover, :focus-visible) .detail img { transform: scale(1.055); }
   .silicon-photonics .card-image { transition: opacity .28s ease; }
   .card:is(:hover, :focus-visible) .silicon-photonics .card-image { opacity: 1; }
-  .card:is(:hover, :focus-visible) .trace path {
-    stroke-dasharray: 10 110;
-    filter: drop-shadow(0 0 6px #73ffea);
-    animation: transmit .95s ease-in-out;
-  }
   .card:is(:hover, :focus-visible) :is(.radiation, .symbols) > * {
     transform-box: fill-box;
     transform-origin: center;
@@ -291,11 +287,6 @@ thead { background: #eaf0f3; }
   .card svg > :nth-child(2) { --delay: .12s; }
   .card svg > :nth-child(3) { --delay: .24s; }
   .card svg > :nth-child(4) { --delay: .36s; }
-}
-@keyframes transmit {
-  0% { stroke-dashoffset: 10; opacity: 0; }
-  15%, 85% { opacity: 1; }
-  100% { stroke-dashoffset: -100; opacity: 0; }
 }
 @keyframes highlight {
   0% { transform: scale(.68); opacity: 0; }
