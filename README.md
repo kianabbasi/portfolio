@@ -2,7 +2,11 @@
 
 Open `index.html` in a browser to preview the site. The portfolio uses HTML, CSS and vanilla JavaScript with no build step.
 
-`hero.js` draws three illustrative scenes on a canvas. The light waves, ideal dipole pattern and 16-QAM constellation are conceptual graphics. The research evidence is on the individual project pages. The animation pauses offscreen, respects reduced motion and falls back to the static waveform when JavaScript is unavailable.
+## Reproduce the QPSK experiment
+
+[Open the simulator](projects/simulator.html) locally in a browser and download the CSV for 21 noise settings. [qpsk.js](qpsk.js) generates 200,000 bits per setting from seed 2025. The four peaks show the analytic I/Q density normalized to its maximum. The error counts come from a separate Monte Carlo calculation with common random numbers across the sweep.
+
+At 5 dB, the simulation produces 1,241 bit errors. The analytical BER is about 0.005954. The CSV reports rates as fractions and the interactive display uses percentages. Each interval is a pointwise 95% Wilson interval. This browser demonstration uses ideal coherent QPSK and is separate from the Python transceiver with pulse shaping.
 
 ## Photonics figures
 

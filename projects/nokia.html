@@ -3,44 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Optical characterization, laboratory automation and measurement analysis for optical communications hardware.">
-  <meta name="theme-color" content="#101722">
+  <meta name="description" content="Automated analysis and test reporting, optical signal-to-noise estimation and experimental validation during my year at Nokia.">
+  <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/nokia.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Optical test engineering at Nokia | Kian Abbasi">
+  <meta property="og:description" content="Automated analysis and test reporting, optical signal-to-noise estimation and experimental validation during my year at Nokia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/nokia.html">
+  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
+  <meta property="og:image:alt" content="Kian Abbasi · Electrical engineering, photonics, RF and signal processing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#081b2a">
   <title>Optical test engineering at Nokia | Kian Abbasi</title>
-  <link rel="stylesheet" href="../styles.css?v=2">
+  <link rel="stylesheet" href="../styles.css?v=9">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">KA</span> Kian Abbasi</a>
-      <nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+      <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
+      <nav aria-label="Main navigation"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
     </div>
   </header>
   <main id="main">
     <header class="case-hero">
       <div class="wrap case-width">
-        <p class="eyebrow">Internship · Optical communications</p>
-        <h1>Optical test engineering at Nokia</h1>
-        <p class="hero-description">Optical characterization, laboratory automation and measurement analysis for optical communications hardware.</p>
+        <p class="eyebrow">Nokia · Optical Test Engineering Intern · Jan – Dec 2026</p>
+        <h1>Optical testing at Nokia</h1>
+        <p class="hero-description">I tested wavelength-selective switches, compared two methods for estimating optical signal-to-noise ratio and built software that cut reporting time by about 75%.</p>
       </div>
     </header>
     <article class="wrap case-width case-body">
-      <section>
-        <h2>What Nokia’s optical team does</h2>
-        <p>Nokia builds optical networking systems that carry large volumes of data over fiber for telecom networks and data center connections. These systems carry multiple channels on different wavelengths of light. Wavelength-selective switches help direct those channels where they need to go. <a href="https://www.nokia.com/optical-networks/">Nokia’s optical networking overview</a></p>
-      </section>
-      <section>
-        <h2>How I assisted</h2>
-        <ul class="contributions">
-          <li>Built, calibrated, and troubleshot lab setups for testing wavelength-selective switches using tunable lasers, optical spectrum analyzers, and power meters.</li>
-          <li>Migrated MATLAB test routines to Python to automate instrument control, data collection, and measurement processing.</li>
-          <li>Improved measurement quality by detecting detector saturation, automating attenuation adjustments, and filtering noise from oscilloscope traces.</li>
-          <li>Automated parts of test reporting so engineers could review results alongside the measurements that supported them.</li>
-        </ul>
-      </section>
-      <a class="text-link" href="../index.html#projects">← Back to projects</a>
+    <section>
+      <h2>Comparing estimators under noise</h2>
+      <p>Optical signal-to-noise ratio describes how much signal power stands above the noise in a reference bandwidth. I compared two estimation algorithms using simulated noisy measurements. I wanted to know how close each estimate came to the reference and how sensitive it was to measurement noise.</p>
+    </section>
+    <section>
+      <h2>Checking the measurement chain</h2>
+      <p>I built and calibrated two optical test stations. A wavelength-selective switch routes individual wavelengths to different output ports. To test isolation, I measured power at one port while commanding the switch to route light elsewhere. A brief leakage spike can disappear in a steady-state reading.</p>
+      <p>I implemented FFT filtering to suppress baseline noise in oscilloscope traces and automated checks for photodiode saturation. When the detector approached saturation, the test routine adjusted the optical attenuator. This helped distinguish a measurement problem from behaviour in the device.</p>
+      <figure class="workflow">
+        <ol class="diagram">
+          <li><strong>Calibrate</strong><div>Measure path loss and set the input power</div></li>
+          <li><strong>Switch</strong><div>Record optical power during a port change</div></li>
+          <li><strong>Check</strong><div>Inspect detector range and baseline noise</div></li>
+          <li><strong>Compare</strong><div>Evaluate peak leakage against the specification</div></li>
+        </ol>
+        <figcaption>Conceptual workflow for a transient port-isolation test.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Automating test reports</h2>
+      <p>I migrated MATLAB test routines to Python and developed an AI-assisted report generator within the team’s existing framework. It automated measurement analysis and specification checks across 20 report types. I verified report generation with a suite of 306 tests.</p>
+      <aside><strong>About 75% less reporting time</strong>Preparing reports took roughly a quarter of the previous time. Engineers could review each result alongside its supporting measurements.</aside>
+      <p><a href="https://www.nokia.com/optical-networks/">Nokia optical networks ↗</a></p>
+    </section>
+      <nav class="case-end" aria-label="More work">
+        <a href="../index.html#experience">← Experience</a>
+        <a href="./simulator.html">Next · Digital link simulator →</a>
+      </nav>
     </article>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>Kian Abbasi · Electrical Engineering</span><a href="../index.html">Portfolio home</a></div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a><a href="#top">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>

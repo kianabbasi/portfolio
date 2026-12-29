@@ -3,39 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I built a Python transceiver for Gray-coded QPSK and 16-QAM. I used theoretical bit error rates to check the simulation from symbol mapping through receiver decisions.">
+  <meta name="description" content="Run a seeded QPSK Monte Carlo experiment, compare bit error rates with Gaussian theory and download the sweep.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/simulator.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <meta property="og:title" content="Communications DSP simulator | Kian Abbasi">
-  <meta property="og:description" content="I built a Python transceiver for Gray-coded QPSK and 16-QAM. I used theoretical bit error rates to check the simulation from symbol mapping through receiver decisions.">
+  <meta property="og:title" content="Monte Carlo simulation of a digital link | Kian Abbasi">
+  <meta property="og:description" content="Run a seeded QPSK Monte Carlo experiment, compare bit error rates with Gaussian theory and download the sweep.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/simulator.html">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
   <meta property="og:image:alt" content="Kian Abbasi · Electrical engineering, photonics, RF and signal processing">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#081827">
-  <title>Communications DSP simulator | Kian Abbasi</title>
-  <link rel="stylesheet" href="../styles.css?v=3">
+  <meta name="theme-color" content="#081b2a">
+  <title>Monte Carlo simulation of a digital link | Kian Abbasi</title>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <script src="../qpsk.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
-      <nav aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
     </div>
   </header>
   <main id="main">
     <header class="case-hero">
       <div class="wrap case-width">
-        <p class="eyebrow">Python · Digital communications</p>
-        <h1>Digital communications simulator</h1>
-        <p class="hero-description">I built a Python transceiver for Gray-coded QPSK and 16-QAM. I used theoretical bit error rates to check the simulation from symbol mapping through receiver decisions.</p>
-
+        <p class="eyebrow">Monte Carlo simulation · Python</p>
+        <h1>Digital link simulator</h1>
+        <p class="hero-description">I built a Python transceiver for Gray-coded QPSK and 16-QAM. To check that I had scaled the noise correctly, I compared simulated bit error rates with their theoretical values.</p>
       </div>
     </header>
     <article class="wrap case-width case-body">
+    <section>
+      <h2>How often will the receiver be wrong?</h2>
+      <p>This browser experiment isolates QPSK with ideal timing and phase. Increase the energy per bit relative to the noise density (E<sub>b</sub>/N<sub>0</sub>) and the four peaks narrow. Fewer samples cross a decision boundary, so the bit error rate (BER) falls.</p>
+      <figure class="experiment">
+        <div class="static-signal"><img src="../assets/iq.svg" alt="Four clusters of noisy QPSK samples in the I/Q plane"></div>
+        <div class="interactive">
+          <div class="plot-heading"><span>QPSK signal density</span><a href="#method">Method ↗</a></div>
+          <canvas width="600" height="336" role="img" aria-label="Theoretical probability density of in-phase and quadrature samples. Four peaks sharpen as the signal-to-noise ratio increases. Height is normalized to the peak."></canvas>
+          <div class="tuning">
+            <label for="ratio">E<sub>b</sub>/N<sub>0</sub></label>
+            <input type="range" min="0" max="10" step=".5" value="5" id="ratio" aria-label="Energy per bit to noise density ratio in decibels">
+            <output for="ratio" data-ratio></output>
+          </div>
+          <div class="readout" aria-live="polite" aria-atomic="true">
+            <span>Simulated BER <b data-observed></b></span>
+            <span>Theoretical BER <b data-expected></b></span>
+          </div>
+          <div class="readout uncertainty" aria-live="polite">
+            <span>Bit errors <b data-errors></b></span>
+            <span>95% Wilson interval <b data-interval></b></span>
+          </div>
+          <a class="csv" download="qpsk-sweep.csv">Download all 21 settings (CSV) ↓</a>
+        </div>
+      </figure>
+
+    </section>
+    <section id="method">
+      <h2>One trial at 5 dB</h2>
+      <p>The browser simulation counted <strong>1,241 bit errors in 200,000 bits</strong>. That gives a measured rate of 0.6205%, with a 95% Wilson interval of 0.5870% to 0.6559%. The theoretical rate of 0.5954% lies inside that interval. The difference is consistent with sampling noise.</p>
+    </section>
+    <section>
+      <h2>Checking the simulation against theory</h2>
+      <p>The surface shows the analytical probability density of the in-phase and quadrature components, scaled to its peak at each setting. Each of the four equally likely symbols contributes a Gaussian centred at (±1/√2, ±1/√2).</p>
+      <p>For unit symbol energy, each bit carries half a unit. For an energy ratio of <var>r</var> decibels, γ = 10<sup>r/10</sup> is the linear ratio and the noise variance per component is 1/(4γ). The receiver decides each bit by the sign of its component. The probability of crossing zero is the normal tail probability Q(√(2γ)).</p>
+      <p>The browser simulates 200,000 bits per setting with a fixed seed of 2025 and Box–Muller Gaussian draws. Reusing the same bits and draws across the sweep isolates the effect of noise scaling. Each 95% Wilson interval applies to one setting. The estimates across settings are correlated.</p>
+      <aside><strong>What does zero observed error mean?</strong>At 10 dB, theory predicts fewer than one error on average in 200,000 bits. A run with zero errors still has a positive upper confidence bound. Estimating a rare error rate precisely takes a larger sample.</aside>
+      <p><a href="https://github.com/kianabbasi/portfolio/blob/main/qpsk.js">Inspect the browser simulation on GitHub ↗</a></p>
+    </section>
     <section>
       <h2>How QPSK carries two bits per symbol</h2>
       <p>I implemented normalized Gray-coded QPSK and 16-QAM in Python. In QPSK, two bits select one of four phase states. Viewed in complex baseband, each symbol has an in-phase component (I) and a quadrature component (Q). Choosing each component from ±1/√2 gives unit symbol energy. Gray coding makes adjacent constellation points differ by one bit.</p>
@@ -58,14 +96,14 @@
           <li><strong>Decide and compare</strong><div>Demap symbols and count bit errors</div></li>
         </ol><figcaption>Complex-baseband signal flow for the simulated link.</figcaption></figure>
     </section>
-    <section><h2>Checking bit errors against theory</h2>
+    <section><h2>Benchmark for the Python receiver</h2>
       <p>I compared Monte Carlo bit error rates across E<sub>b</sub>/N<sub>0</sub> against theory. For unit-energy QPSK, the energy per bit is half the energy per symbol. Using that conversion when setting the noise level is essential to comparing the simulated and theoretical curves on the same axis. A BER estimate is the number of erroneous bits divided by the number sent, so more bits are needed to characterize rare errors at high E<sub>b</sub>/N<sub>0</sub>.</p>
       <p>Constellation plots show how noise spreads samples around the decision points. Eye diagrams show how much sampling and amplitude margin remains, while power spectral density shows the effect of pulse shaping on occupied bandwidth. The curve below is the analytical reference for coherent Gray-coded QPSK in AWGN. <a href="https://www.mathworks.com/help/comm/ug/analytical-expressions-used-in-berawgn-function-and-bit-error-rate-analysis-app.html">MathWorks BER equations</a></p>
     <figure class="evidence-figure"><a href="../assets/qpsk-theory.png"><img loading="lazy" src="../assets/qpsk-theory.png" alt="The theoretical coherent Gray-coded QPSK BER curve drops as Eb over N0 increases" width="1320" height="600"></a><figcaption>Analytical QPSK reference over AWGN, calculated as ½ erfc(√(Eᵦ/N₀)). Simulator output can be compared against this curve.</figcaption></figure>
     </section>
       <nav class="case-end" aria-label="More work">
         <a href="../index.html#projects">← All projects</a>
-        <a href="./schedulix.html">Next · Schedulix →</a>
+        <a href="./qset.html">Next · CubeSat antenna →</a>
       </nav>
     </article>
   </main>

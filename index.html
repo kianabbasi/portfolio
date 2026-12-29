@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kian Abbasi’s electrical engineering work at Nokia, Queen’s University and QSET, spanning optical testing, silicon photonics, RF and digital communications.">
+  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in statistical modelling, Monte Carlo simulation and optical testing at Nokia.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <meta property="og:title" content="Kian Abbasi | Electrical Engineering Portfolio">
-  <meta property="og:description" content="Kian Abbasi’s electrical engineering work at Nokia, Queen’s University and QSET, spanning optical testing, silicon photonics, RF and digital communications.">
+  <meta property="og:title" content="Kian Abbasi | Quantitative research &amp; engineering">
+  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in statistical modelling, Monte Carlo simulation and optical testing at Nokia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
   <meta property="og:image:alt" content="Kian Abbasi · Electrical engineering, photonics, RF and signal processing">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#081827">
-  <title>Kian Abbasi | Electrical Engineering Portfolio</title>
-  <link rel="stylesheet" href="./styles.css?v=7">
-  <script src="./hero.js" defer></script>
+  <meta name="theme-color" content="#081b2a">
+  <title>Kian Abbasi | Quantitative research &amp; engineering</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <script src="./qpsk.js" defer></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="./assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
+        <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact" class="nav-contact">Contact</a>
@@ -35,77 +35,65 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="intro-title">
-      <div class="wrap hero-inner">
-        <div>
-          <p class="eyebrow">Electrical Engineering &nbsp; / &nbsp; Queen’s University</p>
-          <h1 id="intro-title">Kian Abbasi</h1>
-          <p class="hero-focus">Photonics, RF &amp; signal processing</p>
-          <p class="hero-description">I worked in optical test engineering at Nokia, designed a polarization camera at Queen’s and modeled an antenna for a CubeSat. My latest project explores how to reduce light leakage in silicon switches.</p>
+      <div class="wrap lead">
+        <div class="bio">
+          <p class="eyebrow">Queen’s University · Electrical Engineering</p>
+          <h1 id="intro-title">Kian Abbasi<span>.</span></h1>
+          <p class="hero-focus">Quantitative research &amp; signal processing</p>
+          <p class="hero-description">I use statistical models to extract signals from noisy measurements. At Queen’s, I estimated the Sun’s position from polarized light. At Nokia, I tested optical switches and automated data analysis.</p>
           <div class="actions">
-            <a class="button" href="#projects">View my work <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="mailto:kabbasi1384@gmail.com">Email me <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
+        <figure class="experiment">
+          <div class="static-signal"><img src="./assets/iq.svg" alt="Four clusters of noisy QPSK samples in the I/Q plane"></div>
+          <div class="interactive">
+            <div class="plot-heading"><span>QPSK signal density</span><a href="./projects/simulator.html#method">Method ↗</a></div>
+            <canvas width="600" height="336" role="img" aria-label="Theoretical probability density of in-phase and quadrature samples. Four peaks sharpen as the signal-to-noise ratio increases. Height is normalized to the peak."></canvas>
+            <div class="tuning">
+              <label for="ratio">E<sub>b</sub>/N<sub>0</sub></label>
+              <input type="range" min="0" max="10" step=".5" value="5" id="ratio" aria-label="Energy per bit to noise density ratio in decibels">
+              <output for="ratio" data-ratio></output>
+            </div>
+            <div class="readout" aria-live="polite" aria-atomic="true">
+              <span>Simulated BER <b data-observed></b></span>
+              <span>Theoretical BER <b data-expected></b></span>
+            </div>
+          </div>
+        </figure>
+
       </div>
-      <div class="signal-display">
-        <canvas aria-hidden="true"></canvas>
-        <div class="display-controls" role="group" aria-label="Engineering illustrations" hidden>
-          <button type="button" data-scene="light" aria-pressed="true">Light waves</button>
-          <button type="button" data-scene="rf" aria-pressed="false">RF pattern</button>
-          <button type="button" data-scene="qam" aria-pressed="false">16-QAM</button>
-          <button type="button" class="playback" aria-label="Pause animation">
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-              <path class="pause-icon" d="M5 3h3v14H5zm7 0h3v14h-3z"/>
-              <path class="play-icon" d="M5 3l12 7-12 7z"/>
-            </svg>
-          </button>
-        </div>
+      <div class="wrap credentials">
+        <a href="./projects/compass.html"><strong>NSERC USRA</strong><span>One of eight recipients in Queen’s ECE · 2025</span></a>
+        <a href="#education"><strong>3.9 <small>/ 4.3</small></strong><span>GPA · Electrical Engineering</span></a>
+        <a href="./projects/nokia.html"><strong>~75%</strong><span>Less time spent on test reports at Nokia</span></a>
       </div>
     </section>
 
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Selected work</h2>
       <div class="project-grid">
-        <a class="card" href="./projects/silicon-photonics.html">
-          <div class="card-media silicon-photonics" aria-hidden="true">
-            <picture>
-              <source media="(min-width: 641px)" srcset="./assets/photonics/klayout-inputs.png">
-              <img class="silicon-preview" src="./assets/photonics/klayout-ports.png" alt="" loading="lazy" width="1920" height="1140">
-            </picture>
-            <img class="card-image" src="./assets/photonics/klayout-b.png" alt="" loading="lazy" width="1600" height="900">
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">Silicon photonics</p>
-            <h3 id="silicon-photonics-title">Mach–Zehnder switch</h3>
-            <p>Across 4,096 simulated scenarios, a two-section splitter cut peak leakage from 7.42% to 0.43% in a compact model. A second model put leakage above the 1% target.</p>
-            <span class="text-link">Explore the silicon layout <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card" href="./projects/qset.html">
-          <div class="card-media" aria-hidden="true">
-            <img class="card-image" src="./assets/patch.svg" alt="" loading="lazy" width="600" height="300">
-            <svg class="radiation" viewBox="0 0 600 300" fill="none" stroke="#bbfaff" stroke-width="3">
-              <ellipse cx="300" cy="111" rx="78" ry="23"/>
-              <ellipse cx="300" cy="82" rx="115" ry="32"/>
-              <ellipse cx="300" cy="55" rx="150" ry="41"/>
-            </svg>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">QSET · RF design</p>
-            <h3 id="qset-title">CubeSat S-band antenna</h3>
-            <p>I tuned a patch antenna in MATLAB. Its simulated axial ratio met the 3 dB target at 2.425 GHz but exceeded it at both band edges.</p>
-            <span class="text-link">Inspect the antenna results <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
         <a class="card" href="./projects/compass.html">
           <div class="card-media detail">
             <img class="card-image compass" src="./assets/compass-cad.webp" alt="" loading="lazy" width="1210" height="775">
           </div>
           <div class="card-body">
-            <p class="eyebrow">2025 NSERC USRA · Optical sensing</p>
+            <p class="eyebrow">NSERC USRA · Regression</p>
             <h3 id="compass-title">Skylight polarization compass</h3>
-            <p>One of eight 2025 USRA recipients in Queen’s ECE. I designed a polarization camera and studied regression, IIR filtering and bioinspired denoising.</p>
-            <span class="text-link">See the camera design <span aria-hidden="true">→</span></span>
+            <p>I built a camera to measure polarized skylight and trained a linear model to estimate solar azimuth. I evaluated the errors against a Rayleigh scattering simulation.</p>
+            <span class="text-link">Research and camera design <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card" href="./projects/silicon-photonics.html">
+          <div class="card-media detail">
+            <img class="card-image" src="./assets/photonics/klayout-ports.png" alt="" width="1920" height="1140">
+          </div>
+          <div class="card-body">
+            <p class="eyebrow">Silicon photonics · Model validation</p>
+            <h3 id="silicon-photonics-title">Stress-testing an optical switch</h3>
+            <p>Across 4,096 simulated scenarios, a new splitter reduced peak leakage from 7.42% to 0.43%. A separate physics model put it back above the 1% limit.</p>
+            <span class="text-link">Results, code and data <span aria-hidden="true">→</span></span>
           </div>
         </a>
         <a class="card" href="./projects/simulator.html">
@@ -119,10 +107,26 @@
             </svg>
           </div>
           <div class="card-body">
-            <p class="eyebrow">Communications · DSP</p>
+            <p class="eyebrow">Python · Monte Carlo</p>
             <h3 id="simulator-title">Digital link simulator</h3>
-            <p>I implemented QPSK and 16-QAM in Python, then compared simulated bit error rates with theory to check the receiver and noise model.</p>
-            <span class="text-link">Follow the signal chain <span aria-hidden="true">→</span></span>
+            <p>I simulated noisy QPSK and 16-QAM signals and checked the receiver’s bit error rates against theory. Try the QPSK experiment with 200,000 bits.</p>
+            <span class="text-link">Run the experiment <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card" href="./projects/qset.html">
+          <div class="card-media" aria-hidden="true">
+            <img class="card-image" src="./assets/patch.svg" alt="" loading="lazy" width="600" height="300">
+            <svg class="radiation" viewBox="0 0 600 300" fill="none" stroke="#bbfaff" stroke-width="3">
+              <ellipse cx="300" cy="111" rx="78" ry="23"/>
+              <ellipse cx="300" cy="82" rx="115" ry="32"/>
+              <ellipse cx="300" cy="55" rx="150" ry="41"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <p class="eyebrow">QSET · RF simulation</p>
+            <h3 id="qset-title">CubeSat antenna</h3>
+            <p>My antenna met both design targets at 2.425 GHz. Testing the band edges revealed a polarization problem that the centre measurement missed.</p>
+            <span class="text-link">See the frequency tests <span aria-hidden="true">→</span></span>
           </div>
         </a>
         <a class="card" href="./projects/schedulix.html">
@@ -130,41 +134,55 @@
             <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" alt="" loading="lazy" width="2000" height="1222">
           </div>
           <div class="card-body">
-            <p class="eyebrow">Software · Project controls</p>
+            <p class="eyebrow">Team project · Software</p>
             <h3 id="schedulix-title">Schedulix</h3>
-            <p>I co-developed a web app that traces milestone delays through dependencies in Primavera P6 and Microsoft Project schedules.</p>
-            <span class="text-link">View the application <span aria-hidden="true">→</span></span>
+            <p>As part of a development team, I helped build a tool that traces milestone delays through dependencies in Primavera P6 and Microsoft Project schedules.</p>
+            <span class="text-link">Explore the application <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </div>
     </section>
-
     <div class="experience-band">
       <section class="wrap section experience" id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience<br> &amp; education</h2>
         <div class="roles">
-          <article><p class="eyebrow">Nokia</p><h3>Optical Test Engineering Intern</h3><p>Built and calibrated wavelength-selective switch test setups, migrated MATLAB routines to Python, and worked on signal processing and test reporting.</p><a class="text-link" href="./projects/nokia.html">View optical test case study <span aria-hidden="true">→</span></a></article>
-          <article><p class="eyebrow">Queen’s University · 2025 NSERC USRA</p><h3>Undergraduate research in optical sensing</h3><p>Awarded the competitive NSERC Undergraduate Student Research Award, one of only eight recipients in Queen’s Electrical and Computer Engineering. Designed a polarization camera and investigated solar-azimuth regression, IIR filtering, photoreceptor models and sparse coding.</p><a class="text-link" href="./projects/compass.html">Polarization research →</a></article>
-          <article><p class="eyebrow">Queen’s University</p><h3>BASc in Electrical Engineering</h3><p>On the Queen’s University Space Engineering Team, I compared radio modulation schemes, analyzed link margin and simulated a circularly polarized patch antenna.</p><a class="text-link" href="./projects/qset.html">CubeSat communications →</a></article>
+          <article>
+            <p class="eyebrow">Nokia · Jan – Dec 2026</p>
+            <h3>Optical Test Engineering Intern</h3>
+            <p>I compared two optical signal-to-noise estimators using simulated measurements. I also built a reporting tool that cut preparation time by roughly 75% across 20 report types and verified it with a 306-test suite.</p>
+            <a class="text-link" href="./projects/nokia.html">Optical testing and automation →</a>
+          </article>
+          <article>
+            <p class="eyebrow">Queen’s University · Summer 2025</p>
+            <h3>NSERC Undergraduate Student Research Award</h3>
+            <p>I was one of <a href="https://www.queensu.ca/research/students/nserc-usra#:~:text=Kian%20Abbasi">eight USRA recipients in Electrical and Computer Engineering</a>. I investigated how noise and changing light affect navigation, using Python for regression and MATLAB for filter prototypes.</p>
+            <a class="text-link" href="./projects/compass.html">Polarization research →</a>
+          </article>
+          <article id="education">
+            <p class="eyebrow">Queen’s University · GPA 3.9/4.3</p>
+            <h3>BASc in Electrical Engineering</h3>
+            <p>On the Queen’s University Space Engineering Team, I compared radio modulation schemes, analysed link margins and simulated a circularly polarized patch antenna for a CubeSat.</p>
+            <a class="text-link" href="./projects/qset.html">CubeSat communications →</a>
+          </article>
         </div>
       </section>
     </div>
-
     <section class="wrap section" id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <div class="skill-grid">
-        <div><h3>Photonics</h3><p>Waveguide modes, directional couplers, Mach–Zehnder interferometers, Meep, Tidy3D</p></div>
-        <div><h3>Optical testing</h3><p>Tunable lasers, optical spectrum analyzers, power meters, instrument automation</p></div>
-        <div><h3>RF &amp; antennas</h3><p>RF link budgets, S-band patch antenna design, MATLAB Antenna Toolbox</p></div>
-        <div><h3>Digital communications</h3><p>QPSK, 16-QAM, pulse shaping, matched filtering, bit error rate analysis</p></div>
-        <div><h3>Hardware &amp; embedded systems</h3><p>Altium Designer, KiCad, PCB assembly, STM32, CAN, I²C, SolidWorks</p></div>
-        <div><h3>Programming &amp; logic</h3><p>Python, MATLAB, C, C++, VHDL, Intel Quartus Prime</p></div>
+        <div><h3>Statistical modelling</h3><p>Linear regression, Monte Carlo simulation, variance analysis, sensitivity testing, root mean square error</p></div>
+        <div><h3>Programming</h3><p>Python, scikit-learn, MATLAB, C, C++, automated testing and instrumentation</p></div>
+        <div><h3>Signal processing</h3><p>FFT analysis, IIR filters, matched filtering, QPSK, 16-QAM, bit error rates</p></div>
+        <div><h3>Optics &amp; photonics</h3><p>Waveguide modes, Mach–Zehnder interferometers, Meep, Tidy3D, optical spectrum analysis</p></div>
+        <div><h3>RF &amp; antennas</h3><p>Link budgets, S-band patch antenna design, MATLAB Antenna Toolbox</p></div>
+        <div><h3>Hardware &amp; logic</h3><p>Altium Designer, KiCad, STM32, CAN, I²C, SolidWorks, VHDL, Intel Quartus Prime</p></div>
       </div>
     </section>
     <div class="contact-band">
       <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
         <div>
           <h2 id="contact-title">Get in touch</h2>
+          <p>I’m seeking a Summer 2027 internship in quantitative research or engineering.</p>
           <a class="email" href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a>
         </div>
         <div class="actions">
