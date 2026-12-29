@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I designed a camera with a rotating polarizer and used sky images to study how polarization can reveal the Sun’s direction. I evaluated my azimuth estimator against a simulated sky model.">
+  <meta name="description" content="2025 NSERC USRA awardee, one of eight recipients in Queen’s Electrical and Computer Engineering. I designed a skylight polarization camera and researched bioinspired optical sensing, regression and denoising.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/compass.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta property="og:title" content="Skylight polarization compass | Kian Abbasi">
-  <meta property="og:description" content="I designed a camera with a rotating polarizer and used sky images to study how polarization can reveal the Sun’s direction. I evaluated my azimuth estimator against a simulated sky model.">
+  <meta property="og:description" content="2025 NSERC USRA awardee, one of eight recipients in Queen’s Electrical and Computer Engineering. I designed a skylight polarization camera and researched bioinspired optical sensing, regression and denoising.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/compass.html">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
@@ -29,23 +29,43 @@
   <main id="main">
     <header class="case-hero">
       <div class="wrap case-width">
-        <p class="eyebrow">NSERC USRA · Queen’s University</p>
+        <p class="eyebrow">2025 NSERC USRA · Queen’s University ECE</p>
         <h1>Skylight polarization compass</h1>
-        <p class="hero-description">I designed a camera with a rotating polarizer and used sky images to study how polarization can reveal the Sun’s direction. I evaluated my azimuth estimator against a simulated sky model.</p>
+        <p class="hero-description">2025 NSERC USRA awardee, one of eight recipients in Queen’s Electrical and Computer Engineering. I designed a skylight polarization camera and researched bioinspired optical sensing, regression and denoising.</p>
 
       </div>
     </header>
     <article class="wrap case-width case-body">
     <section>
+      <h2>Research award</h2>
+      <p>Awarded the competitive <strong>2025 NSERC Undergraduate Student Research Award (USRA)</strong>, one of only <strong>eight USRA recipients</strong> in Queen’s University’s Department of Electrical and Computer Engineering that year.</p>
+      <div class="stats" aria-label="Research award details">
+        <div><strong>2025</strong>NSERC Undergraduate Student Research Award</div>
+        <div><strong>1 of 8</strong>Departmental USRA recipients · Electrical and Computer Engineering</div>
+      </div>
+    </section>
+    <section>
       <h2>Estimating solar azimuth</h2>
       <p>I designed a Raspberry Pi camera system with a rotating polarizer and a SolidWorks enclosure. I collected sky-polarization data and investigated exposure, gain and optical filtering so intensity changes could be interpreted in the context of the acquisition settings.</p>
-      <p>For the analysis, I built a Python linear-regression model for estimating solar azimuth and evaluated error against a simulated Rayleigh-scattering reference. I also explored photoreceptor-inspired filtering, wavelet denoising and sparse coding, and prototyped MATLAB filter stages to study stability, initialization and angle wraparound.</p>
+      <p>I built a <strong>Python linear-regression model</strong> to estimate solar azimuth from polarization measurements and evaluated its predictions against a simulated Rayleigh-scattering reference. I also prototyped MATLAB filter stages to examine numerical stability, initialization, signal noise and the 180° periodicity of polarization angles. Alongside this implementation work, I researched biologically inspired image enhancement and denoising methods for polarization-based navigation.</p>
       <figure class="workflow"><ol class="diagram">
           <li><strong>Capture</strong><div>Sky images at several analyzer angles</div></li>
           <li><strong>Estimate polarization</strong><div>Recover linear Stokes components</div></li>
           <li><strong>Infer direction</strong><div>Estimate solar azimuth from the pattern</div></li>
           <li><strong>Evaluate</strong><div>Compare with the Rayleigh-model reference</div></li>
         </ol><figcaption>Conceptual analysis workflow from camera measurements to an azimuth estimate.</figcaption></figure>
+    </section>
+    <section>
+      <h2>Signal processing and biomimetic sensing research</h2>
+      <p>My research investigated how optical measurements can be transformed into a robust heading estimate, including how noise, weak polarization, illumination changes and corrupted image regions affect accuracy. I studied the following methods, drawing on the cited literature while separating my own Python and MATLAB prototypes from techniques proposed by other research groups.</p>
+      <ul class="contributions">
+        <li><strong>IIR filtering and temporal signal conditioning:</strong> examined first-order recursive low-pass filtering, adaptive cutoff frequencies, cascaded feedback filters and high-pass processing. I prototyped MATLAB filter stages to investigate smoothing, transient response, initialization and angular wraparound.</li>
+        <li><strong>Photoreceptor-inspired models:</strong> studied the syrphid-fly photoreceptor (RP) and lamina monopolar (LMP) processing chain described by Wu et al., including adaptive luminance response, divisive feedback, Naka–Rushton saturation and center-surround spatial filtering for contrast enhancement.</li>
+        <li><strong>Non-local sparse coding denoising:</strong> investigated grouping structurally similar image patches, dictionary learning and sparse coefficient reconstruction to suppress interference while preserving useful angle-of-polarization features. This was a literature-investigation topic, not a claim that I built the paper’s complete underwater denoiser.</li>
+        <li><strong>Linear regression and physical-model validation:</strong> developed a Python solar-azimuth estimator and compared predictions with a Rayleigh-scattering reference, linking statistical inference to the geometry of polarized skylight.</li>
+        <li><strong>Additional denoising approaches:</strong> reviewed multiscale PCA and empirical-mode decomposition, time–frequency peak filtering, optimized variational-mode decomposition with adaptive singular-spectrum analysis, and variance-stabilizing image denoising with tilt-error compensation.</li>
+      </ul>
+      <aside><strong>Implementation versus literature review</strong>My directly described work includes the camera design, sky-image acquisition, Python regression model and MATLAB filter-stage prototypes. The more advanced biomimetic and multiscale denoising algorithms above were investigated through published research; they are not represented as fully implemented or experimentally validated by me.</aside>
     </section>
     <section><h2>Camera assembly</h2><p>The sketch shows the intended arrangement of the polarizer, camera and drive mechanism. The CAD view shows the geared ring used in the design.</p>
     <div class="figure-grid">
@@ -62,7 +82,10 @@
       <ul class="references">
         <li>Agarwal et al., IEEE Access (2025). Uses sky images and linear regression to estimate solar azimuth under clear and cloudy conditions. <a href="https://doi.org/10.1109/ACCESS.2024.3523249"><cite>Bio-Inspired Polarization Compass for Solar Azimuth Prediction Under Clear and Cloudy Sky Conditions</cite></a></li>
         <li>Tang et al., Optics Express (2016). Uses degree of polarization to identify regions with more reliable angle estimates when parts of the sky pattern are disrupted. <a href="https://doi.org/10.1364/OE.24.015834"><cite>Novel robust skylight compass method based on full-sky polarization imaging under harsh conditions</cite></a></li>
-        <li>Wu et al., Optics Communications (2024). An underwater study that explores biologically inspired enhancement and sparse coding for weak, noisy polarization fields. <a href="https://doi.org/10.1016/j.optcom.2024.130650"><cite>Biomimetic enhanced polarization orientation method for underwater scenes</cite></a></li>
+        <li>Wu et al., <em>Optics Communications</em> (2024). Photoreceptor/lamina-monopolar visual modeling, adaptive recursive filters, Naka–Rushton response and non-local sparse coding for weak, noisy polarization fields. <a href="https://doi.org/10.1016/j.optcom.2024.130650"><cite>Biomimetic enhanced polarization orientation method for underwater scenes</cite></a></li>
+        <li>Zhao et al., <em>Chinese Journal of Aeronautics</em> (2022). Multiscale PCA and bi-dimensional empirical-mode decomposition for polarization images; ensemble decomposition and time–frequency peak filtering for heading data. <a href="https://doi.org/10.1016/j.cja.2021.04.028"><cite>A multiscale transform denoising method of the bionic polarized light compass for improving the unmanned aerial vehicle navigation accuracy</cite></a></li>
+        <li>Zhao et al., <em>IEEE Sensors Journal</em> (2023). Optimized variational-mode decomposition and adaptive singular-spectrum analysis for polarization-compass heading denoising. <a href="https://doi.org/10.1109/JSEN.2022.3224761"><cite>An Optimized Heading De-Noising Method of the Polarization Compass for Improving Orientation Accuracy</cite></a></li>
+        <li>Shen et al., <em>IEEE Access</em> (2020). Iterative variance-stabilizing transformation, adaptive soft interval thresholding and tilt-error compensation using an efficient extreme learning machine. <a href="https://doi.org/10.1109/ACCESS.2020.3028418"><cite>Comprehensive Heading Error Processing Technique Using Image Denoising and Tilt-Induced Error Compensation for Polarization Compass</cite></a></li>
       </ul>
     </section>
       <nav class="case-end" aria-label="More work">
