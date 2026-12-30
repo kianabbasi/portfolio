@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in electronics, software, statistical modelling and optical testing at Nokia.">
+  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in quantitative equity research, software, electronics and optical testing at Nokia.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta property="og:title" content="Kian Abbasi | Electrical engineering, software &amp; research">
-  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in electronics, software, statistical modelling and optical testing at Nokia.">
+  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in quantitative equity research, software, electronics and optical testing at Nokia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/portfolio-cover.jpg">
@@ -21,10 +21,9 @@
   <script src="./switch.js" defer></script>
   <script src="./qpsk.js?v=3" defer></script>
   <link rel="stylesheet" href="./studies.css">
-  <link rel="stylesheet" href="./highlights.css">
-  <script defer src="./highlights.js"></script>
-  <script defer src="./studies.js?v=3"></script>
-  <style>@media(min-width:851px){.work-index.enhanced{grid-template-rows:repeat(7,auto)}.work-index.enhanced .feature{grid-row:1 / 8}}</style>
+  <link rel="stylesheet" href="./highlights.css?v=2">
+  <script defer src="./highlights.js?v=2"></script>
+  <script defer src="./studies.js?v=4"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +46,7 @@
           <p class="eyebrow">Queen’s University · Electrical Engineering</p>
           <h1 id="intro-title">Kian Abbasi<span>.</span></h1>
           <p class="hero-focus">Engineering, software &amp; applied research</p>
-          <p class="hero-description">At Queen’s, I built a camera to estimate the Sun’s direction from polarized light. At Nokia, I wrote software to test optical switches.</p>
+          <p class="hero-description">I built a polarization camera at Queen’s and automated optical tests at Nokia. My latest study asks whether filtering noisy equity signals saves enough in trading costs to improve returns.</p>
           <div class="actions">
             <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
             <a class="profile-link" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
@@ -93,6 +92,29 @@
         <button type="button" data-topic="software" aria-pressed="false">Software<span></span></button>
       </div>
       <div class="work-index">
+        <button type="button" class="pick" data-topics="data software" aria-controls="feature-equity" aria-expanded="false" hidden>
+          <img src="./assets/equity-thumb.svg" width="80" height="56" alt="">
+          <span><b>Quantitative equity research</b><small>Backtesting · Statistical inference</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-equity" aria-labelledby="equity-title">
+          <a href="./projects/equity-research.html" class="card-media" data-scene="equity" aria-label="Explore the equity study across five trading costs. All five confidence intervals include zero.">
+            <img class="card-image drawing" src="./assets/equity-result.svg" alt="The average net return difference was −0.79 basis points per month. Its 95% confidence interval includes zero.">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Independent research · 2015–2025 backtest</p>
+            <h3 id="equity-title"><a href="./projects/equity-research.html">Does a slower signal make a better portfolio?</a></h3>
+            <p>I tested a filter on momentum and volatility rankings across <strong>49 US industries</strong>. Monthly trading fell from <strong>42.94% to 27.81%</strong> of portfolio value. Over 132 months, I found no clear improvement in returns after costs.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>Time series</li><li>Block bootstrap</li><li>CVXPY</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/equity-research.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/equity-research.html#costs">Vary trading costs <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/kianabbasi/equity_research">Code &amp; paper <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
         <button type="button" class="pick" data-topics="optics data" aria-controls="feature-silicon-photonics" aria-expanded="false" hidden>
           <img src="./assets/photonics/klayout-ports.png" width="80" height="56" loading="lazy" alt="">
           <span><b>Silicon photonics</b><small>Optical design · Model validation</small></span>
@@ -203,26 +225,6 @@
             </div>
           </div>
         </article>
-        <button type="button" class="pick" data-topics="data software" aria-controls="feature-equity" aria-expanded="false" hidden>
-          <img src="./assets/equity-result.svg" width="80" height="56" loading="lazy" alt="">
-          <span><b>Equity research</b><small>Signal processing · Portfolio simulation</small></span>
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
-        </button>
-        <article class="feature" id="feature-equity" aria-labelledby="equity-title">
-          <a href="./projects/equity-research.html" class="card-media" style="display:block;background:white;aspect-ratio:2.55">
-            <img src="./assets/equity-result.svg" style="display:block;width:100%;height:100%;object-fit:contain" alt="Gross losses exceeded fee savings. The net interval crosses zero.">
-          </a>
-          <div class="feature-copy">
-            <p class="eyebrow">Independent research · Historical simulation</p>
-            <h3 id="equity-title"><a href="./projects/equity-research.html">Does a slower signal make a better portfolio?</a></h3>
-            <p>Smoothing monthly rankings reduced trading across 49 US industries. Over 132 months, <strong>lower fees</strong> fell short of the gross return lost to slower decisions. The net difference was statistically inconclusive.</p>
-            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>Causal filtering</li><li>Paired inference</li></ul>
-            <div class="feature-actions">
-              <a href="./projects/equity-research.html">View case study <span aria-hidden="true">→</span></a>
-              <a href="https://github.com/kianabbasi/equity_research">Code &amp; paper <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
         <button type="button" class="pick" data-topics="software" aria-controls="feature-schedulix" aria-expanded="false" hidden>
           <img src="./assets/schedulix-gantt.webp" width="80" height="56" loading="lazy" alt="">
           <span><b>Schedulix</b><small>Web development · Scheduling algorithms</small></span>
@@ -276,8 +278,11 @@
     <section class="wrap section" id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <div class="skill-grid">
+        <div><h3>Quantitative equity research</h3><p>Momentum and volatility signals, chronological backtesting, portfolio rebalancing and transaction costs</p><a href="./projects/equity-research.html#method">Trace the ranking rules <span aria-hidden="true">→</span></a></div>
+        <div><h3>Time-series inference</h3><p>Paired return comparisons, Newey–West confidence intervals, block bootstrap and six-factor regression</p><a href="./projects/equity-research.html#inference">Inspect the uncertainty <span aria-hidden="true">→</span></a></div>
+        <div><h3>Portfolio optimization</h3><p>Convex optimization in CVXPY, Ledoit–Wolf covariance shrinkage, tracking error and turnover constraints</p><a href="./projects/equity-research.html#risk">Compare risk forecasts <span aria-hidden="true">→</span></a></div>
         <div><h3>Statistical modelling</h3><p>Linear regression, Monte Carlo simulation, variance analysis, sensitivity testing, root mean square error</p><a href="./projects/simulator.html#method">Check a Monte Carlo estimate <span aria-hidden="true">→</span></a></div>
-        <div><h3>Programming</h3><p>Python, scikit-learn, MATLAB, C, C++, automated testing and instrumentation</p><a href="./projects/nokia.html#reports">See Nokia test automation <span aria-hidden="true">→</span></a></div>
+        <div><h3>Programming</h3><p>Python, NumPy, pandas, scikit-learn, MATLAB, C, C++, automated testing and instrumentation</p><a href="./projects/nokia.html#reports">See Nokia test automation <span aria-hidden="true">→</span></a></div>
         <div><h3>Signal processing</h3><p>FFT analysis, IIR filters, matched filtering, QPSK, 16-QAM, bit error rates</p><a href="./projects/simulator.html#filters">Follow the receiver design <span aria-hidden="true">→</span></a></div>
         <div><h3>Optics &amp; photonics</h3><p>Waveguide modes, Mach–Zehnder interferometers, Meep, Tidy3D, optical spectrum analysis</p><a href="./projects/silicon-photonics.html#checks">Review the model checks <span aria-hidden="true">→</span></a></div>
         <div><h3>RF &amp; antennas</h3><p>Link budgets, S-band patch antenna design, MATLAB Antenna Toolbox</p><a href="./projects/qset.html#samples">Compare frequency samples <span aria-hidden="true">→</span></a></div>

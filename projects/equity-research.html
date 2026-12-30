@@ -1,14 +1,149 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Does a slower signal make a better portfolio? | Kian Abbasi</title>
-<style>body{margin:0;background:#f7faf9;color:#142d47;font:18px/1.65 system-ui,sans-serif}main{margin:auto;max-width:810px;padding:2rem 6vw 5rem}a{color:#006e68;font-weight:650;text-underline-offset:4px}h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.07;letter-spacing:-.04em;margin:.4em 0}h2{line-height:1.2;margin-top:1.6em}small,figcaption{color:#4d6576;font-size:.88rem}figure{margin:2em 0}img{width:100%;border:1px solid #dce6eb;border-radius:.6rem}nav{display:flex;gap:1.3em;flex-wrap:wrap;border-top:1px solid #cddadd;padding:1.3em 0}header{margin-top:3em}strong{color:#006e68}</style></head>
-<body><main><a href="../index.html#projects">← Kian Abbasi / Projects</a>
-<header><small>QUANTITATIVE RESEARCH &nbsp; / &nbsp; PYTHON</small><h1>Does a slower signal make a better portfolio?</h1></header>
-<p>A portfolio sells an industry when it slips from tenth to eleventh place. If it bounces back a month later, the portfolio pays to reverse the trade. Can a filter avoid enough of these trades to justify reacting more slowly?</p>
-<figure><a href="../assets/equity-result.svg"><img src="../assets/equity-result.svg" alt="FILTER lost 2.31 basis points gross, saved 1.53 in fees and trailed by 0.79 net per month. The net confidence interval crosses zero."></a><figcaption>49 US industry portfolios · January 2015 through December 2025 · 10 basis points per dollar bought or sold. Bars show 95% Newey–West intervals. Open the chart to enlarge.</figcaption></figure>
-<h2>One change to the signal</h2><p>Both strategies combine momentum and low-volatility ranks and hold the ten highest scores. RAW uses the latest eligible scores. FILTER gives half the weight to the current score and half to its previous filtered value. A full processing month separates the latest input from the holding period.</p>
-<p>Monthly trades fell from <strong>42.94% to 27.81%</strong> of portfolio value, including both purchases and sales. But over 132 paired months the net return difference averaged −0.79 basis points, with a 95% interval from −12.54 to +10.97. The evidence is inconclusive.</p>
-<h2>When waiting hurt</h2><p>In April 2022, FILTER kept two positions that had fallen outside the raw top ten. It also paid more in fees that month. The resulting loss relative to RAW was 2.94 percentage points. That month stays in the estimate.</p>
-<p>The average difference changes sign around 15.15 basis points per dollar traded. This is a model threshold. A useful follow-up would measure actual execution costs and compare smoothing with a simpler rule that retains incumbents through rank 15.</p>
-<nav><a href="https://github.com/kianabbasi/equity_research">Code and tests ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/paper.pdf">Research paper ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/one_page.pdf">One-page summary ↗</a></nav>
-<small>Independent, AI-assisted research using the Kenneth French Data Library. Academic industry portfolios are revised aggregates. The individual-stock workflow uses synthetic histories only.</small></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Python backtest of momentum and volatility signals across 49 US industries. Explore trading costs, confidence intervals and portfolio risk.">
+  <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/equity-research.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Quantitative equity research | Kian Abbasi">
+  <meta property="og:description" content="A Python backtest of momentum and volatility signals across 49 US industries. Explore trading costs, confidence intervals and portfolio risk.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/equity-research.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/kianabbasi/equity_research/218b65305aa886ebc38d9f4114d6a532c01a77fc/portfolio/figures/04_result.png">
+  <meta property="og:image:alt" content="The impact of smoothing on gross returns, fees and net returns">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#081b2a">
+  <title>Quantitative equity research | Kian Abbasi</title>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../studies.css">
+  <style>
+    .cost-table {margin-top:1rem;background:white;border:1px solid var(--line);border-radius:.45rem;padding:.9rem 1.15rem}
+    .cost-table summary {cursor:pointer;color:var(--teal);font:700 .96rem/1.5 var(--display)}
+    .case-body section > .eyebrow {color:var(--teal);margin-top:0}
+    .case-body .diagram {margin-bottom:.5rem;padding-inline:0}
+    .case-body .diagram li {border-top-color:var(--teal)}
+    @media(max-width:680px){.case-body .diagram {grid-template-columns:1fr 1fr}.cost-table {padding:.7rem}}
+    @media(max-width:420px){.case-body .diagram {grid-template-columns:1fr}}
+  </style>
+  <script defer src="../studies.js?v=4"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
+      <nav aria-label="Main navigation"><a href="../index.html#projects">Highlights</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-width">
+        <p class="eyebrow">Quantitative equity research · Python</p>
+        <h1>Does a slower signal make a better portfolio?</h1>
+        <p class="hero-description">When an industry slips from tenth to eleventh place, a top-ten portfolio sells it. If it rebounds next month, the portfolio pays to buy it back. I tested whether smoothing those rankings saved enough in fees to justify waiting.</p>
+        <div class="actions">
+          <a class="button" href="#costs">Explore the results ↓</a>
+          <a class="button secondary" href="https://github.com/kianabbasi/equity_research">View source code ↗</a>
+          <a class="button secondary" href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/one_page.pdf">One-page summary ↗</a>
+        </div>
+      </div>
+    </header>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width">
+      <a href="#costs">Trading costs</a><a href="#method">Signal design</a><a href="#inference">Uncertainty</a><a href="#risk">Optimization</a><a href="#sources">Code &amp; paper</a>
+    </div></nav>
+    <article class="wrap case-width case-body">
+      <section id="costs">
+        <p class="eyebrow">49 US industry portfolios · January 2015 – December 2025</p>
+        <h2>Less trading, no clear gain after costs</h2>
+        <p>In the 132-month test, smoothing reduced average monthly purchases and sales from <strong>42.94% to 27.81%</strong> of portfolio value. At a cost of 10 basis points per dollar bought or sold, the filter saved 1.53 basis points a month in fee drag. It also gave up 2.31 basis points in gross return.</p>
+        <p>I kept the original ranking as the benchmark. The filtered portfolio trailed by <strong>0.79 basis points per month</strong> on average, but the confidence interval included both gains and losses.</p>
+        <figure class="lab" data-scene="equity">
+          <div class="study-meta"><span>Filtered minus original</span><span>Monthly net return difference</span></div>
+          <div class="lab-panels" aria-hidden="true">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </div>
+          <div class="study-tools">
+            <button type="button">Play</button>
+            <input type="range" min="0" max="4" step="1" value="2" aria-label="Cost per dollar bought or sold, in basis points">
+            <output aria-live="off"></output>
+          </div>
+          <figcaption>Move the slider through five cost assumptions from the backtest. A positive gap favours filtering. The line joins the mean estimates and the horizontal bars show 95% Newey–West confidence intervals. One basis point (bp) is 0.01 percentage points.</figcaption>
+        </figure>
+        <p>The average gap changes sign at an estimated <strong>15.15 bp per side</strong>. That threshold depends on the cost model. All five confidence intervals include zero, even at 50 bp.</p>
+        <details class="cost-table">
+          <summary>View the five estimates and cost calculation</summary>
+          <div class="table-wrap">
+            <table><caption>Filtered minus original, in basis points per month</caption>
+              <thead><tr><th scope="col">Cost per side</th><th scope="col">Mean gap</th><th scope="col">95% interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0 bp</th><td>−2.31</td><td>−13.98 to +9.35</td></tr>
+                <tr><th scope="row">5 bp</th><td>−1.55</td><td>−13.26 to +10.16</td></tr>
+                <tr><th scope="row">10 bp</th><td>−0.79</td><td>−12.54 to +10.97</td></tr>
+                <tr><th scope="row">25 bp</th><td>+1.50</td><td>−10.40 to +13.41</td></tr>
+                <tr><th scope="row">50 bp</th><td>+5.32</td><td>−6.89 to +17.54</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>I let each holding’s weight drift with its return, then summed the absolute trades needed to reach the next target. A 50/50 portfolio that drifts to 55/45 trades 10% of its value to reset. At 10 bp per side, that costs 1 bp. I deducted the fee before applying the next month’s return.</p>
+        </details>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/grid.csv">Cost estimates ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/effects.csv">Return breakdown ↗</a><a href="../assets/equity-result.svg">Open results chart ↗</a></div>
+      </section>
+      <section id="method">
+        <h2>Two portfolios, one change to the signal</h2>
+        <p>RAW and FILTER both use value-weighted monthly returns from the Kenneth French Data Library. For each holding month I left one full month between the latest input and the trade. A January allocation, for example, used returns only through November.</p>
+        <ol class="diagram">
+          <li><strong>Rank</strong><div>Combine 11-month compounded momentum and 12-month low-volatility ranks with equal weights.</div></li>
+          <li><strong>Filter</strong><div>RAW uses the latest score. FILTER averages it with the previous filtered score, resetting after gaps.</div></li>
+          <li><strong>Rebalance</strong><div>Give the top ten industries 10% each. Charge for purchases and sales at the same rate in both portfolios.</div></li>
+          <li><strong>Compare</strong><div>Subtract RAW from FILTER each month so the strategies face the same market conditions.</div></li>
+        </ol>
+        <figure class="evidence-figure">
+          <a href="../assets/equity-filter.svg"><img loading="lazy" src="../assets/equity-filter.svg" alt="Synthetic step, alternating signal and rank crossing. Filtering dampens rapid reversals but delays a persistent rank change."></a>
+          <figcaption>In the synthetic example on the right, the two candidates for tenth place switch ranks. The filtered ranking keeps the old holding for one extra month.</figcaption>
+        </figure>
+        <p>I developed the rules on 1970–2004 data and validated them on 2005–2014. I froze the primary specification before evaluating 2015–2025. The code checks for missing months and stops if a held industry has no return.</p>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/src/equity_research/core.py">Scoring and accounting ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/src/equity_research/study.py">Backtest implementation ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/configs/industry_v1.yaml">Study settings ↗</a></div>
+      </section>
+      <section id="inference">
+        <h2>How much did one month matter?</h2>
+        <p>In April 2022, the filter held on to two industries that had fallen out of the original top ten. It also traded more that month. The filtered portfolio fell behind by 2.94 percentage points. Removing that month would turn the average gap positive at +1.45 bp per month. I kept it in the test.</p>
+        <p>Monthly differences can be correlated over time. I estimated a Newey–West standard error with six lags and checked the interval with 10,000 paired bootstrap draws, resampling consecutive 12-month blocks. Both methods left the sign uncertain.</p>
+        <div class="stats">
+          <div><strong>−12.54 to +10.97 bp</strong>95% Newey–West interval for the monthly gap</div>
+          <div><strong>−11.92 to +9.94 bp</strong>95% block bootstrap interval for the same gap</div>
+        </div>
+        <p>A six-factor regression also left the adjusted difference uncertain. A simpler rule that kept existing holdings through rank 15 traded just 25.22% per month. That comparison showed I could reduce trading without smoothing the scores.</p>
+        <figure class="evidence-figure">
+          <a href="../assets/equity-risk.svg"><img loading="lazy" src="../assets/equity-risk.svg" alt="Simulated growth of one dollar and drawdown for the original, filtered and equal-weight portfolios from 2015 through 2025."></a>
+          <figcaption>At 10 bp per side, the worst peak-to-trough losses were 21.98% for RAW and 21.95% for FILTER. Equal weighting across all eligible industries (EW) had the highest compound growth and the deepest drawdown.</figcaption>
+        </figure>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/src/equity_research/inference.py">Inference code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/bootstrap.csv">Bootstrap intervals ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/exposures.csv">Factor exposures ↗</a></div>
+      </section>
+      <section id="risk">
+        <p class="eyebrow">Separate allocation experiment</p>
+        <h2>Which model better predicted portfolio risk?</h2>
+        <p>I used CVXPY to minimize the variance of returns relative to an equal-weight benchmark. Each industry could receive up to 10% of the portfolio. The optimizer had to preserve at least half the top-ten portfolio’s score advantage over equal weighting. I also tested a 20% cap on one-way turnover.</p>
+        <p>Using 60 months of trailing returns, I compared the sample covariance matrix with a Ledoit–Wolf estimate that pulls noisy estimates toward a scaled identity matrix. Both understated the annualized volatility of returns relative to the benchmark, known as tracking error.</p>
+        <figure class="evidence-figure">
+          <a href="../assets/equity-covariance.svg"><img loading="lazy" src="../assets/equity-covariance.svg" alt="Sample covariance predicted 1.33% annual tracking error versus 2.73% realized. Ledoit–Wolf predicted 1.69% versus 2.52% realized."></a>
+          <figcaption>Without the turnover cap, shrinkage narrowed the gap between predicted and realized tracking error from about 1.40 to 0.83 percentage points. The right panel shows how much variance the largest principal component explains.</figcaption>
+        </figure>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/extensions/risk.py">Optimization code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/risk.csv">Risk model results ↗</a></div>
+      </section>
+      <section id="sources">
+        <h2>Research record</h2>
+        <p>This independent, AI-assisted study uses revised industry aggregates for historical simulation. The individual-stock workflow uses synthetic histories only. Actual execution costs, liquidity and market impact remain open questions.</p>
+        <p>I used NumPy and pandas for portfolio accounting, SciPy for ranks, statsmodels for regression and scikit-learn for covariance estimation. The repository includes tests for weight drift, missing returns and ranking reversals.</p>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/paper.pdf">Research paper ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/claims.csv">Results by source ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/docs/reproduce.md">Reproduction guide ↗</a><a href="https://github.com/kianabbasi/equity_research/tree/218b65305aa886ebc38d9f4114d6a532c01a77fc/tests">Python tests ↗</a></div>
+      </section>
+      <nav class="case-end" aria-label="More work"><a href="../index.html#projects">← Project highlights</a><a href="./silicon-photonics.html">Next · Silicon photonics →</a></nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

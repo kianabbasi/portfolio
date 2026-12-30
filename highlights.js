@@ -62,6 +62,7 @@
       select(visible[next]);
     });
   }
+  index.style.setProperty('--study-count', projects.length);
   index.classList.add('enhanced');
   topics.hidden = false;
   select(projects[0], false);

@@ -9,7 +9,7 @@
 .topics button:hover,.feature a:hover,.skill-grid a:hover {color:var(--teal);text-decoration:underline}
 #projects button:focus-visible {outline:3px solid #d56a09;outline-offset:2px;z-index:1}
 .work-index {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start;margin-top:1.5rem}
-.work-index.enhanced {grid-template-columns:minmax(338px, .9fr) minmax(0,1.57fr);grid-template-rows:repeat(6,auto);gap:0 clamp(1.3rem,3.5vw,3.15rem)}
+.work-index.enhanced {grid-template-columns:minmax(338px, .9fr) minmax(0,1.57fr);grid-template-rows:repeat(var(--study-count,7),auto);gap:0 clamp(1.3rem,3.5vw,3.15rem)}
 .pick {grid-column:1;display:grid;grid-template-columns:clamp(3.5rem,5.6vw,4.85rem) 1fr auto;gap:clamp(.55rem,1.2vw,1rem);align-items:center;color:var(--ink);text-align:left;padding:.9rem .8rem;min-height:5.65rem;border-bottom:1px solid var(--line);align-self:stretch}
 .pick img {display:block;width:100%;height:3.55rem;object-fit:cover;border-radius:.27rem;background:var(--navy);box-shadow:0 0 0 1px #0c1e3114}
 .pick b {display:block;font-size:clamp(.975rem,1.24vw,1.1rem);letter-spacing:-.025em}
@@ -18,7 +18,7 @@
 .pick:hover {background:#edf2f2}
 .pick[aria-expanded=true] {color:var(--teal);background:#e0f2ef;box-shadow:inset 3px 0 var(--teal);border-color:transparent}
 .pick[aria-expanded=true] svg {color:var(--teal)}
-.enhanced .feature {grid-area:1 / 2 / 7 / 3;align-self:stretch}
+.enhanced .feature {grid-area:1 / 2 / -1 / 3;align-self:stretch}
 .feature {display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:.55rem;box-shadow:0 6px 22px #081b2a08}
 .feature .card-media {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;gap:1px;aspect-ratio:3.08;width:100%;background:#234051;flex:none}
 .feature .card-media canvas {position:static;width:100%;height:100%;min-width:0;min-height:0}

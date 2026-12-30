@@ -8,7 +8,11 @@ Open `index.html` in a browser to preview the site. The portfolio uses HTML, CSS
 
 ## Homepage highlights
 
-The six project summaries in [index.html](index.html) pair tools with results and direct links to evidence. [highlights.js](highlights.js) adds skill filters and a project selector. Without JavaScript, all six case study links and images remain available. To add a study, pair a selector with its article using `aria-controls`. Skill counts come from each selector’s `data-topics` attribute.
+The seven project summaries in [index.html](index.html) pair tools with results and direct links to evidence. [highlights.js](highlights.js) adds skill filters and a project selector. Without JavaScript, all seven case study links and images remain available. To add a study, pair a selector with its article using `aria-controls`. Skill counts come from each selector’s `data-topics` attribute.
+
+## Quantitative equity research
+
+[The case study](projects/equity-research.html) and homepage share a five-point cost comparison. The source is [report/grid.csv](https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/grid.csv). The chart uses only those five runs. Its reference cost is 10 bp per side. The figures in assets/equity-{filter,result,risk,covariance}.svg come from portfolio/figures/{02_filter,04_result,06_risk,09_covariance}.svg in that revision. The thumbnail shows the same five mean differences. For a new run, update the costGrid rows in studies.js, the table, figures, source links, summary text and thumbnail together.
 
 ## Reproduce the QPSK experiment
 

@@ -257,7 +257,52 @@
     return 'Time '+t.toFixed(2)+' · Relative power '+v.toFixed(3);
   }
 
-  const scenes={compass,'silicon-photonics':switchModel,simulator:link,qset:radio,schedulix:schedule,dispenser,nokia:optical};
+  // report/grid.csv at kianabbasi/equity_research@218b653.
+  // Each row contains cost per side, mean monthly net spread and 95% HAC limits, in bp.
+  const costGrid = [
+    [0,  -2.31363636, -13.97507455,  9.34780183],
+    [5,  -1.55000561, -13.25620369, 10.15619247],
+    [10, -0.78637486, -12.53973978, 10.96699006],
+    [25,  1.50451740, -10.40449646, 13.41353126],
+    [50,  5.32267116,  -6.89103411, 17.53637643]
+  ];
+  function equity(a,b,t) {
+    const selected=round(t*(costGrid.length-1));
+    const [cost,mean,lo,hi]=costGrid[selected];
+    const signed=n=>(n>0?'+':'−')+Math.abs(n).toFixed(2);
+    const X=x=>58+331*x/50, Y=y=>46+(6-y)*15.6;
+    const zero=Y(0);
+    a.title('Filtered − original',signed(mean)+' bp/month');
+    a.axes(['+6','+4','+2','0','−2','−4'],['0','10','20','30','40','50']);
+    const [first,last]=[costGrid[0],costGrid.at(-1)];
+    const crossing=-first[1]*last[0]/(last[1]-first[1]);
+    a.path([[X(0),zero],[X(0),Y(first[1])],[X(crossing),zero]],'transparent',1,[],amber+'28');
+    a.path([[X(crossing),zero],[X(50),Y(last[1])],[X(50),zero]],'transparent',1,[],mint+'25');
+    a.path([[58,zero],[389,zero]],muted,1.2);
+    a.path([[X(cost),46],[X(cost),202]],white,1,[3,4]);
+    a.path(costGrid.map(([x,y])=>[X(x),Y(y)]),mint,2.5);
+    for(const [x,y] of costGrid)a.dot(X(x),Y(y),3.4,mint);
+    a.mark(X(cost),Y(mean),amber);
+    a.text('Cost per side · '+cost+' bp',222,249,white,14,'center');
+    const Z=x=>69+320*(x+15)/35;
+    b.title('95% confidence intervals','bp/month');
+    b.box(10,39+selected*34,400,29,'#1a4355');
+    for(let x=-15;x<=20;x+=5){
+      b.path([[Z(x),40],[Z(x),205]],x===0?white:line,1,x===0?[3,3]:[]);
+      b.text(String(x).replace('-','−'),Z(x),225,muted,13,'center');
+    }
+    costGrid.forEach(([fee,m,l,h],j)=>{
+      const y=53+34*j, active=j===selected, color=active?amber:blue;
+      b.text(fee+' bp',58,y+5,active?amber:muted,13,'right');
+      b.path([[Z(l),y],[Z(h),y]],color,active?2.8:1.6);
+      for(const bound of [l,h])b.path([[Z(bound),y-5],[Z(bound),y+5]],color,1.5);
+      if(active)b.mark(Z(m),y,amber);else b.dot(Z(m),y,3.5,blue);
+    });
+    b.text('Filtered minus original',223,249,white,14,'center');
+    return cost+' bp per side · Gap '+signed(mean)+' bp/month · 95% CI '+signed(lo)+' to '+signed(hi)+' bp';
+  }
+
+  const scenes={equity,compass,'silicon-photonics':switchModel,simulator:link,qset:radio,schedulix:schedule,dispenser,nokia:optical};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const players=[];
   function mount(el){
@@ -277,11 +322,11 @@
     const right=sheet(second||document.createElement('canvas'));
     const range=el.querySelector('input'), play=el.querySelector('button'), choice=el.querySelector('select');
     const status=el.querySelector('output');
-    const max={simulator:20,schedulix:6,compass:180}[key]||360;
+    const max={equity:costGrid.length-1,simulator:20,schedulix:6,compass:180}[key]||360;
     let stage=Number(choice?.value??(key==='qset'?1:0));
-    let step=round(max*({simulator:.5,schedulix:2/3,dispenser:.24,compass:.33,nokia:.52}[key]??.17));
+    let step=round(max*({equity:.5,simulator:.5,schedulix:2/3,dispenser:.24,compass:.33,nokia:.52}[key]??.17));
     const initial=step;
-    let active=false,visible=false,auto=!reduced.matches&&(isCard||key!=='simulator'),prev=-1,raf,from,base;
+    let active=false,visible=false,auto=!reduced.matches&&(isCard||!['simulator','equity'].includes(key)),prev=-1,raf,from,base;
     const duration=isCard?4500:key==='dispenser'?11500:8000;
     function paint(n){
       if(prev===n)return;
@@ -301,9 +346,12 @@
     function frame(now){
       if(!active)return;
       if(from===undefined)from=now;
-      const next=Math.min(max,Math.floor(base+max*(now-from)/duration));
+      // Give all five discrete cost assumptions equal time, including the last.
+      const rate=key==='equity'?max+1:max;
+      const position=base+rate*(now-from)/duration;
+      const next=Math.min(max,Math.floor(position));
       paint(next);
-      if(next===max){stop();if(isCard)paint(initial);return;}
+      if(position>=rate){stop();if(isCard)paint(initial);return;}
       raf=requestAnimationFrame(frame);
     }
     function run(restart=false){
@@ -316,7 +364,7 @@
     if(!isCard){
       range.max=max;
       range.addEventListener('input',()=>{auto=false;paint(range.valueAsNumber);stop();});
-      play.addEventListener('click',()=>active?stop():run());
+      play.addEventListener('click',()=>active?stop():run(key==='equity'));
       choice?.addEventListener('change',()=>{stage=Number(choice.value);prev=-1;paint(step);});
     }else{
       const a=el.closest('a');
