@@ -1,0 +1,68 @@
+(() => {
+  const index = document.querySelector('.work-index');
+  if (!index) return;
+  const topics = document.querySelector('.topics');
+  const filters = Array.from(topics.querySelectorAll('[data-topic]'));
+  const note = document.querySelector('.selection-note');
+  const projects = Array.from(index.querySelectorAll('.pick'), button => ({
+    button,
+    panel: document.getElementById(button.getAttribute('aria-controls')),
+    areas: button.dataset.topics.split(' ')
+  }));
+  const matching = topic => projects.filter(p => topic === 'all' || p.areas.includes(topic));
+  let visible = projects;
+  let current;
+  const mobile = matchMedia('(max-width:850px)');
+  mobile.addEventListener('change', () => {
+    if (!mobile.matches && !current) select(visible[0]);
+  });
+
+  function select(project, announce = true) {
+    for (const {button, panel} of projects) {
+      const active = panel === project.panel;
+      panel.hidden = !active;
+      button.setAttribute('aria-expanded', String(active));
+    }
+    if (current !== project) project.panel.querySelector('.card-media').dispatchEvent(new Event('preview'));
+    current = project;
+    if (announce) note.textContent = visible.length + ' projects. Showing ' + project.panel.querySelector('h3').textContent + '.';
+  }
+
+  for (const filter of filters) {
+    const matches = matching(filter.dataset.topic);
+    filter.querySelector('span').textContent = matches.length;
+    filter.addEventListener('click', () => {
+      visible = matches;
+      for (const item of filters) item.setAttribute('aria-pressed', String(item === filter));
+      for (const project of projects) project.button.hidden = !visible.includes(project);
+      select(visible.includes(current) ? current : visible[0]);
+    });
+  }
+  for (const project of projects) {
+    const {button} = project;
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (mobile.matches && current === project) {
+        button.setAttribute('aria-expanded', 'false');
+        project.panel.hidden = true;
+        current = null;
+        note.textContent = 'Project summary closed.';
+        return;
+      }
+      select(project);
+      if (mobile.matches) button.scrollIntoView({block:'start'});
+    });
+    button.addEventListener('keydown', event => {
+      const i = visible.indexOf(project);
+      const n = visible.length;
+      const next = {ArrowDown:(i + 1) % n, ArrowUp:(i + n - 1) % n, Home:0, End:n - 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      visible[next].button.focus();
+      select(visible[next]);
+    });
+  }
+  index.classList.add('enhanced');
+  topics.hidden = false;
+  select(projects[0], false);
+})();

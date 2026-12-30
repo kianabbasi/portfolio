@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in electronics, software, statistical modelling and optical testing at Nokia.">
+  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in electronics, software, statistical modelling and optical testing at Nokia.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta property="og:title" content="Kian Abbasi | Electrical engineering, software &amp; research">
-  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in electronics, software, statistical modelling and optical testing at Nokia.">
+  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in electronics, software, statistical modelling and optical testing at Nokia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
@@ -19,7 +19,9 @@
   <link rel="stylesheet" href="./styles.css?v=9">
   <script src="./qpsk.js?v=2" defer></script>
   <link rel="stylesheet" href="./studies.css">
-  <script defer src="./studies.js"></script>
+  <link rel="stylesheet" href="./highlights.css">
+  <script defer src="./highlights.js"></script>
+  <script defer src="./studies.js?v=2"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +29,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="./assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
       <nav aria-label="Main navigation">
-        <a href="#projects">Work</a>
+        <a href="#projects">Highlights</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#contact" class="nav-contact">Contact</a>
@@ -44,7 +46,7 @@
           <p class="hero-focus">Engineering, software &amp; applied research</p>
           <p class="hero-description">I build hardware and write software to test how well models predict the real world. At Queen’s, I estimated the Sun’s direction from polarized light. At Nokia, I automated tests for optical switches.</p>
           <div class="actions">
-            <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#projects">Project highlights <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -75,86 +77,154 @@
 
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <div class="project-heading">
-        <h2 id="projects-title">Selected work</h2>
+        <h2 id="projects-title">Project highlights</h2>
         <div class="views" hidden role="group" aria-label="Project previews">
           <button type="button" value="motion" aria-pressed="true">Animations</button>
           <button type="button" value="assets" aria-pressed="false">Design views</button>
         </div>
       </div>
-      <div class="project-grid">
-        <a class="card" href="./projects/compass.html">
-          <div class="card-media" data-scene="compass" aria-hidden="true">
-            <img class="card-image compass" src="./assets/compass-cad.webp" loading="lazy" alt="">
-            <canvas width="420" height="260"></canvas>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">NSERC USRA · Regression</p>
-            <h3 id="compass-title">Skylight polarization compass</h3>
-            <p>I built a camera to measure polarized skylight and trained a linear model to estimate solar azimuth. I evaluated the errors against a Rayleigh scattering simulation.</p>
-            <span class="text-link">Explore the camera and model <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card" href="./projects/silicon-photonics.html">
-          <div class="card-media" data-scene="silicon-photonics" aria-hidden="true">
-            <img class="card-image" src="./assets/photonics/klayout-ports.png" loading="lazy" alt="">
-            <canvas width="420" height="260"></canvas>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">Silicon photonics · Model validation</p>
-            <h3 id="silicon-photonics-title">Stress-testing an optical switch</h3>
-            <p>Across 4,096 simulated scenarios, a new splitter reduced peak leakage from 7.42% to 0.43%. A separate physics model put it back above the 1% limit.</p>
-            <span class="text-link">Results, code and data <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card" href="./projects/simulator.html">
-          <div class="card-media" data-scene="simulator" aria-hidden="true">
-            <img class="card-image drawing" src="./assets/qpsk-theory.png" loading="lazy" alt="">
-            <canvas width="420" height="260"></canvas>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">Python · Monte Carlo</p>
-            <h3 id="simulator-title">Digital link simulator</h3>
-            <p>I simulated noisy QPSK and 16-QAM signals and checked the receiver’s bit error rates against theory. Try the QPSK experiment with 200,000 bits.</p>
-            <span class="text-link">Run the experiment <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card" href="./projects/qset.html">
-          <div class="card-media" data-scene="qset" aria-hidden="true">
-            <img class="card-image board-picture" src="./assets/qset/kicad.png" loading="lazy" alt="">
-            <canvas width="420" height="260"></canvas>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">QSET · RF simulation</p>
-            <h3 id="qset-title">CubeSat antenna</h3>
-            <p>My antenna met both design targets at 2.425 GHz. Testing the band edges revealed a polarization problem that the centre measurement missed.</p>
-            <span class="text-link">Inspect the PCB and results <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card" href="./projects/dispenser.html">
-          <div class="card-media" data-scene="dispenser" aria-hidden="true">
-            <img class="card-image drawing" src="./assets/dispenser-drawing.png" loading="lazy" alt="">
-            <canvas width="420" height="260"></canvas>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">Embedded systems · Mechatronics</p>
-            <h3>Automated fluid dispenser</h3>
-            <p>Our four-person team built a five-position dispenser. The controller uses infrared feedback to align the rack, then times a servo gate and a peristaltic pump.</p>
-            <span class="text-link">See the prototype and firmware <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card" href="./projects/schedulix.html">
-          <div class="card-media" data-scene="schedulix" aria-hidden="true">
-            <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" loading="lazy" alt="">
-            <canvas width="420" height="260"></canvas>
-          </div>
-          <div class="card-body">
-            <p class="eyebrow">Team project · Software</p>
-            <h3 id="schedulix-title">Schedulix</h3>
-            <p>As part of a development team, I helped build a tool that traces milestone delays through dependencies in Primavera P6 and Microsoft Project schedules.</p>
-            <span class="text-link">Explore the application <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
+      <div class="topics" role="group" aria-label="Filter projects by skill" hidden>
+        <button type="button" data-topic="all" aria-pressed="true">All projects<span></span></button>
+        <button type="button" data-topic="data" aria-pressed="false">Data &amp; modelling<span></span></button>
+        <button type="button" data-topic="optics" aria-pressed="false">Optics &amp; RF<span></span></button>
+        <button type="button" data-topic="hardware" aria-pressed="false">Hardware<span></span></button>
+        <button type="button" data-topic="software" aria-pressed="false">Software<span></span></button>
       </div>
+      <div class="work-index">
+        <button type="button" class="pick" data-topics="optics data" aria-controls="feature-silicon-photonics" aria-expanded="false" hidden>
+          <img src="./assets/photonics/klayout-ports.png" width="80" height="56" loading="lazy" alt="">
+          <span><b>Silicon photonics</b><small>Optical design · Model validation</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-silicon-photonics" aria-labelledby="silicon-photonics-title">
+          <a href="./projects/silicon-photonics.html" class="card-media" data-scene="silicon-photonics" aria-label="Explore Silicon photonics">
+            <img class="card-image" src="./assets/photonics/klayout-ports.png" loading="lazy" alt="KLayout view of the input waveguides and coupling lengths">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Independent study · Silicon photonics</p>
+            <h3 id="silicon-photonics-title"><a href="./projects/silicon-photonics.html">Mach–Zehnder optical switch</a></h3>
+            <p>A two-section splitter cut peak leakage from <strong>7.42% to 0.43%</strong> across 4,096 simulated scenarios. A second model put leakage above the 1% target, changing my recommendation for the design.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>KLayout</li><li>Sensitivity analysis</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/silicon-photonics.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/silicon-photonics.html#results">Results &amp; data <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <button type="button" class="pick" data-topics="data optics hardware" aria-controls="feature-compass" aria-expanded="false" hidden>
+          <img src="./assets/compass-cad.webp" width="80" height="56" loading="lazy" alt="">
+          <span><b>Polarization compass</b><small>Linear regression · Camera design</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-compass" aria-labelledby="compass-title">
+          <a href="./projects/compass.html" class="card-media" data-scene="compass" aria-label="Explore Polarization compass">
+            <img class="card-image compass" src="./assets/compass-cad.webp" loading="lazy" alt="SolidWorks model of the geared polarizer ring">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Queen’s University · NSERC USRA</p>
+            <h3 id="compass-title"><a href="./projects/compass.html">Finding the Sun with polarized light</a></h3>
+            <p>I built a rotating-polarizer camera and trained a <strong>linear regression model</strong> to estimate the Sun’s bearing. I checked prediction errors against a Rayleigh scattering simulation.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>scikit-learn</li><li>MATLAB</li><li>SolidWorks</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/compass.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/compass.html#camera">Camera design <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <button type="button" class="pick" data-topics="data software" aria-controls="feature-simulator" aria-expanded="false" hidden>
+          <img src="./assets/iq.svg" width="80" height="56" loading="lazy" alt="">
+          <span><b>Digital link simulator</b><small>Monte Carlo · Signal processing</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-simulator" aria-labelledby="simulator-title">
+          <a href="./projects/simulator.html" class="card-media" data-scene="simulator" aria-label="Explore Digital link simulator">
+            <img class="card-image drawing" src="./assets/qpsk-theory.png" loading="lazy" alt="Theoretical QPSK bit error rate versus energy per bit to noise density">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Digital communications · Simulation</p>
+            <h3 id="simulator-title"><a href="./projects/simulator.html">How noise changes a receiver’s decisions</a></h3>
+            <p>I built a Python transceiver for QPSK and 16-QAM. The interactive QPSK experiment compares <strong>200,000 bits per noise setting</strong> with theory and shows the uncertainty in each estimate.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>Matched filtering</li><li>Statistical inference</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/simulator.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/simulator.html#noise">Run the experiment <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <button type="button" class="pick" data-topics="optics hardware" aria-controls="feature-qset" aria-expanded="false" hidden>
+          <img src="./assets/qset/kicad.png" width="80" height="56" loading="lazy" alt="">
+          <span><b>CubeSat antenna</b><small>RF design · Electromagnetic simulation</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-qset" aria-labelledby="qset-title">
+          <a href="./projects/qset.html" class="card-media" data-scene="qset" aria-label="Explore CubeSat antenna">
+            <img class="card-image board-picture" src="./assets/qset/kicad.png" loading="lazy" alt="KiCad reconstruction of the simulated corner-truncated patch">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Queen’s Space Engineering Team · RF</p>
+            <h3 id="qset-title"><a href="./projects/qset.html">S-band antenna for a CubeSat</a></h3>
+            <p>My design met both targets at <strong>2.425 GHz</strong>. Checking the band edges revealed that polarization degraded even where the impedance match still passed.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>MATLAB</li><li>Antenna Toolbox</li><li>RF link budgets</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/qset.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/qset.html#geometry">Rotate the board <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <button type="button" class="pick" data-topics="hardware software" aria-controls="feature-dispenser" aria-expanded="false" hidden>
+          <img src="./assets/dispenser-prototype.jpg" width="80" height="56" loading="lazy" alt="">
+          <span><b>Automated fluid dispenser</b><small>Embedded control · Mechatronics</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-dispenser" aria-labelledby="dispenser-title">
+          <a href="./projects/dispenser.html" class="card-media" data-scene="dispenser" aria-label="Explore Automated fluid dispenser">
+            <img class="card-image drawing" src="./assets/dispenser-drawing.png" loading="lazy" alt="Assembly drawing and parts list for the team’s dispenser">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Team project · Embedded systems</p>
+            <h3 id="dispenser-title"><a href="./projects/dispenser.html">Coordinating a five-tube dispenser</a></h3>
+            <p>Our four-person team built a dispenser that uses <strong>infrared feedback</strong> to align each tube. The firmware coordinates a gearmotor, servo gate and pump within a two-minute design budget.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Arduino</li><li>Motor control</li><li>Sensor integration</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/dispenser.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/dispenser.html#hardware">Drawing &amp; prototype <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <button type="button" class="pick" data-topics="software" aria-controls="feature-schedulix" aria-expanded="false" hidden>
+          <img src="./assets/schedulix-gantt.webp" width="80" height="56" loading="lazy" alt="">
+          <span><b>Schedulix</b><small>Web development · Scheduling algorithms</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-schedulix" aria-labelledby="schedulix-title">
+          <a href="./projects/schedulix.html" class="card-media" data-scene="schedulix" aria-label="Explore Schedulix">
+            <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" loading="lazy" alt="Schedulix Gantt view with the activity network below">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Development team · Web application</p>
+            <h3 id="schedulix-title"><a href="./projects/schedulix.html">Tracing a delayed milestone</a></h3>
+            <p>I helped build Schedulix with another developer. Planners can compare schedule updates and follow <strong>activity dependencies</strong> to see which delays affect a delivery date.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Critical path analysis</li><li>Primavera P6</li><li>Microsoft Project</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/schedulix.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="./projects/schedulix.html#screens">Product screenshots <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="selection-note" role="status"></div>
     </section>
     <div class="experience-band">
       <section class="wrap section experience" id="experience" aria-labelledby="experience-title">
@@ -184,12 +254,12 @@
     <section class="wrap section" id="skills" aria-labelledby="skills-title">
       <h2 id="skills-title">Technical skills</h2>
       <div class="skill-grid">
-        <div><h3>Statistical modelling</h3><p>Linear regression, Monte Carlo simulation, variance analysis, sensitivity testing, root mean square error</p></div>
-        <div><h3>Programming</h3><p>Python, scikit-learn, MATLAB, C, C++, automated testing and instrumentation</p></div>
-        <div><h3>Signal processing</h3><p>FFT analysis, IIR filters, matched filtering, QPSK, 16-QAM, bit error rates</p></div>
-        <div><h3>Optics &amp; photonics</h3><p>Waveguide modes, Mach–Zehnder interferometers, Meep, Tidy3D, optical spectrum analysis</p></div>
-        <div><h3>RF &amp; antennas</h3><p>Link budgets, S-band patch antenna design, MATLAB Antenna Toolbox</p></div>
-        <div><h3>Hardware &amp; logic</h3><p>Altium Designer, KiCad, STM32, CAN, I²C, SolidWorks, VHDL, Intel Quartus Prime</p></div>
+        <div><h3>Statistical modelling</h3><p>Linear regression, Monte Carlo simulation, variance analysis, sensitivity testing, root mean square error</p><a href="./projects/simulator.html#method">Check a Monte Carlo estimate <span aria-hidden="true">→</span></a></div>
+        <div><h3>Programming</h3><p>Python, scikit-learn, MATLAB, C, C++, automated testing and instrumentation</p><a href="./projects/nokia.html#reports">See Nokia test automation <span aria-hidden="true">→</span></a></div>
+        <div><h3>Signal processing</h3><p>FFT analysis, IIR filters, matched filtering, QPSK, 16-QAM, bit error rates</p><a href="./projects/simulator.html#filters">Follow the receiver design <span aria-hidden="true">→</span></a></div>
+        <div><h3>Optics &amp; photonics</h3><p>Waveguide modes, Mach–Zehnder interferometers, Meep, Tidy3D, optical spectrum analysis</p><a href="./projects/silicon-photonics.html#checks">Review the model checks <span aria-hidden="true">→</span></a></div>
+        <div><h3>RF &amp; antennas</h3><p>Link budgets, S-band patch antenna design, MATLAB Antenna Toolbox</p><a href="./projects/qset.html#samples">Compare frequency samples <span aria-hidden="true">→</span></a></div>
+        <div><h3>Hardware &amp; logic</h3><p>Altium Designer, KiCad, STM32, CAN, I²C, SolidWorks, VHDL, Intel Quartus Prime</p><a href="./projects/dispenser.html#alignment">Explore position control <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
     <div class="contact-band">

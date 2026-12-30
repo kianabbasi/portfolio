@@ -265,8 +265,9 @@
     const scene=scenes[key];
     if(!scene || (key==='simulator'&&!qpsk))return;
     const left=sheet(el.querySelector('canvas'));
-    const noop=()=>{};
-    const right=isCard ? {bg:noop,title:noop,axes:noop,text:noop,path:noop,box:noop,marker:noop,curve:noop,dot:noop} : sheet(el.querySelectorAll('canvas')[1]);
+    const second=el.querySelectorAll('canvas')[1];
+    // Older cached home pages may still contain a single preview canvas.
+    const right=sheet(second||document.createElement('canvas'));
     const range=el.querySelector('input'), play=el.querySelector('button'), choice=el.querySelector('select');
     const status=el.querySelector('output');
     const max={simulator:20,schedulix:6,compass:180}[key]||360;
@@ -315,6 +316,7 @@
       const restart=()=>{if(!reduced.matches && !document.body.classList.contains('show-assets'))run(true);};
       a.addEventListener('pointerenter',restart);
       a.addEventListener('focus',restart);
+      el.addEventListener('preview',()=>{auto=!reduced.matches;});
     }
     paint(step);el.classList.add('ready');
     const update=()=>{
@@ -335,6 +337,9 @@
     toggle.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
       toggle.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
       document.body.classList.toggle('show-assets',b.value==='assets');
+      if(b.value==='motion'){
+        document.querySelectorAll('.feature:not([hidden]) .card-media').forEach(el=>el.dispatchEvent(new Event('preview')));
+      }
       players.forEach(p=>p.update());
     }));
   }

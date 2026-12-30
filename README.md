@@ -2,6 +2,10 @@
 
 Open `index.html` in a browser to preview the site. The portfolio uses HTML, CSS and vanilla JavaScript with no build step.
 
+## Homepage highlights
+
+The six project summaries in [index.html](index.html) pair tools with results and direct links to evidence. [highlights.js](highlights.js) adds skill filters and a project selector. Without JavaScript, all six case study links and images remain available. To add a study, pair a selector with its article using `aria-controls`. Skill counts come from each selector’s `data-topics` attribute.
+
 ## Reproduce the QPSK experiment
 
 [Open the simulator](projects/simulator.html) locally in a browser and download the CSV for 21 noise settings. [qpsk.js](qpsk.js) generates 200,000 bits per setting from seed 2025. The four peaks show the analytic I/Q density normalized to its maximum. The error counts come from a separate Monte Carlo calculation with common random numbers across the sweep.
