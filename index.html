@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="./highlights.css">
   <script defer src="./highlights.js"></script>
   <script defer src="./studies.js?v=3"></script>
+  <style>@media(min-width:851px){.work-index.enhanced{grid-template-rows:repeat(7,auto)}.work-index.enhanced .feature{grid-row:1 / 8}}</style>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -199,6 +200,26 @@
             <div class="feature-actions">
               <a href="./projects/dispenser.html">View case study <span aria-hidden="true">→</span></a>
               <a href="./projects/dispenser.html#hardware">Drawing &amp; prototype <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <button type="button" class="pick" data-topics="data software" aria-controls="feature-equity" aria-expanded="false" hidden>
+          <img src="./assets/equity-result.svg" width="80" height="56" loading="lazy" alt="">
+          <span><b>Equity research</b><small>Signal processing · Portfolio simulation</small></span>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+        <article class="feature" id="feature-equity" aria-labelledby="equity-title">
+          <a href="./projects/equity-research.html" class="card-media" style="display:block;background:white;aspect-ratio:2.55">
+            <img src="./assets/equity-result.svg" style="display:block;width:100%;height:100%;object-fit:contain" alt="Gross losses exceeded fee savings. The net interval crosses zero.">
+          </a>
+          <div class="feature-copy">
+            <p class="eyebrow">Independent research · Historical simulation</p>
+            <h3 id="equity-title"><a href="./projects/equity-research.html">Does a slower signal make a better portfolio?</a></h3>
+            <p>Smoothing monthly rankings reduced trading across 49 US industries. Over 132 months, <strong>lower fees</strong> fell short of the gross return lost to slower decisions. The net difference was statistically inconclusive.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>Causal filtering</li><li>Paired inference</li></ul>
+            <div class="feature-actions">
+              <a href="./projects/equity-research.html">View case study <span aria-hidden="true">→</span></a>
+              <a href="https://github.com/kianabbasi/equity_research">Code &amp; paper <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
