@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A five-position Arduino dispenser with infrared alignment, servo control and a timed peristaltic pump. Explore the assembly drawing, prototype and firmware.">
+  <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/dispenser.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <meta property="og:title" content="Automated fluid dispenser | Kian Abbasi">
+  <meta property="og:description" content="A five-position Arduino dispenser with infrared alignment, servo control and a timed peristaltic pump. Explore the assembly drawing, prototype and firmware.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/dispenser.html">
+  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/dispenser-drawing.png">
+  <meta property="og:image:alt" content="Assembly drawing and parts list for the dispenser">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#081b2a">
+  <title>Automated fluid dispenser | Kian Abbasi</title>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../studies.css">
+  <script defer src="../studies.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
+      <nav aria-label="Main navigation"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="case-hero">
+      <div class="wrap case-width">
+        <p class="eyebrow">Embedded control · Team project · 2023</p>
+        <h1>Automated fluid dispenser</h1>
+        <p class="hero-description">I worked on a four-person team that built an Arduino-controlled dispenser. Our challenge was to position five tubes under a fixed outlet and deliver a repeatable amount to each within a two-minute cycle.</p>
+      </div>
+    </header>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#sequence">Timing plot</a><a href="#hardware">Drawing &amp; prototype</a><a href="#alignment">Control logic</a><a href="#code">Firmware</a></div></nav>
+    <article class="wrap case-width case-body">
+    <section id="sequence">
+      <h2>Coordinating two actuators</h2>
+      <p>A geared DC motor indexes the rack. An infrared sensor indicates when a tube reaches the dispensing station. Once aligned, the controller runs the servo gate and pump on different schedules. Select a tube to inspect the commands after alignment.</p>
+      <figure class="lab" data-scene="dispenser">
+        <div class="study-meta"><span>Dispensing cycle</span><span>Firmware timings</span></div>
+        <div class="lab-panels" aria-hidden="true"><canvas width="420" height="260"></canvas><canvas width="420" height="260"></canvas></div>
+        <div class="study-tools">
+          <button type="button">Play</button><select aria-label="Tube position"><option value="0">Tube 1</option><option value="1">Tube 2</option><option value="2">Tube 3</option><option value="3">Tube 4</option><option value="4">Tube 5</option></select>
+          <input type="range" aria-label="Time since alignment" min="0" step="1">
+          <output aria-live="off"></output>
+        </div>
+        <figcaption>The chart shows nominal gate and pump commands. The shaded disc tracks elapsed pump time. It does not measure liquid volume. Rack alignment and motor travel occur between cycles.</figcaption>
+      </figure>
+      <p>The gate opens after a 300 ms settling delay. One second later the pump starts. Four seconds into pumping, the controller closes the gate. The pump runs for 15.366 seconds on the first tube and 13.100 seconds on each remaining tube.</p>
+    </section>
+    <section id="hardware">
+      <h2>From assembly drawing to prototype</h2>
+      <p>The two circular plates keep the tubes upright as the rack turns. A 200:1 reduction gearbox drives the rack. The fixed frame above it supports the funnel and servo mechanism, while the pump feeds liquid through tubing.</p>
+      <figure class="evidence-figure"><a href="../assets/dispenser-drawing.png"><img src="../assets/dispenser-drawing.png" alt="Dispenser assembly drawing with numbered components and a parts list" width="1428" height="863" loading="lazy"></a><figcaption>Team assembly drawing. The callouts connect the gearbox, supports and dispensing hardware to the parts list.</figcaption></figure>
+      <figure class="evidence-figure prototype"><a href="../assets/dispenser-prototype.jpg"><img src="../assets/dispenser-prototype.jpg" alt="Bench prototype with five tubes, a wooden rack, elevated funnel, pump and Arduino motor shield" width="521" height="554" loading="lazy"></a><figcaption>The assembled mechanism and external controller during development.</figcaption></figure>
+    </section>
+    <section id="alignment">
+      <h2>Correcting rack overshoot</h2>
+      <p>A sensor transition can arrive while the rack is still moving. The firmware checks the sensor again after stopping. If the tube has travelled past the sensing position, short motor pulses move the rack back before another check. This separates positioning from the timed dispensing sequence.</p>
+      <aside><strong>How much time is available for motion?</strong>The programmed pump intervals add up to 67.766 seconds. Five settling and gate delays add 6.5 seconds. That leaves about 45.7 seconds of the 120-second design budget for indexing, alignment checks and other overhead.</aside>
+      <p>Timing alone cannot establish the 1 mL accuracy target. Verifying that target requires repeated volume measurements at each position, including the first tube with its longer pump command.</p>
+    </section>
+    <section id="code">
+      <h2>Project files</h2>
+      <p>The team repository includes the drawing, bench photograph and Arduino sketch. The animation follows the active timing logic in <code>dispense()</code> and the five values in <code>liquidTime</code>.</p>
+      <div class="study-links"><a href="https://github.com/kianabbasi/Automated-Fluid-Dispenser">Project repository ↗</a><a href="https://github.com/kianabbasi/Automated-Fluid-Dispenser/blob/main/code">Read firmware ↗</a></div>
+    </section>
+      <nav class="case-end" aria-label="More work">
+        <a href="../index.html#projects">← All projects</a>
+        <a href="./schedulix.html">Next · Schedulix →</a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a><a href="#top">Back to top ↑</a></div>
+  </footer>
+</body>
+</html>

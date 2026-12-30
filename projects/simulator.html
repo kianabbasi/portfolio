@@ -17,7 +17,9 @@
   <meta name="theme-color" content="#081b2a">
   <title>Monte Carlo simulation of a digital link | Kian Abbasi</title>
   <link rel="stylesheet" href="../styles.css?v=9">
-  <script src="../qpsk.js" defer></script>
+  <script src="../qpsk.js?v=2" defer></script>
+  <link rel="stylesheet" href="../studies.css">
+  <script defer src="../studies.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,10 +37,26 @@
         <p class="hero-description">I built a Python transceiver for Gray-coded QPSK and 16-QAM. To check that I had scaled the noise correctly, I compared simulated bit error rates with their theoretical values.</p>
       </div>
     </header>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#noise">Noise sweep</a><a href="#density">Density &amp; CSV</a><a href="#method">Validation</a><a href="#filters">Receiver design</a></div></nav>
     <article class="wrap case-width case-body">
-    <section>
+    <section id="noise">
+      <h2>Where bit errors come from</h2>
+      <p>Each white ring marks a transmitted symbol. The receiver reads one bit from the sign of each coordinate. Noise can push a sample across an axis, turning a correct decision into an error.</p>
+      <figure class="lab" data-scene="simulator">
+        <div class="study-meta"><span>Noise sweep</span><span>Seeded simulation</span></div>
+        <div class="lab-panels" aria-hidden="true"><canvas width="420" height="260"></canvas><canvas width="420" height="260"></canvas></div>
+        <div class="study-tools">
+          <button type="button">Play</button>
+          <input type="range" aria-label="Energy per bit to noise density in decibels" min="0" step="1">
+          <output aria-live="off"></output>
+        </div>
+        <figcaption>The constellation plot shows the first 1,600 received symbols. Gold marks a symbol with at least one bit error. The BER plot compares all 200,000 bits per setting with theory on a logarithmic scale. The two plots share the same noise setting.</figcaption>
+      </figure>
+      <p>At high signal-to-noise ratios, the simulated points begin to scatter around the theoretical curve. When errors are rare, even one extra error can change the estimate substantially.</p>
+    </section>
+    <section id="density">
       <h2>How often will the receiver be wrong?</h2>
-      <p>This browser experiment isolates QPSK with ideal timing and phase. Increase the energy per bit relative to the noise density (E<sub>b</sub>/N<sub>0</sub>) and the four peaks narrow. Fewer samples cross a decision boundary, so the bit error rate (BER) falls.</p>
+      <p>This independent control uses the same random samples to explore QPSK with ideal timing and phase. Increase the energy per bit relative to the noise density (E<sub>b</sub>/N<sub>0</sub>) and the four peaks narrow. Fewer samples cross a decision boundary, so the bit error rate (BER) falls.</p>
       <figure class="experiment">
         <div class="static-signal"><img src="../assets/iq.svg" alt="Four clusters of noisy QPSK samples in the I/Q plane"></div>
         <div class="interactive">
@@ -85,7 +103,7 @@
         <figcaption>Example Gray mapping. The receiver selects the nearest ideal point. With ideal phase and timing, this is equivalent to deciding the sign of I and Q separately.</figcaption>
       </figure>
     </section>
-    <section>
+    <section id="filters">
       <h2>Pulse shaping and the matched filter</h2>
       <p>I upsampled the symbols and shaped them with a root-raised-cosine (RRC) filter before adding complex white Gaussian noise. The roll-off controls excess bandwidth. The finite filter span trades processing cost and delay against how closely the filter approximates the ideal response.</p>
       <p>The receiver applies a matched RRC filter and samples at the symbol centers after accounting for filter delay. The ideal transmit–receive cascade is raised cosine, with zeros at all other symbol-spaced sampling instants. That property suppresses intersymbol interference at the decision times. Noise can still move a sample across a decision boundary.</p>

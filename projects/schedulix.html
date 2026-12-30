@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="When a delivery date slips, which activity caused it? I built Schedulix with one other developer to help planners trace schedule changes back to the dependencies that drive a milestone.">
+  <meta name="description" content="When a delivery date slips, which activity caused it? I worked on a two-person development team to build Schedulix to help planners trace schedule changes back to the dependencies that drive a milestone.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/schedulix.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta property="og:title" content="Schedulix | Kian Abbasi">
-  <meta property="og:description" content="When a delivery date slips, which activity caused it? I built Schedulix with one other developer to help planners trace schedule changes back to the dependencies that drive a milestone.">
+  <meta property="og:description" content="When a delivery date slips, which activity caused it? I worked on a two-person development team to build Schedulix to help planners trace schedule changes back to the dependencies that drive a milestone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/schedulix.html">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
@@ -17,6 +17,8 @@
   <meta name="theme-color" content="#081b2a">
   <title>Schedulix | Kian Abbasi</title>
   <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../studies.css">
+  <script defer src="../studies.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -31,12 +33,28 @@
       <div class="wrap case-width">
         <p class="eyebrow">Project controls · Web application</p>
         <h1>Schedulix</h1>
-        <p class="hero-description">When a delivery date slips, which activity caused it? I built Schedulix with one other developer to help planners trace schedule changes back to the dependencies that drive a milestone.</p>
+        <p class="hero-description">When a delivery date slips, which activity caused it? I worked on a two-person development team to build Schedulix to help planners trace schedule changes back to the dependencies that drive a milestone.</p>
 
       </div>
     </header>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#example">Delay simulation</a><a href="#workflow">Workflow</a><a href="#screens">Product screenshots</a><a href="#limits">Assumptions</a></div></nav>
     <article class="wrap case-width case-body">
-    <section><h2>Tracing a delayed milestone</h2><p>Schedulix is a web application for planners and project controls teams working with complex project schedules. It brings schedules from Primavera P6 and Microsoft Project into an interactive workspace where teams can inspect timelines, trace dependencies, compare schedule updates and evaluate delivery risk.</p>
+    <section id="example">
+      <h2>When does a delay move the deadline?</h2>
+      <p>In this example, parts procurement takes three days and frame fabrication takes five. Both start on day zero. Assembly takes two days and requires both inputs. Move the slider to delay the parts and see which activity controls completion.</p>
+      <figure class="lab" data-scene="schedulix">
+        <div class="study-meta"><span>Critical path</span><span>Worked example</span></div>
+        <div class="lab-panels" aria-hidden="true"><canvas width="420" height="260"></canvas><canvas width="420" height="260"></canvas></div>
+        <div class="study-tools">
+          <button type="button">Play</button>
+          <input type="range" aria-label="Delay to parts delivery in days" min="0" step="1">
+          <output aria-live="off"></output>
+        </div>
+        <figcaption>The network and Gantt chart use a simplified finish-to-start schedule. The dashed line marks the original completion date. The example uses synthetic activities and durations.</figcaption>
+      </figure>
+      <p>The earliest finish is max(3 + delay, 5) + 2 days. Procurement starts with two days of total float. A two-day delay consumes that float, a four-day delay moves completion by two days, and the driving path changes from frame fabrication to parts procurement.</p>
+    </section>
+    <section id="workflow"><h2>Tracing a delayed milestone</h2><p>Schedulix is a web application for planners and project controls teams working with complex project schedules. It brings schedules from Primavera P6 and Microsoft Project into an interactive workspace where teams can inspect timelines, trace dependencies, compare schedule updates and evaluate delivery risk.</p>
     <p>Suppose a completion milestone moves in the latest update. A planner can open the Gantt view to see the activities in context, trace the path driving the milestone, and check how much float the activities have. That helps the team identify which delays could affect the finish date and focus its discussion on the work that matters most.</p>
 
       <figure class="workflow"><ol class="diagram">
@@ -46,9 +64,14 @@
           <li><strong>Prioritize</strong><div>Use float to identify activities needing attention</div></li>
         </ol><figcaption>Example workflow for investigating a change to a delivery milestone.</figcaption></figure>
     </section>
-    <section><h2>Product screenshots</h2><p>The first view shows the schedule and the logic around a selected activity. The second follows the chain of activities driving a completion milestone.</p>
+    <section id="screens"><h2>Product screenshots</h2><p>The first view shows the schedule and the logic around a selected activity. The second follows the chain of activities driving a completion milestone.</p>
     <figure class="evidence-figure"><a href="../assets/schedulix-gantt.webp"><img loading="lazy" src="../assets/schedulix-gantt.webp" alt="Schedulix Gantt chart next to a hierarchy of project activities, with a dependency diagram below" width="2000" height="1222"></a><figcaption>Schedulix product screenshot showing a Gantt schedule and activity dependencies.</figcaption></figure>
+    <p>The Gantt view gives dates and activity context. To explain a changed milestone, follow the predecessor chain backwards from the selected finish and compare it with the previous update. A late activity can be irrelevant to that milestone if its path still has enough float.</p>
     <figure class="evidence-figure"><a href="../assets/schedulix-critical-path.webp"><img loading="lazy" src="../assets/schedulix-critical-path.webp" alt="Schedulix critical-path panel displaying the activity chain driving a project-completion milestone" width="2000" height="1222"></a><figcaption>Schedulix product screenshot showing the driving path to a completion milestone.</figcaption></figure>
+    </section>
+    <section id="limits">
+      <h2>What changes in a real schedule</h2>
+      <p>The example uses one calendar and a single type of dependency. In a project file, working calendars, lag, date constraints and changes to the relationships can all affect the finish. A useful review separates a change in activity duration from a change in schedule logic.</p>
     </section>
       <nav class="case-end" aria-label="More work">
         <a href="../index.html#projects">← All projects</a>

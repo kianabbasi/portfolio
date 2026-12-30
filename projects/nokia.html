@@ -17,6 +17,8 @@
   <meta name="theme-color" content="#081b2a">
   <title>Optical test engineering at Nokia | Kian Abbasi</title>
   <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../studies.css">
+  <script defer src="../studies.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,12 +36,28 @@
         <p class="hero-description">I tested wavelength-selective switches, compared two methods for estimating optical signal-to-noise ratio and built software that cut reporting time by about 75%.</p>
       </div>
     </header>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#transient">Transient test</a><a href="#estimators">Estimation</a><a href="#station">Test station</a><a href="#reports">Automation</a></div></nav>
     <article class="wrap case-width case-body">
-    <section>
+    <section id="transient">
+      <h2>A spike between two steady readings</h2>
+      <p>A switch can look well isolated before and after a routing change while briefly leaking power during the transition. Play the sweep to see why the peak matters. Moving the marker outside the spike illustrates how a single sample could miss it.</p>
+      <figure class="lab" data-scene="nokia">
+        <div class="study-meta"><span>Port isolation</span><span>Illustrative signal</span></div>
+        <div class="lab-panels" aria-hidden="true"><canvas width="420" height="260"></canvas><canvas width="420" height="260"></canvas></div>
+        <div class="study-tools">
+          <button type="button">Play</button>
+          <input type="range" aria-label="Normalized observation time" min="0" step="1">
+          <output aria-live="off"></output>
+        </div>
+        <figcaption>This simplified optical path and synthetic power trace illustrate a transient. The axes are normalized. No Nokia test data, product thresholds or internal diagrams are shown.</figcaption>
+      </figure>
+      <p>The test starts with a reference power at the monitored port. I then route the signal to other ports and inspect the largest transient at the original port. For a fixed reference, a larger leakage peak means weaker isolation.</p>
+    </section>
+    <section id="estimators">
       <h2>Comparing estimators under noise</h2>
       <p>Optical signal-to-noise ratio describes how much signal power stands above the noise in a reference bandwidth. I compared two estimation algorithms using simulated noisy measurements. I wanted to know how close each estimate came to the reference and how sensitive it was to measurement noise.</p>
     </section>
-    <section>
+    <section id="station">
       <h2>Checking the measurement chain</h2>
       <p>I built and calibrated two optical test stations. A wavelength-selective switch routes individual wavelengths to different output ports. To test isolation, I measured power at one port while commanding the switch to route light elsewhere. A brief leakage spike can disappear in a steady-state reading.</p>
       <p>I implemented FFT filtering to suppress baseline noise in oscilloscope traces and automated checks for photodiode saturation. When the detector approached saturation, the test routine adjusted the optical attenuator. This helped distinguish a measurement problem from behaviour in the device.</p>
@@ -53,7 +71,7 @@
         <figcaption>Conceptual workflow for a transient port-isolation test.</figcaption>
       </figure>
     </section>
-    <section>
+    <section id="reports">
       <h2>Automating test reports</h2>
       <p>I migrated MATLAB test routines to Python and developed an AI-assisted report generator within the team’s existing framework. It automated measurement analysis and specification checks across 20 report types. I verified report generation with a suite of 306 tests.</p>
       <aside><strong>About 75% less reporting time</strong>Preparing reports took roughly a quarter of the previous time. Engineers could review each result alongside its supporting measurements.</aside>

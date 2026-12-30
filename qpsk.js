@@ -17,12 +17,15 @@
     t = (t + Math.imul(t ^ t >>> 7, 61 | t)) ^ t;
     return ((t ^ t >>> 14) >>> 0) / 4294967296 + 0.5 / 4294967296;
   }
+  const sign = new Int8Array(3200);
   const signedNoise = new Float64Array(count);
   for (let i = 0; i < count; i += 2) {
     const r = Math.sqrt(-2 * Math.log(random()));
     const angle = random() * Math.PI * 2;
-    signedNoise[i] = (random() < .5 ? 1 : -1) * r * Math.cos(angle);
-    signedNoise[i+1] = (random() < .5 ? 1 : -1) * r * Math.sin(angle);
+    const a=random()<.5?1:-1, b=random()<.5?1:-1;
+    if(i<sign.length){sign[i]=a;sign[i+1]=b;}
+    signedNoise[i] = a * r * Math.cos(angle);
+    signedNoise[i+1] = b * r * Math.sin(angle);
   }
 
   function estimate(db) {
@@ -106,6 +109,7 @@
 
   const rate = value => (value*100).toFixed(value===0 ? 2 : value<.0001 ? 5 : 4)+'%';
   const sweep = Array.from({length:21}, (_,i)=>estimate(i/2));
+  panel.samples={sign,signedNoise:signedNoise.subarray(0,sign.length),sweep};
   function refresh() {
     const v = sweep[Number(input.value)*2];
     const set = (key,value) => {

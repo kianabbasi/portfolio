@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="../styles.css?v=9">
   <link rel="stylesheet" href="../photonics.css?v=2">
   <script src="../photonics.js?v=2" defer></script>
+  <link rel="stylesheet" href="../studies.css">
+  <script defer src="../studies.js"></script>
 </head><body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -47,11 +49,26 @@
     </header>
     <nav class="section-links" aria-label="Study sections">
       <div class="wrap">
-        <a href="#design">Design</a><a href="#results">Results</a><a href="#checks">Verification</a><a href="#quantum">Interference</a><a href="#layout">Chip layout</a>
+        <a href="#phase">Switching</a><a href="#design">Design</a><a href="#results">Results</a><a href="#checks">Verification</a><a href="#quantum">Interference</a><a href="#layout">Chip layout</a>
         <a href="../assets/photonics/research_summary.pdf">One-page summary ↗</a>
       </div>
     </nav>
 <article class="wrap case-width case-body">
+<section id="phase">
+  <h2>How phase steers the light</h2>
+  <p>With equal power in two arms, the relative phase determines which output receives the light. Move the phase through half a cycle to swap the bright and dark ports. At a quarter cycle the power divides equally.</p>
+  <figure class="lab" data-scene="silicon-photonics">
+        <div class="study-meta"><span>Phase sweep</span><span>Ideal 50/50 couplers</span></div>
+        <div class="lab-panels" aria-hidden="true"><canvas width="420" height="260"></canvas><canvas width="420" height="260"></canvas></div>
+        <div class="study-tools">
+          <button type="button">Play</button>
+          <input type="range" aria-label="Relative phase in degrees" min="0" step="1">
+          <output aria-live="off"></output>
+        </div>
+        <figcaption>For this lossless example, the through and cross powers follow cos²(Δφ/2) and sin²(Δφ/2). The diagram labels the two ports P1 and P2. The separate design comparison below includes fabrication variation.</figcaption>
+      </figure>
+  <p>Real splitters can give the arms unequal amplitudes. Changing the phase can bring two fields into opposition, but complete cancellation also requires equal amplitudes. That is why the study varied the splitter geometry.</p>
+</section>
 <section id="design">
 <p class="eyebrow">Device geometry</p>
 <h2>One coupling section or two?</h2>

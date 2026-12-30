@@ -8,6 +8,22 @@ Open `index.html` in a browser to preview the site. The portfolio uses HTML, CSS
 
 At 5 dB, the simulation produces 1,241 bit errors. The analytical BER is about 0.005954. The CSV reports rates as fractions and the interactive display uses percentages. Each interval is a pointwise 95% Wilson interval. This browser demonstration uses ideal coherent QPSK and is separate from the Python transceiver with pulse shaping.
 
+## Interactive case studies
+
+The paired canvases in [studies.js](studies.js) use one independent variable per example. The home page lets readers switch from animations to design images. The case studies include keyboard sliders, playback buttons and captions. Automatic playback runs once and respects reduced-motion preferences.
+
+| Study | Basis of the animation |
+| --- | --- |
+| Compass | Ideal linear analyser with 70% polarization at 30°. The design photos and sketch are separate. |
+| Interferometer | Lossless balanced couplers. The study reports the simulated spectra separately. |
+| QPSK | First 1,600 symbols and full error counts from the seeded 200,000-bit sweep in qpsk.js. |
+| QSET | Ellipse axis ratios and pass margins from three MATLAB samples. The KiCad board uses a 60 mm illustrative edge and omits the feed. |
+| Dispenser | [Team assembly, prototype and firmware](https://github.com/kianabbasi/Automated-Fluid-Dispenser). Times exclude indexing and alignment. |
+| Schedulix | Worked scheduling example with two parallel activities and a shared successor. |
+| Nokia | Illustrative normalized trace with synthetic noise and a short peak. |
+
+To regenerate the 72-view board atlas, run `bash tools/render_patch.sh` from the repository root with KiCad 10, Node.js and sharp available. The [KiCad file](assets/qset/patch.kicad_pcb) is a reconstruction for visualization only. Dimensions of the simulated patch take precedence over preliminary design sketches.
+
 ## Photonics figures
 
 The PNGs are [KLayout exports](tools/export_layout.py) of [chip.gds](assets/photonics/chip.gds) from the [simulation archive](https://github.com/kianabbasi/silicon-photonics-mzi/tree/main/results). Run `python tools/export_layout.py` with `klayout==0.30.14` installed to reproduce them. The viewer shows silicon on layer 1/0 and port text on layer 11/0. The gold dimensions are KLayout ruler annotations. The script leaves the design file unchanged.

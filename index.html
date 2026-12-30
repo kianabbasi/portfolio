@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in statistical modelling, Monte Carlo simulation and optical testing at Nokia.">
+  <meta name="description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in electronics, software, statistical modelling and optical testing at Nokia.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="./assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <meta property="og:title" content="Kian Abbasi | Quantitative research &amp; engineering">
-  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in statistical modelling, Monte Carlo simulation and optical testing at Nokia.">
+  <meta property="og:title" content="Kian Abbasi | Electrical engineering, software &amp; research">
+  <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Explore my work in electronics, software, statistical modelling and optical testing at Nokia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
   <meta property="og:image:alt" content="Kian Abbasi · Electrical engineering, photonics, RF and signal processing">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081b2a">
-  <title>Kian Abbasi | Quantitative research &amp; engineering</title>
+  <title>Kian Abbasi | Electrical engineering, software &amp; research</title>
   <link rel="stylesheet" href="./styles.css?v=9">
-  <script src="./qpsk.js" defer></script>
+  <script src="./qpsk.js?v=2" defer></script>
+  <link rel="stylesheet" href="./studies.css">
+  <script defer src="./studies.js"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,8 +41,8 @@
         <div class="bio">
           <p class="eyebrow">Queen’s University · Electrical Engineering</p>
           <h1 id="intro-title">Kian Abbasi<span>.</span></h1>
-          <p class="hero-focus">Quantitative research &amp; signal processing</p>
-          <p class="hero-description">I use statistical models to extract signals from noisy measurements. At Queen’s, I estimated the Sun’s position from polarized light. At Nokia, I tested optical switches and automated data analysis.</p>
+          <p class="hero-focus">Engineering, software &amp; applied research</p>
+          <p class="hero-description">I build hardware and write software to test how well models predict the real world. At Queen’s, I estimated the Sun’s direction from polarized light. At Nokia, I automated tests for optical switches.</p>
           <div class="actions">
             <a class="button" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
@@ -72,22 +74,30 @@
     </section>
 
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected work</h2>
+      <div class="project-heading">
+        <h2 id="projects-title">Selected work</h2>
+        <div class="views" hidden role="group" aria-label="Project previews">
+          <button type="button" value="motion" aria-pressed="true">Animations</button>
+          <button type="button" value="assets" aria-pressed="false">Design views</button>
+        </div>
+      </div>
       <div class="project-grid">
         <a class="card" href="./projects/compass.html">
-          <div class="card-media detail">
-            <img class="card-image compass" src="./assets/compass-cad.webp" alt="" loading="lazy" width="1210" height="775">
+          <div class="card-media" data-scene="compass" aria-hidden="true">
+            <img class="card-image compass" src="./assets/compass-cad.webp" loading="lazy" alt="">
+            <canvas width="420" height="260"></canvas>
           </div>
           <div class="card-body">
             <p class="eyebrow">NSERC USRA · Regression</p>
             <h3 id="compass-title">Skylight polarization compass</h3>
             <p>I built a camera to measure polarized skylight and trained a linear model to estimate solar azimuth. I evaluated the errors against a Rayleigh scattering simulation.</p>
-            <span class="text-link">Research and camera design <span aria-hidden="true">→</span></span>
+            <span class="text-link">Explore the camera and model <span aria-hidden="true">→</span></span>
           </div>
         </a>
         <a class="card" href="./projects/silicon-photonics.html">
-          <div class="card-media detail">
-            <img class="card-image" src="./assets/photonics/klayout-ports.png" alt="" width="1920" height="1140">
+          <div class="card-media" data-scene="silicon-photonics" aria-hidden="true">
+            <img class="card-image" src="./assets/photonics/klayout-ports.png" loading="lazy" alt="">
+            <canvas width="420" height="260"></canvas>
           </div>
           <div class="card-body">
             <p class="eyebrow">Silicon photonics · Model validation</p>
@@ -97,14 +107,9 @@
           </div>
         </a>
         <a class="card" href="./projects/simulator.html">
-          <div class="card-media" aria-hidden="true">
-            <img class="card-image" src="./assets/iq.svg" alt="" loading="lazy" width="600" height="300">
-            <svg class="symbols" viewBox="0 0 600 300" fill="none" stroke="#9cfff0" stroke-width="3">
-              <circle cx="221" cy="71" r="38"/>
-              <circle cx="379" cy="71" r="38"/>
-              <circle cx="379" cy="229" r="38"/>
-              <circle cx="221" cy="229" r="38"/>
-            </svg>
+          <div class="card-media" data-scene="simulator" aria-hidden="true">
+            <img class="card-image drawing" src="./assets/qpsk-theory.png" loading="lazy" alt="">
+            <canvas width="420" height="260"></canvas>
           </div>
           <div class="card-body">
             <p class="eyebrow">Python · Monte Carlo</p>
@@ -114,24 +119,33 @@
           </div>
         </a>
         <a class="card" href="./projects/qset.html">
-          <div class="card-media" aria-hidden="true">
-            <img class="card-image" src="./assets/patch.svg" alt="" loading="lazy" width="600" height="300">
-            <svg class="radiation" viewBox="0 0 600 300" fill="none" stroke="#bbfaff" stroke-width="3">
-              <ellipse cx="300" cy="111" rx="78" ry="23"/>
-              <ellipse cx="300" cy="82" rx="115" ry="32"/>
-              <ellipse cx="300" cy="55" rx="150" ry="41"/>
-            </svg>
+          <div class="card-media" data-scene="qset" aria-hidden="true">
+            <img class="card-image board-picture" src="./assets/qset/kicad.png" loading="lazy" alt="">
+            <canvas width="420" height="260"></canvas>
           </div>
           <div class="card-body">
             <p class="eyebrow">QSET · RF simulation</p>
             <h3 id="qset-title">CubeSat antenna</h3>
             <p>My antenna met both design targets at 2.425 GHz. Testing the band edges revealed a polarization problem that the centre measurement missed.</p>
-            <span class="text-link">See the frequency tests <span aria-hidden="true">→</span></span>
+            <span class="text-link">Inspect the PCB and results <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card" href="./projects/dispenser.html">
+          <div class="card-media" data-scene="dispenser" aria-hidden="true">
+            <img class="card-image drawing" src="./assets/dispenser-drawing.png" loading="lazy" alt="">
+            <canvas width="420" height="260"></canvas>
+          </div>
+          <div class="card-body">
+            <p class="eyebrow">Embedded systems · Mechatronics</p>
+            <h3>Automated fluid dispenser</h3>
+            <p>Our four-person team built a five-position dispenser. The controller uses infrared feedback to align the rack, then times a servo gate and a peristaltic pump.</p>
+            <span class="text-link">See the prototype and firmware <span aria-hidden="true">→</span></span>
           </div>
         </a>
         <a class="card" href="./projects/schedulix.html">
-          <div class="card-media detail">
-            <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" alt="" loading="lazy" width="2000" height="1222">
+          <div class="card-media" data-scene="schedulix" aria-hidden="true">
+            <img class="card-image schedulix" src="./assets/schedulix-gantt.webp" loading="lazy" alt="">
+            <canvas width="420" height="260"></canvas>
           </div>
           <div class="card-body">
             <p class="eyebrow">Team project · Software</p>
@@ -182,7 +196,7 @@
       <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
         <div>
           <h2 id="contact-title">Get in touch</h2>
-          <p>I’m seeking a Summer 2027 internship in quantitative research or engineering.</p>
+          <p>I’m looking for a Summer 2027 internship in engineering, software or applied research.</p>
           <a class="email" href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a>
         </div>
         <div class="actions">

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I modeled a circularly polarized antenna for the Queen’s University Space Engineering Team. The design met both targets at the center frequency. Polarization at the band edges remained the limiting factor.">
+  <meta name="description" content="I modeled a circularly polarized antenna for the Queen’s University Space Engineering Team. The design met both targets at the centre frequency. Polarization at the band edges remained the limiting factor.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/qset.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta property="og:title" content="CubeSat S-band patch antenna | Kian Abbasi">
-  <meta property="og:description" content="I modeled a circularly polarized antenna for the Queen’s University Space Engineering Team. The design met both targets at the center frequency. Polarization at the band edges remained the limiting factor.">
+  <meta property="og:description" content="I modeled a circularly polarized antenna for the Queen’s University Space Engineering Team. The design met both targets at the centre frequency. Polarization at the band edges remained the limiting factor.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/qset.html">
   <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
@@ -17,6 +17,8 @@
   <meta name="theme-color" content="#081b2a">
   <title>CubeSat S-band patch antenna | Kian Abbasi</title>
   <link rel="stylesheet" href="../styles.css?v=9">
+  <link rel="stylesheet" href="../studies.css">
+  <script defer src="../studies.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -31,21 +33,48 @@
       <div class="wrap case-width">
         <p class="eyebrow">QSET · Antenna design</p>
         <h1>CubeSat S-band patch antenna</h1>
-        <p class="hero-description">I modeled a circularly polarized antenna for the Queen’s University Space Engineering Team. The design met both targets at the center frequency. Polarization at the band edges remained the limiting factor.</p>
+        <p class="hero-description">I modeled a circularly polarized antenna for the Queen’s University Space Engineering Team. The design met both targets at the centre frequency. Polarization at the band edges remained the limiting factor.</p>
 
       </div>
     </header>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#geometry">3D board</a><a href="#performance">Polarization</a><a href="#samples">Test results</a><a href="#budget">Link budget</a></div></nav>
     <article class="wrap case-width case-body">
-    <section><h2>Where the patch met its targets</h2><p>I modeled a 39.60 mm square patch with two opposite 6.75 mm corner truncations and a single coaxial feed. I checked the impedance match and polarization at three frequencies across the 2.400–2.450 GHz band.</p>
+    <section id="geometry">
+      <h2>Two corner cuts control polarization</h2>
+      <p>The square patch supports two orthogonal modes. Removing copper at opposite corners slightly separates their resonances. The design challenge is to excite both with similar strength and a quarter-cycle phase difference at the operating frequency.</p>
+      <figure class="board-view">
+        <img class="poster" src="../assets/qset/kicad.png" alt="KiCad reconstruction of a square copper patch with two opposite corners removed" width="1350" height="840">
+        <canvas width="720" height="432" role="img" aria-label="Rotatable KiCad model of the patch with two opposite corner cuts"></canvas>
+        <div class="board-tools"><label for="turn">Rotate board</label><input type="range" id="turn" min="0" max="71" value="7"><output for="turn"></output></div>
+        <figcaption>KiCad reconstruction of the 39.60 mm patch with 6.75 mm corner cuts. The 60 mm board outline is illustrative. The feed is omitted. This geometry view is separate from the MATLAB simulation.</figcaption>
+      </figure>
+      <div class="study-links"><a href="../assets/qset/kicad.png">Full KiCad render ↗</a><a download href="../assets/qset/patch.kicad_pcb">KiCad board file ↓</a><a href="https://github.com/kianabbasi/portfolio/blob/main/tools/render_patch.sh">Render script ↗</a></div>
+    </section>
+    <section id="performance">
+      <h2>What changes at the band edges?</h2>
+      <p>Select a frequency to see the polarization ellipse implied by the simulated axial ratio. A circle represents ideal circular polarization. A flatter ellipse means the field is stronger along one axis.</p>
+      <figure class="lab" data-scene="qset">
+        <div class="study-meta"><span>Broadside field</span><span>Three MATLAB samples</span></div>
+        <div class="lab-panels" aria-hidden="true"><canvas width="420" height="260"></canvas><canvas width="420" height="260"></canvas></div>
+        <div class="study-tools">
+          <button type="button">Play</button><select aria-label="Carrier frequency"><option value="0">2.400 GHz</option><option value="1" selected>2.425 GHz</option><option value="2">2.450 GHz</option></select>
+          <input type="range" aria-label="Electric field rotation in degrees" min="0" step="1">
+          <output aria-live="off"></output>
+        </div>
+        <figcaption>The gold vector traces an ellipse with minor-to-major axis ratio 10<sup>−AR/20</sup>. The ellipse orientation and rotation direction are illustrative. Positive margins indicate a pass against 3 dB for axial ratio and −10 dB for S₁₁.</figcaption>
+      </figure>
+      <p>At 2.450 GHz, the impedance match still passes by 0.193 dB while axial ratio misses by 0.674 dB. Improving the match alone would leave the polarization problem unresolved.</p>
+    </section>
+    <section id="samples"><h2>Where the patch met its targets</h2><p>I modeled a 39.60 mm square patch with two opposite 6.75 mm corner truncations and a single coaxial feed. I checked the impedance match and polarization at three frequencies across the 2.400–2.450 GHz band.</p>
     <figure class="evidence-figure"><a href="../assets/qset-axial-ratio.png"><img loading="lazy" src="../assets/qset-axial-ratio.png" alt="Axial ratio at 2.400, 2.425 and 2.450 GHz is 3.582, 1.393 and 3.674 dB, respectively. The design target is 3 dB." width="1320" height="600"></a><figcaption>Broadside axial ratio from the MATLAB simulation notes. The three markers are individual samples.</figcaption></figure>
     <div class="table-wrap"><table><caption>Simulated response at three frequencies</caption><thead><tr><th scope="col">Frequency</th><th scope="col">Axial ratio</th><th scope="col">S₁₁</th></tr></thead><tbody><tr><th scope="row">2.400 GHz</th><td>3.582 dB</td><td>−12.279 dB</td></tr><tr><th scope="row">2.425 GHz</th><td>1.393 dB</td><td>−10.576 dB</td></tr><tr><th scope="row">2.450 GHz</th><td>3.674 dB</td><td>−10.193 dB</td></tr></tbody></table></div>
-    <p>The center sample met the 3 dB axial-ratio and −10 dB S₁₁ targets. The axial ratio exceeded its target at both sampled band edges. Full-band and hardware validation would require further work.</p></section>
+    <p>The centre sample met the 3 dB axial-ratio and −10 dB S₁₁ targets. The axial ratio exceeded its target at both sampled band edges. Full-band and hardware validation would require further work.</p></section>
     <section>
       <h2>Antenna design and simulation</h2>
-      <p>I used MATLAB Antenna Toolbox to model a 50 Ω, single-feed microstrip patch. Truncating opposite corners perturbs two orthogonal patch modes. Circular polarization depends on exciting those modes with nearly equal amplitudes and a 90° phase difference. I varied the patch size, corner cuts and feed position and checked how mesh settings affected the simulated impedance match and broadside axial ratio.</p>
+      <p>I used MATLAB Antenna Toolbox to model a 50 Ω, single-feed microstrip patch. I varied the patch size, corner cuts and feed position and checked how mesh settings affected the simulated impedance match and broadside axial ratio.</p>
       <p>The initial study used a published CubeSat patch as a starting point. <a href="https://doi.org/10.1109/WiSPNET.2017.8300049">Rather and Suganthi, <cite>Electrically Small S-band Antenna for CubeSat Applications</cite></a></p>
     </section>
-    <section>
+    <section id="budget">
       <h2>RF link-budget analysis</h2>
       <p>I worked on a preliminary link budget to relate the radio and antenna choices to the ground receiver’s available margin. The budget starts with transmit power and antenna gains, then subtracts free-space path loss and other losses such as feed and polarization mismatch. Receiver noise turns the resulting received power into a carrier-to-noise density ratio, C/N<sub>0</sub>.</p>
       <p>Subtracting 10 log<sub>10</sub> of the bit rate from C/N<sub>0</sub> gives the available E<sub>b</sub>/N<sub>0</sub>. Comparing it with the value required for a target error rate gives the link margin for an assumed modulation and coding scheme. This made it possible to reason about how changes in data rate, antenna gain and path loss affect whether a link can close.</p>
@@ -63,7 +92,7 @@
     </section>
       <nav class="case-end" aria-label="More work">
         <a href="../index.html#projects">← All projects</a>
-        <a href="./schedulix.html">Next · Schedulix →</a>
+        <a href="./dispenser.html">Next · Automated fluid dispenser →</a>
       </nav>
     </article>
   </main>
