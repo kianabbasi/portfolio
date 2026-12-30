@@ -2,6 +2,10 @@
 
 Open `index.html` in a browser to preview the site. The portfolio uses HTML, CSS and vanilla JavaScript with no build step.
 
+## Homepage illustration
+
+[switch.js](switch.js) draws an orthographic concept illustration of the Mach–Zehnder switch. The package, bond wires, scale and visible colours are artistic choices. Switching the output varies the relative phase between zero and π using ideal balanced couplers. The brief pulse shows the direction of travel. The [case study](projects/silicon-photonics.html) contains the actual layout, model comparison and data. Reduced motion displays the selected state immediately. Without scripts, the homepage shows the KLayout export.
+
 ## Homepage highlights
 
 The six project summaries in [index.html](index.html) pair tools with results and direct links to evidence. [highlights.js](highlights.js) adds skill filters and a project selector. Without JavaScript, all six case study links and images remain available. To add a study, pair a selector with its article using `aria-controls`. Skill counts come from each selector’s `data-topics` attribute.

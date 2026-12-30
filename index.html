@@ -11,17 +11,19 @@
   <meta property="og:description" content="Queen’s University electrical engineering student and NSERC USRA recipient. Project highlights in electronics, software, statistical modelling and optical testing at Nokia.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/">
-  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/preview.png">
-  <meta property="og:image:alt" content="Kian Abbasi · Electrical engineering, photonics, RF and signal processing">
+  <meta property="og:image" content="https://kianabbasi.github.io/portfolio/assets/portfolio-cover.jpg">
+  <meta property="og:image:alt" content="Kian Abbasi, electrical engineering at Queen’s University, with an illustration of a silicon photonic switch">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081b2a">
   <title>Kian Abbasi | Electrical engineering, software &amp; research</title>
   <link rel="stylesheet" href="./styles.css?v=9">
-  <script src="./qpsk.js?v=2" defer></script>
+  <link rel="stylesheet" href="./cover.css">
+  <script src="./switch.js" defer></script>
+  <script src="./qpsk.js?v=3" defer></script>
   <link rel="stylesheet" href="./studies.css">
   <link rel="stylesheet" href="./highlights.css">
   <script defer src="./highlights.js"></script>
-  <script defer src="./studies.js?v=2"></script>
+  <script defer src="./studies.js?v=3"></script>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -44,29 +46,28 @@
           <p class="eyebrow">Queen’s University · Electrical Engineering</p>
           <h1 id="intro-title">Kian Abbasi<span>.</span></h1>
           <p class="hero-focus">Engineering, software &amp; applied research</p>
-          <p class="hero-description">I build hardware and write software to test how well models predict the real world. At Queen’s, I estimated the Sun’s direction from polarized light. At Nokia, I automated tests for optical switches.</p>
+          <p class="hero-description">At Queen’s, I built a camera to estimate the Sun’s direction from polarized light. At Nokia, I wrote software to test optical switches.</p>
           <div class="actions">
-            <a class="button" href="#projects">Project highlights <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a class="profile-link" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="profile-link" href="https://www.linkedin.com/in/kian-abbasi/">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="experiment">
-          <div class="static-signal"><img src="./assets/iq.svg" alt="Four clusters of noisy QPSK samples in the I/Q plane"></div>
-          <div class="interactive">
-            <div class="plot-heading"><span>QPSK signal density</span><a href="./projects/simulator.html#method">Method ↗</a></div>
-            <canvas width="600" height="336" role="img" aria-label="Theoretical probability density of in-phase and quadrature samples. Four peaks sharpen as the signal-to-noise ratio increases. Height is normalized to the peak."></canvas>
-            <div class="tuning">
-              <label for="ratio">E<sub>b</sub>/N<sub>0</sub></label>
-              <input type="range" min="0" max="10" step=".5" value="5" id="ratio" aria-label="Energy per bit to noise density ratio in decibels">
-              <output for="ratio" data-ratio></output>
-            </div>
-            <div class="readout" aria-live="polite" aria-atomic="true">
-              <span>Simulated BER <b data-observed></b></span>
-              <span>Theoretical BER <b data-expected></b></span>
-            </div>
+        <figure class="optical-switch">
+          <div class="chip-stage">
+            <img src="./assets/photonics/klayout-ports.png" alt="KLayout view of the input waveguides of the silicon photonic switch">
+            <canvas width="1440" height="980" role="img" aria-label="Concept illustration of a Mach–Zehnder switch. Light splits between two arms and recombines at one of two output ports."></canvas>
           </div>
+          <figcaption>
+            <a href="./projects/silicon-photonics.html">Mach–Zehnder switch <span aria-hidden="true">↗</span></a>
+            <span class="model-label">Concept view</span>
+            <button type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
+              Switch output
+            </button>
+            <output aria-live="polite"></output>
+          </figcaption>
         </figure>
-
       </div>
       <div class="wrap credentials">
         <a href="./projects/compass.html"><strong>NSERC USRA</strong><span>One of eight recipients in Queen’s ECE · 2025</span></a>

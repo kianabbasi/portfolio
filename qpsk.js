@@ -1,8 +1,12 @@
 // Gray-coded QPSK, ideal coherent detection, unit symbol energy.
 // Share the same bits and standard normal draws across the noise sweep.
-(() => {
-  const panel = document.querySelector('.experiment');
-  if (!panel) return;
+(function initializeQpsk(panel) {
+  if (!panel) {
+    // Leave the homepage idle until the digital link preview is requested.
+    const preview = document.querySelector('.card-media[data-scene="simulator"]');
+    if (preview) preview.addEventListener('preview', () => initializeQpsk(preview), {once:true});
+    return;
+  }
   const canvas = panel.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -110,6 +114,7 @@
   const rate = value => (value*100).toFixed(value===0 ? 2 : value<.0001 ? 5 : 4)+'%';
   const sweep = Array.from({length:21}, (_,i)=>estimate(i/2));
   panel.samples={sign,signedNoise:signedNoise.subarray(0,sign.length),sweep};
+  if (!input) return;
   function refresh() {
     const v = sweep[Number(input.value)*2];
     const set = (key,value) => {
@@ -136,4 +141,4 @@
   refresh();
   if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(canvas);
   else window.addEventListener('resize',refresh);
-})();
+})(document.querySelector('.experiment'));

@@ -7,7 +7,7 @@
   const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
   const clamp=x=>Math.min(1,Math.max(0,x));
   const font='ui-monospace, Consolas, monospace';
-  const qpsk=document.querySelector('.experiment')?.samples;
+  let qpsk=document.querySelector('.experiment')?.samples;
 
   function sheet(canvas) {
     // Keep a fixed design space for an accurate, sharp export on small screens.
@@ -263,7 +263,14 @@
   function mount(el){
     const key=el.dataset.scene, isCard=el.classList.contains('card-media');
     const scene=scenes[key];
-    if(!scene || (key==='simulator'&&!qpsk))return;
+    if(!scene)return;
+    if(key==='simulator'&&!qpsk){
+      if(isCard) el.addEventListener('preview',()=>{
+        qpsk=el.samples;
+        if(qpsk)mount(el);
+      },{once:true});
+      return;
+    }
     const left=sheet(el.querySelector('canvas'));
     const second=el.querySelectorAll('canvas')[1];
     // Older cached home pages may still contain a single preview canvas.

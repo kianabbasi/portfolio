@@ -1,0 +1,67 @@
+/* Keep the illustration part of the page, including at narrow widths. */
+.home .hero {
+  background:radial-gradient(ellipse at 73% 39%, #103b50 0%, #0a2536 32%, transparent 62%),var(--navy);
+}
+.home .lead {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  gap:3%;padding-block:clamp(2.25rem,3.5vw,3.35rem) clamp(2.6rem,4vw,3.75rem);
+}
+.home .bio .hero-description {max-width:47ch}
+.home .hero .actions {align-items:center;gap:.6rem clamp(1.1rem,1.9vw,1.75rem)}
+.profile-link,.optical-switch figcaption a {
+  color:#edf8fc;font:650 .95rem/1.4 var(--display);text-decoration:none;padding-block:.6rem;
+}
+.profile-link span,.optical-switch a span {margin-left:.15rem;color:var(--mint)}
+.profile-link:hover,.optical-switch figcaption a:hover {color:var(--mint);text-decoration:underline}
+.optical-switch {position:relative;min-width:0;isolation:isolate}
+.chip-stage {position:relative;aspect-ratio:720/490}
+.chip-stage canvas,.chip-stage img {position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.chip-stage canvas,.lit .chip-stage img,.optical-switch:not(.lit) .model-label {display:none}
+.lit .chip-stage canvas {display:block}
+.optical-switch figcaption {display:flex;align-items:center;justify-content:center;gap:1.15rem;flex-wrap:wrap}
+.optical-switch figcaption a {font-size:.91rem}
+.optical-switch .model-label {color:#adc5d3;font-size:.84rem;border-left:1px solid #456474;padding-left:1.15rem}
+.optical-switch button:not([hidden]) {
+  display:inline-flex;align-items:center;gap:.6rem;color:var(--mint);background:#112f40;
+  border:1px solid #4c817f;border-radius:2rem;font:680 .88rem/1.4 var(--display);padding:.62rem .98rem;cursor:pointer;
+}
+.optical-switch button:hover {background:#164954;border-color:var(--mint)}
+.optical-switch button:focus-visible {outline:3px solid var(--mint);outline-offset:4px}
+.optical-switch output {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1100px) {
+  .home .lead {grid-template-columns:1fr 1fr}
+  .home .hero .actions {gap:.5rem 1rem}
+  .home .hero .button {padding-inline:1rem;gap:.8rem}
+}
+@media(max-width:850px) {
+  .home .hero .actions {gap:.5rem .85rem}
+  .home .hero .button {font-size:.88rem;padding-inline:.76rem}
+  .home .profile-link {font-size:.86rem}
+}
+@media(max-width:760px) {
+  .home .lead {grid-template-columns:100%;gap:1.35rem;padding-block:2.35rem 1.9rem}
+  .home .bio .hero-description {max-width:54ch}
+  .optical-switch {width:min(100%,31rem);justify-self:center}
+  .optical-switch figcaption {gap:.4rem 1rem}
+  .home .hero {background:radial-gradient(ellipse at 50% 54%,#10364b 0%,transparent 53%),var(--navy)}
+}
+@media(max-width:380px) {
+  .home .hero .actions {gap:.5rem .68rem}
+  .home .hero .button {font-size:.82rem;gap:.4rem}
+  .home .profile-link {font-size:.83rem}
+  .profile-link span {display:none}
+  .optical-switch button:not([hidden]),.optical-switch figcaption a {font-size:.8rem}
+}
+@media(min-width:761px) and (max-width:920px) {
+  .home .profile-link span {display:none}
+}
+@media(max-width:1100px) {
+  .lit figcaption {display:grid;grid-template-columns:auto auto;gap:0 .85rem}
+  .lit figcaption a {padding:0}
+  .lit .model-label {display:block;grid-column:1;border:none;padding:0;font-size:.77rem}
+  .lit figcaption button {grid-column:2;grid-row:1 / 3}
+}
+@media(max-width:360px) {
+  .lit figcaption {gap:0 .5rem}
+  .lit figcaption button:not([hidden]) {padding:.58rem .63rem;gap:.32rem}
+}
