@@ -26,6 +26,63 @@
   <script defer src="./studies.js?v=4"></script>
   <link rel="stylesheet" href="./explore.css?v=3">
   <script defer src="./explore.js?v=3"></script>
+<style>
+.noise-lab{background:#091e30;color:white;padding:clamp(14px,3vw,28px);border-radius:14px;margin:1.6rem 0;font-variant-numeric:tabular-nums}
+.noise-lab svg{width:100%;display:block;margin:1rem 0}
+.trace-key,.noise-lab label{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-top:.7rem;font-size:.92rem}
+.trace-key span:first-child{color:#efb76d}
+.trace-key span:nth-child(2),.noise-lab output,.noise-stats{color:#79efd4}
+.noise-lab input{accent-color:#79efd4;width:100%;height:30px;cursor:pointer;margin:0}
+.noise-lab small{display:block;color:#c3d6e2;margin-top:.8rem;line-height:1.6}
+.home .hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 75% 36%,#124458 0%,transparent 52%),linear-gradient(125deg,#061623,#091f31)}
+.home .hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(#82e3ed0c 1px,transparent 1px),linear-gradient(90deg,#82e3ed0c 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 77% 36%,black,transparent 68%)}
+.home .site-header{background:#061623}
+.home .bio .eyebrow{display:flex;align-items:center;gap:12px}
+.home .bio .eyebrow:before{content:"";width:30px;height:1px;background:var(--mint)}
+.home .hero-description a{text-decoration-color:#7eedd580;text-underline-offset:4px}
+.home .hero-description a:hover{text-decoration-color:currentColor}
+.home .bio .button,.home .views,.home .views button{border-radius:2rem}
+.home .bio .button{box-shadow:0 6px 30px #5bdbc51c}
+.showroom{min-width:0;position:relative}
+.showroom [hidden]{display:none!important}
+.showroom .optical-switch{margin:auto}
+.demo-tabs{display:flex;align-items:center;justify-content:center;gap:3px;width:fit-content;max-width:100%;margin:auto;background:#04152299;border:1px solid #91e2e63b;border-radius:30px;padding:4px}
+.demo-tabs button{background:none;border:0;border-radius:28px;padding:.62rem clamp(.5rem,1.2vw,1rem);color:#c4d8e6;font:650 clamp(.76rem,1.05vw,.91rem) var(--display);cursor:pointer}
+.demo-tabs button[aria-pressed=true]{color:#9ffbe9;background:#194656;box-shadow:inset 0 0 0 1px #86ebd038}
+.demo-tabs button:hover{color:white}
+.home .showroom figcaption{border-color:#87d5e042}
+.demo-pane{display:flex;flex-direction:column;justify-content:center;min-height:clamp(360px,34vw,474px);gap:1rem;padding:1rem 0}
+.demo-pane>a{font:600 clamp(1.14rem,1.8vw,1.45rem) var(--display);color:#f4ffff;text-decoration:none}
+.demo-pane>a span{color:var(--mint)}
+.demo-pane>a:hover{text-decoration:underline}
+.demo-pane .lab,.demo-pane .noise-lab{background:#081c2c;border-radius:16px;border:1px solid #3e6070;overflow:hidden;box-shadow:0 16px 36px #04121e45}
+.demo-pane .noise-lab{margin:0;padding:1.2rem}
+.demo-pane .noise-lab svg{margin:.6rem 0}
+.demo-pane .noise-lab label,.demo-pane .trace-key{margin-top:0;font-size:.82rem}
+.demo-pane .noise-stats{font-size:.85rem}
+.demo-pane p{font-size:.9rem;color:#c4d8e6}
+.demo-pane .study-tools output{flex-basis:100%;font-size:.8rem}
+.home .credentials a strong:after{content:'↗';display:inline-block;margin-left:.6rem;font:400 .58em var(--display);color:var(--mint);vertical-align:middle}
+.home .credentials a:nth-child(2) strong:after{content:'↓'}
+.home .credentials{border-color:#8dd9e039}
+.home .feature,.home .collection a,.home .skill-grid>div{border-radius:1rem;overflow:hidden}
+.home .pick{border-radius:.6rem}
+.home .pick img{border-radius:.45rem}
+.home .feature{box-shadow:0 16px 48px #06283a0d}
+.home .skill-grid>div{background:white;border:1px solid #d6e3e6}
+.home .skill-grid>div:hover{border-color:#5aa69b;box-shadow:0 10px 30px #06283a0a}
+.home .skill-grid{counter-reset:skill}
+.home .skill-grid>div:before{counter-increment:skill;content:counter(skill,decimal-leading-zero);font:600 .75rem var(--mono);color:var(--teal);margin-bottom:1rem;letter-spacing:.08em}
+@media(min-width:761px){.home .lead{padding-block:clamp(2rem,3vw,3.3rem)}}
+@media(max-width:760px){.showroom{width:min(100%,31rem);margin:auto}.demo-pane{min-height:0}.home .credentials a strong:after{display:none}.home .bio .eyebrow:before{display:none}}
+@media(max-width:500px){.demo-pane .lab-panels{grid-template-columns:100%}.demo-pane .lab canvas{max-width:100%}.home .views button{padding-inline:.74rem}}
+@media(prefers-reduced-motion:no-preference){
+.showroom>figure,.demo-pane{animation:demo-in .42s ease-out both}
+@keyframes demo-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.home .credentials a strong:after,.home .skill-grid>div,.demo-tabs button{transition:all .23s ease}
+.home .credentials a:hover strong:after{transform:translate(3px,-3px)}
+}
+</style>
 </head>
 <body id="top" class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +112,13 @@
             <a class="profile-link" href="https://www.linkedin.com/in/kian-abbasi/">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <figure class="optical-switch">
+        <div class="showroom">
+          <div class="demo-tabs" role="group" aria-label="Interactive project previews" hidden>
+            <button type="button" aria-pressed="true" aria-controls="demo-chip">Photonics</button>
+            <button type="button" aria-pressed="false" aria-controls="demo-noise">Denoising</button>
+            <button type="button" aria-pressed="false" aria-controls="demo-equity">Equities</button>
+          </div>
+          <figure class="optical-switch" id="demo-chip">
           <div class="chip-stage">
             <img src="./assets/photonics/klayout-ports.png" alt="KLayout view of the input waveguides of the silicon photonic switch">
             <canvas width="1440" height="980" role="img" aria-label="Concept illustration of a Mach–Zehnder switch. Light splits between two arms and recombines at one of two output ports."></canvas>
@@ -70,6 +133,41 @@
             <output aria-live="polite"></output>
           </figcaption>
         </figure>
+          <div class="demo-pane" id="demo-noise" hidden>
+            <a href="./projects/compass.html#denoising">How much smoothing is too much? <span>↗</span></a>
+            <div class="noise-lab" hidden>
+        
+        <div class="trace-key"><span>● Noisy input</span><span>● Filtered output</span><span>┄ True intensity</span></div>
+        <svg viewBox="0 0 540 172" role="img" aria-label="A simulated pixel brightens at frame 40. The smoothed intensity follows the step with a delay.">
+          <path d="M34 20H522 M34 84H522 M34 148H522" stroke="#375568" fill="none"/>
+          <g fill="#c3d6e2" font-size="13"><text x="4" y="24">1.0</text><text x="4" y="88">0.5</text><text x="4" y="150">0</text><text x="32" y="166">0</text><text x="231" y="166">Frame 40</text><text x="506" y="166">80</text></g>
+          <path class="input-trace" stroke="#efb76d" stroke-width="1.6" fill="none"/>
+          <path d="M34 116H278V52H522" fill="none" stroke="white" stroke-dasharray="5 5" stroke-width="2"/>
+          <path class="output-trace" stroke="#79efd4" stroke-width="3" fill="none"/>
+        </svg>
+        <label for="weight">Weight on current frame (α) <output for="weight" id="alpha"></output></label>
+        <input id="weight" type="range" min="5" max="100" step="5" value="20">
+        <div class="noise-stats" aria-live="polite"></div>
+        </div>
+            <p>Simulated pixel intensity. Lower the weight to reduce noise and see how long the filter takes to follow a sudden change in light.</p>
+          </div>
+          <div class="demo-pane" id="demo-equity" hidden>
+            <a href="./projects/equity-research.html#costs">Does less trading improve returns? <span>↗</span></a>
+            <figure class="lab" data-scene="equity">
+          <div class="study-meta"><span>Filtered minus original</span><span>Monthly net return difference</span></div>
+          <div class="lab-panels" aria-hidden="true">
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+            <canvas width="420" height="260" aria-hidden="true"></canvas>
+          </div>
+          <div class="study-tools">
+            <button type="button">Play</button>
+            <input type="range" min="0" max="4" step="1" value="2" aria-label="Cost per dollar bought or sold, in basis points">
+            <output aria-live="off"></output>
+          </div>
+          </figure>
+            <p>2015–2025 backtest · Drag to vary trading costs. All five confidence intervals include zero, so the data show no clear gain.</p>
+          </div>
+        </div>
       </div>
       <div class="wrap credentials">
         <a href="./projects/compass.html"><strong>NSERC USRA</strong><span>One of eight recipients in Queen’s ECE · 2025</span></a>
@@ -310,5 +408,51 @@
   <footer class="site-footer">
     <div class="wrap footer-inner"><span>Kian Abbasi · Electrical Engineering</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
   </footer>
+<script>
+(()=>{
+ const lab=document.querySelector('.noise-lab'), slider=lab.querySelector('input');
+ let seed=2025;
+ const raw=Array.from({length:81},(_,i)=>{
+   seed=seed*16807%2147483647;
+   return (i < 40 ? .25 : .75)+.32*(seed/2147483647-.5);
+ });
+ function draw(cls,values){
+   lab.querySelector(cls).setAttribute('d',values.map((v,i)=>(i?'L':'M')+(34+6.1*i)+' '+(148-128*v).toFixed(2)).join(' '));
+ }
+ function noise(values){
+   const segment=values.slice(10,40),avg=segment.reduce((a,b)=>a+b,0)/30;
+   return Math.sqrt(segment.reduce((a,b)=>a+(b-avg)**2,0)/30).toFixed(3);
+ }
+ function update(){
+   const a=Number(slider.value)/100;
+   let y=raw[0];
+   const smooth=raw.map(x=>y=a*x+(1-a)*y);
+   const delay=a===1?0:Math.ceil(Math.log(.1)/Math.log1p(-a))-1;
+   draw('.output-trace',smooth);
+   lab.querySelector('output').value=a.toFixed(2);
+   lab.querySelector('.noise-stats').textContent='Noise σ  '+noise(raw)+' → '+noise(smooth)+'   ·   90% delay  '+delay+(delay===1?' frame':' frames');
+ }
+ draw('.input-trace',raw);
+ slider.addEventListener('input',update);
+ update();
+ lab.hidden=false;
+})();
+
+(()=>{
+ const group=document.querySelector('.demo-tabs');
+ const tabs=Array.from(group.children);
+ if(!window.HTMLCanvasElement)return;
+ window.addEventListener('DOMContentLoaded',()=>{
+   if(!document.querySelector('#demo-equity .ready'))return;
+   group.hidden=false;
+   tabs.forEach(tab=>tab.addEventListener('click',()=>{
+     tabs.forEach(t=>{
+       t.setAttribute('aria-pressed',String(t===tab));
+       document.getElementById(t.getAttribute('aria-controls')).hidden=t!==tab;
+     });
+   }));
+ });
+})();
+</script>
 </body>
 </html>
