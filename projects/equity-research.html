@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Python backtest of momentum and volatility signals across 49 US industries. Explore trading costs, confidence intervals and portfolio risk.">
+  <meta name="description" content="Explore a $1 million simulated rebalance, 16 retry requests and a 636-month test of defensive equity allocation.">
   <link rel="canonical" href="https://kianabbasi.github.io/portfolio/projects/equity-research.html">
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="../assets/fonts/manrope-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-  <meta property="og:title" content="Quantitative equity research | Kian Abbasi">
-  <meta property="og:description" content="A Python backtest of momentum and volatility signals across 49 US industries. Explore trading costs, confidence intervals and portfolio risk.">
+  <meta property="og:title" content="Equity portfolio risk and rebalance controls | Kian Abbasi">
+  <meta property="og:description" content="Explore a $1 million simulated rebalance, 16 retry requests and a 636-month test of defensive equity allocation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/equity-research.html">
   <meta property="og:image" content="https://raw.githubusercontent.com/kianabbasi/equity_research/main/portfolio/figures/04_result.png">
   <meta property="og:image:alt" content="The impact of smoothing on gross returns, fees and net returns">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081b2a">
-  <title>Quantitative equity research | Kian Abbasi</title>
+  <title>Equity portfolio risk and rebalance controls | Kian Abbasi</title>
   <link rel="stylesheet" href="../styles.css?v=9">
   <link rel="stylesheet" href="../studies.css">
   <style>
@@ -26,7 +26,27 @@
     .case-body .diagram li {border-top-color:var(--teal)}
     @media(max-width:680px){.case-body .diagram {grid-template-columns:1fr 1fr}.cost-table {padding:.7rem}}
     @media(max-width:420px){.case-body .diagram {grid-template-columns:1fr}}
-  </style>
+  
+.tradebox{background:linear-gradient(120deg,#102940,#080e21);border:1px solid #36546e;color:#f5faff;border-radius:15px;padding:clamp(14px,2.3vw,26px);font-variant-numeric:tabular-nums;min-width:0}
+.tradebox small{display:block;color:#9ad9ee;font:600 .78rem/1.5 var(--mono);margin-bottom:12px}
+.tradebox .modes{display:flex;gap:6px;margin-bottom:1.1rem}
+.tradebox button{cursor:pointer;flex:1;background:#172f48;border:1px solid #38516c;border-radius:7px;color:white;padding:.65rem .2rem;font:650 .88rem var(--display)}
+.tradebox button[aria-pressed=true]{background:#7ef7de;color:#06182d}
+.tradebox button:focus-visible{outline:3px solid #ffc974;outline-offset:2px}
+.tradebox .leg{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5px;align-items:center;border-top:1px solid #32475f;padding:.65rem 0;font:500 clamp(.77rem,1.2vw,.95rem)/1.5 var(--mono)}
+.tradebox .leg :last-child{text-align:right}
+.tradebox .leg:first-of-type{color:#c6d6ef}
+.tradebox .leg strong{color:#85fae4}
+.tradebox .decision{display:block;color:#e5f1ff;font:500 .92rem/1.55 var(--display);padding-top:1rem;border-top:1px solid #32475f}
+.tradebox .decision b{color:#ffce85}
+.riskbars{margin:1.6rem 0;padding:1.4rem;background:#091c32;color:white;border-radius:12px}
+.riskbars strong{display:block;margin:.7rem 0}
+.riskbars div{display:grid;grid-template-columns:5.4rem 1fr 4.4rem;align-items:center;gap:.5rem;font:500 .86rem/1.9 var(--mono)}
+.riskbars i{height:10px;border-radius:2px;background:#65e6d3}
+.riskbars div:nth-of-type(even) i{background:#a9b9ff}
+.riskbars small{display:block;color:#c5d3e7;margin-top:1rem}
+@media(prefers-reduced-motion:no-preference){.riskbars i{transform-origin:left;animation:barsIn .7s ease-out}@keyframes barsIn{from{transform:scaleX(0)}}}
+</style>
   <script defer src="../studies.js?v=4"></script>
   <link rel="stylesheet" href="../explore.css?v=3">
   <script defer src="../explore.js?v=3"></script>
@@ -42,31 +62,52 @@
   <main id="main">
     <header class="case-hero">
       <div class="wrap research-lead"><div>
-        <p class="eyebrow">Quantitative equity research · Python</p>
-        <h1>Does a slower signal make a better portfolio?</h1>
-        <p class="hero-description">I tested monthly rankings across 49 US industries. Smoothing cut trading by 35% relative to the original strategy, but the fee savings fell short of the lost gross return. I kept the original rule as my benchmark.</p>
-        <div class="actions">
-          <a class="button" href="#costs">Explore the results ↓</a>
-          <a class="button secondary" href="https://github.com/kianabbasi/equity_research">View source code ↗</a>
-          <a class="button secondary" href="https://github.com/kianabbasi/equity_research/blob/main/report/one_page.pdf">One-page summary ↗</a>
-        </div>
+        <p class="eyebrow">Investment process management · Python &amp; SQLite</p>
+        <h1>Equity portfolio risk and rebalance controls</h1>
+        <p class="hero-description">A stale file made a $1 million simulated portfolio look perfectly balanced. I traced $40,000 in missing adjustments and tested whether retrying a proposal could create duplicate releases.</p>
+        <div class="actions"><a class="button" href="#ipm">Review the incident ↓</a><a class="button secondary" href="#defensive">Explore the 636-month backtest ↓</a></div>
       </div>
-      <figure class="track">
-<div class="track-title"><strong>Growth of $1</strong><span>2015–2025 · Simulated</span></div>
-<svg viewBox="0 0 500 268" role="img" aria-label="Simulated wealth after costs. Equal weighting finished at $3.29, the original strategy at $2.67 and the filtered strategy at $2.63.">
-<path d="M48 219H478" stroke="#2e5063"/><text x="2" y="224">$1.0</text><path d="M48 174H478" stroke="#2e5063"/><text x="2" y="179">$1.5</text><path d="M48 129H478" stroke="#2e5063"/><text x="2" y="134">$2.0</text><path d="M48 84H478" stroke="#2e5063"/><text x="2" y="89">$2.5</text><path d="M48 39H478" stroke="#2e5063"/><text x="2" y="44">$3.0</text><text x="48.0" y="259" text-anchor="middle">2015</text><text x="126.2" y="259" text-anchor="middle">2017</text><text x="204.4" y="259" text-anchor="middle">2019</text><text x="282.5" y="259" text-anchor="middle">2021</text><text x="360.7" y="259" text-anchor="middle">2023</text><text x="438.9" y="259" text-anchor="middle">2025</text><g class="series"><path d="M48.0,219.0 51.3,221.5 54.3,215.4 57.6,217.0 60.8,216.6 64.2,216.0 67.4,218.0 70.7,218.6 77.2,227.3 80.5,221.9 83.7,221.4 87.1,223.8 90.4,228.6 93.5,226.6 96.8,220.1 100.0,217.6 106.5,216.3 109.9,211.7 116.4,212.0 119.7,214.5 122.9,208.9 126.2,207.8 129.5,205.1 132.5,202.1 135.9,201.8 139.1,200.5 142.4,199.5 145.6,198.2 148.9,196.4 152.2,196.6 155.4,193.5 158.8,191.3 162.0,187.0 165.3,185.1 168.6,179.5 171.6,184.4 174.9,186.1 178.1,186.8 181.5,184.3 184.7,183.7 188.0,179.8 191.3,178.6 194.5,178.7 197.8,188.8 201.0,186.4 204.4,198.4 207.7,187.8 210.7,183.0 214.0,182.8 217.2,178.5 220.5,187.7 223.7,177.6 227.0,177.0 230.4,181.1 233.6,178.8 236.9,177.0 243.4,168.8 246.7,171.4 249.8,183.2 253.2,205.2 256.4,191.3 259.7,184.6 262.9,182.1 266.2,174.5 269.5,165.7 272.7,168.2 276.1,169.4 279.3,149.4 282.6,140.0 285.9,140.5 288.9,131.4 292.2,122.8 295.4,115.2 298.7,110.6 302.0,110.3 305.3,107.9 308.6,103.5 311.8,112.0 315.1,101.2 318.3,107.5 321.6,96.3 325.0,109.1 328.0,107.1 331.3,100.5 334.5,114.3 337.8,115.0 341.0,132.5 344.3,116.7 347.7,123.0 350.9,140.6 354.2,124.0 357.4,112.7 360.7,123.0 364.0,107.9 367.0,112.9 370.3,112.2 373.6,111.7 376.9,119.3 380.1,101.2 383.4,94.1 386.7,99.1 389.9,109.4 393.2,117.8 396.5,101.2 399.8,87.4 403.1,90.4 406.2,79.9 409.5,69.4 412.7,78.7 416.0,70.3 419.2,73.5 422.6,60.1 425.9,56.3 429.1,49.9 432.4,54.9 435.6,36.0 438.9,54.2 442.3,43.8 445.3,49.3 448.6,59.3 451.8,61.7 455.1,49.3 458.3,39.4 461.6,36.0 464.9,24.1 468.2,19.3 471.5,20.2 474.7,14.9 478.0,13.3 478.0,13.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="478" cy="13.3" r="4" fill="currentColor"/></g><g class="series"><path d="M48.0,219.0 51.3,221.3 54.3,215.9 57.6,216.7 60.8,217.6 64.2,215.1 67.4,214.8 70.7,211.3 74.0,216.4 77.2,219.0 80.5,214.5 83.7,214.6 87.1,215.0 90.4,217.6 93.5,216.9 96.8,212.1 103.3,212.5 106.5,208.4 109.9,207.5 113.2,208.3 116.4,209.4 119.7,211.7 122.9,209.8 126.2,207.6 129.5,206.3 132.5,203.8 135.9,203.7 139.1,200.8 142.4,199.3 145.6,199.2 148.9,195.8 152.2,194.2 155.4,190.5 158.8,185.5 162.0,183.3 165.3,184.0 168.6,176.6 171.6,180.1 174.9,181.0 178.1,180.4 181.5,179.3 184.7,179.6 188.0,174.5 191.3,170.1 194.5,170.6 197.8,182.2 201.0,177.0 204.4,189.0 207.7,180.5 210.7,177.6 214.0,175.1 217.2,172.0 220.5,176.0 223.7,167.6 227.0,165.3 230.4,164.5 233.6,164.3 236.9,164.8 240.1,162.4 243.4,160.1 246.7,156.0 249.8,168.7 253.2,189.6 256.4,174.1 259.7,169.3 262.9,169.0 269.5,151.1 272.7,156.5 276.1,159.9 279.3,146.6 282.6,141.1 285.9,141.3 288.9,137.6 292.2,131.7 295.4,123.2 298.7,121.2 302.0,121.7 305.3,119.2 308.6,114.6 311.8,128.1 315.1,115.7 318.3,120.4 321.6,110.2 325.0,128.7 328.0,132.0 331.3,126.7 334.5,133.5 337.8,132.7 341.0,140.2 344.3,131.1 347.7,132.8 350.9,145.0 354.2,124.7 357.4,117.3 360.7,125.0 364.0,122.1 367.0,126.6 370.3,124.0 373.6,120.1 376.9,126.5 380.1,116.9 383.4,113.6 386.7,118.3 389.9,129.1 393.2,133.9 396.5,120.4 399.8,112.9 403.1,109.1 406.2,98.2 409.5,92.2 412.7,103.7 416.0,92.2 419.2,93.0 425.9,77.0 429.1,73.7 432.4,74.8 435.6,57.8 438.9,68.5 442.3,59.5 445.3,60.3 448.6,71.6 451.8,75.6 455.1,68.7 458.3,66.1 461.6,70.1 464.9,65.2 468.2,65.4 471.5,69.4 474.7,69.0 478.0,69.1 478.0,69.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="478" cy="69.1" r="4" fill="currentColor"/></g><g class="series"><path d="M48.0,219.0 51.3,221.3 54.3,215.8 57.6,217.3 60.8,218.3 64.2,216.4 67.4,217.4 70.7,214.5 74.0,219.2 77.2,221.5 80.5,217.3 83.7,216.8 87.1,217.1 90.4,220.3 93.5,219.6 96.8,214.9 100.0,214.3 103.3,214.5 106.5,211.1 109.9,209.9 116.4,211.8 119.7,213.0 122.9,213.3 129.5,208.9 132.5,205.7 135.9,205.8 139.1,203.2 142.4,201.7 145.6,201.4 148.9,198.5 152.2,196.9 155.4,194.0 158.8,188.7 162.0,185.5 165.3,185.8 168.6,177.8 171.6,182.7 174.9,184.2 178.1,184.6 181.5,183.1 184.7,184.3 188.0,178.6 191.3,174.2 194.5,173.9 197.8,185.7 201.0,181.7 204.4,194.2 207.7,185.5 210.7,181.5 214.0,179.7 217.2,176.7 220.5,181.4 223.7,174.2 227.0,172.9 230.4,172.5 233.6,171.7 236.9,171.8 240.1,169.5 243.4,167.4 246.7,162.2 249.8,174.4 253.2,194.5 256.4,179.8 259.7,175.1 262.9,175.1 266.2,167.4 269.5,158.9 276.1,165.2 279.3,152.9 282.6,147.4 285.9,147.5 288.9,145.9 292.2,140.4 295.4,130.8 298.7,129.2 302.0,129.8 305.3,127.5 308.6,121.2 311.8,134.1 315.1,120.6 318.3,123.4 321.6,113.8 325.0,131.2 328.0,135.5 331.3,131.3 334.5,143.2 337.8,141.4 341.0,150.2 344.3,141.5 347.7,143.1 350.9,154.6 354.2,135.5 357.4,128.6 360.7,134.7 364.0,134.1 367.0,138.3 370.3,135.9 373.6,131.5 376.9,138.0 380.1,129.5 383.4,126.9 386.7,131.6 389.9,141.6 393.2,145.1 396.5,132.0 399.8,123.3 403.1,119.7 406.2,108.5 409.5,102.8 412.7,112.2 416.0,99.5 419.2,95.5 422.6,89.2 425.9,84.0 429.1,82.6 432.4,82.9 435.6,66.3 438.9,76.7 442.3,66.3 445.3,68.4 448.6,78.4 451.8,81.0 455.1,69.0 458.3,65.4 461.6,68.3 464.9,63.1 468.2,65.4 471.5,72.2 474.7,69.8 478.0,72.7 478.0,72.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="478" cy="72.7" r="4" fill="currentColor"/></g></svg>
-<div class="key"><span>Equal weight · $3.29</span><span>Original · $2.67</span><span>Filtered · $2.63</span></div>
-<figcaption>Net of 10 bp per side. <a href="#benchmarks">Compare risk and return ↓</a></figcaption>
-</figure>
+      <div class="tradebox">
+<small>SIMULATION · $1M PORTFOLIO · 10% TARGET EACH</small>
+<div class="modes" role="group" aria-label="Position file"><button type="button" aria-pressed="true">Stale holdings</button><button type="button" aria-pressed="false">Current holdings</button></div>
+<div class="leg"><span>Position</span><span>Weight</span><span>Proposal</span></div>
+<div class="leg"><span>I00</span><span>10%</span><strong>$0</strong></div>
+<div class="leg"><span>I01</span><span>10%</span><strong>$0</strong></div>
+<div class="decision" role="status"><b>Hold proposal.</b> Last month’s file shows both positions at target. Switch to current holdings to see what it missed.</div>
+</div>
       </div>
     </header>
     <nav class="toc" aria-label="Project sections"><div class="wrap case-width">
-      <a href="#costs">Trading costs</a><a href="#benchmarks">Benchmarks</a><a href="#method">Signal design</a><a href="#inference">Uncertainty</a><a href="#risk">Optimization</a><a href="#sources">Code &amp; paper</a>
+      <a href="#ipm">Controls</a><a href="#defensive">Risk &amp; return</a><a href="#costs">Smoothing</a><a href="#benchmarks">Benchmarks</a><a href="#method">Signal design</a><a href="#inference">Uncertainty</a><a href="#risk">Optimization</a><a href="#sources">Code &amp; paper</a>
     </div><details class="project-menu"><summary>All work</summary><div><a href="./equity-research.html" aria-current="page">Quantitative equity research</a><a href="./silicon-photonics.html">Silicon photonics</a><a href="./compass.html">Polarization compass</a><a href="./simulator.html">Digital link simulator</a><a href="./qset.html">CubeSat antenna</a><a href="./dispenser.html">Automated fluid dispenser</a><a href="./schedulix.html">Schedulix</a><a href="./nokia.html">Nokia optical testing</a></div></details></nav>
     <article class="wrap case-width case-body">
+      <section id="ipm">
+        <p class="eyebrow">01 · Synthetic controls test</p>
+        <h2>Sixteen retries, one active release</h2>
+        <p>I built a Python simulator with a SQLite ledger to track rebalance proposals. I tested two failure modes separately. Outdated holdings can hide a required trade, and retrying after an interruption can duplicate an instruction.</p>
+        <dl class="methods">
+        <dt>Check the date</dt><dd>In a scripted hold scenario, the prior month’s positions were both 10%. The current weights were 12% and 8%. Returning each to 10% required selling $20,000 of one and buying $20,000 of the other. The $40,000 is gross proposed activity. No money changed hands.</dd>
+        <dt>Reconcile cash</dt><dd>I calculated purchases and sales separately from the weight changes and checked that they balanced before fees. Net cash alone would miss the error because both the stale and corrected proposals net to zero.</dd>
+        <dt>Retry safely</dt><dd>I issued 16 retry requests across eight workers for the same cycle and revision. All returned the same file path. A database query confirmed <strong>one active release and zero duplicates</strong>.</dd>
+        <dt>Recover after failure</dt><dd>I simulated interruptions before the database commit, after the commit and after the export file was renamed. In <strong>all three cases</strong>, the recovered proposal matched the original by its content digest.</dd>
+        </dl>
+        <p>These tests used generated positions and local files. They measure behavior in the tested scenarios. No broker orders were submitted.</p>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/ipm/demo.py">Python simulation ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/evidence.csv">Result ledger ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/incident.md">Incident record ↗</a></div>
+      </section>
+      <section id="defensive">
+        <p class="eyebrow">02 · Historical simulation · January 1973 – December 2025</p><h2>What did 19.6% lower volatility cost?</h2>
+        <p>In a separate historical study, I ranked 49 industries by their trailing three-year volatility, skipped the latest month and split the portfolio equally across the ten least volatile industries. I compared that rule with holding all 49 at equal weights.</p>
+        <div class="riskbars">
+<strong>Annualized volatility</strong><div>Lowest 10<i style="width:68.65%"></i>13.73%</div><div>All 49<i style="width:85.4%"></i>17.08%</div>
+<strong>Compound annual growth</strong><div>Lowest 10<i style="width:52.8%"></i>10.56%</div><div>All 49<i style="width:57.45%"></i>11.49%</div>
+<small>Both scales run from 0% to 20%. Each monthly rebalance uses a modeled fee of 10 basis points per dollar bought or sold.</small></div>
+<p>Across 636 months from 1973 through 2025, annualized volatility fell from 17.08% to 13.73%. A paired block bootstrap with 10,000 draws put the 95% interval for the reduction at 2.54 to 4.17 percentage points.</p>
+        <p>Compound annual growth fell from 11.49% to 10.56% after modeled trading costs. From 2015 to 2025, growth was 7.61% versus 11.42%. The defensive portfolio also traded more, averaging 15.35% of assets per month versus 3.42%. The worst month-end drawdown was 46.41% versus 52.66%. I would consider this rule for a lower-volatility mandate and make the growth trade-off explicit. Holding fewer industries also changes diversification, so the result reflects the entire strategy.</p>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/tree/1ee793a16a7d3437932556197aa89eeadd4def19/defensive">Strategy, code and robustness checks ↗</a></div>
+      </section>
       <section id="costs">
-        <p class="eyebrow">49 US industry portfolios · January 2015 – December 2025</p>
-        <h2>Less trading, no clear gain after costs</h2>
+        <p class="eyebrow">03 · Signal smoothing · January 2015 – December 2025</p>
+        <h2>35.23% less trading, no clear gain after costs</h2><p>In a separate experiment, I smoothed the momentum and low-volatility rankings before selecting ten industries each month. The comparison here is against the original ranking rule.</p>
         <p>In the 132-month test, smoothing reduced average monthly purchases and sales from <strong>42.94% to 27.81%</strong> of portfolio value. At a cost of 10 basis points per dollar bought or sold, the filter saved 1.53 basis points a month in fee drag. It also gave up 2.31 basis points in gross return.</p>
         <p>The filtered portfolio trailed by <strong>0.79 basis points per month</strong> on average, but the confidence interval included both gains and losses.</p>
         <figure class="lab" data-scene="equity">
@@ -103,7 +144,13 @@
       </section>
       <section id="benchmarks">
         <p class="eyebrow">Historical simulation · 2015–2025 · 10 bp per side</p>
-        <h2>Could a simpler rule do the same job?</h2>
+        <h2>Could a simpler rule do the same job?</h2><figure class="track">
+<div class="track-title"><strong>Growth of $1</strong><span>2015–2025 · Simulated</span></div>
+<svg viewBox="0 0 500 268" role="img" aria-label="Simulated wealth after costs. Equal weighting finished at $3.29, the original strategy at $2.67 and the filtered strategy at $2.63.">
+<path d="M48 219H478" stroke="#2e5063"/><text x="2" y="224">$1.0</text><path d="M48 174H478" stroke="#2e5063"/><text x="2" y="179">$1.5</text><path d="M48 129H478" stroke="#2e5063"/><text x="2" y="134">$2.0</text><path d="M48 84H478" stroke="#2e5063"/><text x="2" y="89">$2.5</text><path d="M48 39H478" stroke="#2e5063"/><text x="2" y="44">$3.0</text><text x="48.0" y="259" text-anchor="middle">2015</text><text x="126.2" y="259" text-anchor="middle">2017</text><text x="204.4" y="259" text-anchor="middle">2019</text><text x="282.5" y="259" text-anchor="middle">2021</text><text x="360.7" y="259" text-anchor="middle">2023</text><text x="438.9" y="259" text-anchor="middle">2025</text><g class="series"><path d="M48.0,219.0 51.3,221.5 54.3,215.4 57.6,217.0 60.8,216.6 64.2,216.0 67.4,218.0 70.7,218.6 77.2,227.3 80.5,221.9 83.7,221.4 87.1,223.8 90.4,228.6 93.5,226.6 96.8,220.1 100.0,217.6 106.5,216.3 109.9,211.7 116.4,212.0 119.7,214.5 122.9,208.9 126.2,207.8 129.5,205.1 132.5,202.1 135.9,201.8 139.1,200.5 142.4,199.5 145.6,198.2 148.9,196.4 152.2,196.6 155.4,193.5 158.8,191.3 162.0,187.0 165.3,185.1 168.6,179.5 171.6,184.4 174.9,186.1 178.1,186.8 181.5,184.3 184.7,183.7 188.0,179.8 191.3,178.6 194.5,178.7 197.8,188.8 201.0,186.4 204.4,198.4 207.7,187.8 210.7,183.0 214.0,182.8 217.2,178.5 220.5,187.7 223.7,177.6 227.0,177.0 230.4,181.1 233.6,178.8 236.9,177.0 243.4,168.8 246.7,171.4 249.8,183.2 253.2,205.2 256.4,191.3 259.7,184.6 262.9,182.1 266.2,174.5 269.5,165.7 272.7,168.2 276.1,169.4 279.3,149.4 282.6,140.0 285.9,140.5 288.9,131.4 292.2,122.8 295.4,115.2 298.7,110.6 302.0,110.3 305.3,107.9 308.6,103.5 311.8,112.0 315.1,101.2 318.3,107.5 321.6,96.3 325.0,109.1 328.0,107.1 331.3,100.5 334.5,114.3 337.8,115.0 341.0,132.5 344.3,116.7 347.7,123.0 350.9,140.6 354.2,124.0 357.4,112.7 360.7,123.0 364.0,107.9 367.0,112.9 370.3,112.2 373.6,111.7 376.9,119.3 380.1,101.2 383.4,94.1 386.7,99.1 389.9,109.4 393.2,117.8 396.5,101.2 399.8,87.4 403.1,90.4 406.2,79.9 409.5,69.4 412.7,78.7 416.0,70.3 419.2,73.5 422.6,60.1 425.9,56.3 429.1,49.9 432.4,54.9 435.6,36.0 438.9,54.2 442.3,43.8 445.3,49.3 448.6,59.3 451.8,61.7 455.1,49.3 458.3,39.4 461.6,36.0 464.9,24.1 468.2,19.3 471.5,20.2 474.7,14.9 478.0,13.3 478.0,13.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="478" cy="13.3" r="4" fill="currentColor"/></g><g class="series"><path d="M48.0,219.0 51.3,221.3 54.3,215.9 57.6,216.7 60.8,217.6 64.2,215.1 67.4,214.8 70.7,211.3 74.0,216.4 77.2,219.0 80.5,214.5 83.7,214.6 87.1,215.0 90.4,217.6 93.5,216.9 96.8,212.1 103.3,212.5 106.5,208.4 109.9,207.5 113.2,208.3 116.4,209.4 119.7,211.7 122.9,209.8 126.2,207.6 129.5,206.3 132.5,203.8 135.9,203.7 139.1,200.8 142.4,199.3 145.6,199.2 148.9,195.8 152.2,194.2 155.4,190.5 158.8,185.5 162.0,183.3 165.3,184.0 168.6,176.6 171.6,180.1 174.9,181.0 178.1,180.4 181.5,179.3 184.7,179.6 188.0,174.5 191.3,170.1 194.5,170.6 197.8,182.2 201.0,177.0 204.4,189.0 207.7,180.5 210.7,177.6 214.0,175.1 217.2,172.0 220.5,176.0 223.7,167.6 227.0,165.3 230.4,164.5 233.6,164.3 236.9,164.8 240.1,162.4 243.4,160.1 246.7,156.0 249.8,168.7 253.2,189.6 256.4,174.1 259.7,169.3 262.9,169.0 269.5,151.1 272.7,156.5 276.1,159.9 279.3,146.6 282.6,141.1 285.9,141.3 288.9,137.6 292.2,131.7 295.4,123.2 298.7,121.2 302.0,121.7 305.3,119.2 308.6,114.6 311.8,128.1 315.1,115.7 318.3,120.4 321.6,110.2 325.0,128.7 328.0,132.0 331.3,126.7 334.5,133.5 337.8,132.7 341.0,140.2 344.3,131.1 347.7,132.8 350.9,145.0 354.2,124.7 357.4,117.3 360.7,125.0 364.0,122.1 367.0,126.6 370.3,124.0 373.6,120.1 376.9,126.5 380.1,116.9 383.4,113.6 386.7,118.3 389.9,129.1 393.2,133.9 396.5,120.4 399.8,112.9 403.1,109.1 406.2,98.2 409.5,92.2 412.7,103.7 416.0,92.2 419.2,93.0 425.9,77.0 429.1,73.7 432.4,74.8 435.6,57.8 438.9,68.5 442.3,59.5 445.3,60.3 448.6,71.6 451.8,75.6 455.1,68.7 458.3,66.1 461.6,70.1 464.9,65.2 468.2,65.4 471.5,69.4 474.7,69.0 478.0,69.1 478.0,69.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="478" cy="69.1" r="4" fill="currentColor"/></g><g class="series"><path d="M48.0,219.0 51.3,221.3 54.3,215.8 57.6,217.3 60.8,218.3 64.2,216.4 67.4,217.4 70.7,214.5 74.0,219.2 77.2,221.5 80.5,217.3 83.7,216.8 87.1,217.1 90.4,220.3 93.5,219.6 96.8,214.9 100.0,214.3 103.3,214.5 106.5,211.1 109.9,209.9 116.4,211.8 119.7,213.0 122.9,213.3 129.5,208.9 132.5,205.7 135.9,205.8 139.1,203.2 142.4,201.7 145.6,201.4 148.9,198.5 152.2,196.9 155.4,194.0 158.8,188.7 162.0,185.5 165.3,185.8 168.6,177.8 171.6,182.7 174.9,184.2 178.1,184.6 181.5,183.1 184.7,184.3 188.0,178.6 191.3,174.2 194.5,173.9 197.8,185.7 201.0,181.7 204.4,194.2 207.7,185.5 210.7,181.5 214.0,179.7 217.2,176.7 220.5,181.4 223.7,174.2 227.0,172.9 230.4,172.5 233.6,171.7 236.9,171.8 240.1,169.5 243.4,167.4 246.7,162.2 249.8,174.4 253.2,194.5 256.4,179.8 259.7,175.1 262.9,175.1 266.2,167.4 269.5,158.9 276.1,165.2 279.3,152.9 282.6,147.4 285.9,147.5 288.9,145.9 292.2,140.4 295.4,130.8 298.7,129.2 302.0,129.8 305.3,127.5 308.6,121.2 311.8,134.1 315.1,120.6 318.3,123.4 321.6,113.8 325.0,131.2 328.0,135.5 331.3,131.3 334.5,143.2 337.8,141.4 341.0,150.2 344.3,141.5 347.7,143.1 350.9,154.6 354.2,135.5 357.4,128.6 360.7,134.7 364.0,134.1 367.0,138.3 370.3,135.9 373.6,131.5 376.9,138.0 380.1,129.5 383.4,126.9 386.7,131.6 389.9,141.6 393.2,145.1 396.5,132.0 399.8,123.3 403.1,119.7 406.2,108.5 409.5,102.8 412.7,112.2 416.0,99.5 419.2,95.5 422.6,89.2 425.9,84.0 429.1,82.6 432.4,82.9 435.6,66.3 438.9,76.7 442.3,66.3 445.3,68.4 448.6,78.4 451.8,81.0 455.1,69.0 458.3,65.4 461.6,68.3 464.9,63.1 468.2,65.4 471.5,72.2 474.7,69.8 478.0,72.7 478.0,72.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="478" cy="72.7" r="4" fill="currentColor"/></g></svg>
+<div class="key"><span>Equal weight · $3.29</span><span>Original · $2.67</span><span>Filtered · $2.63</span></div>
+<figcaption>Net of 10 bp per side. <a href="#costs">Review trading costs ↑</a></figcaption>
+</figure>
         <p>When an industry drops from tenth to eleventh, a top-ten strategy sells it. Buying it back the next month costs another fee. I tested a simpler alternative to filtering. Keep each holding until it falls below rank 15, then fill the vacancy with the highest-ranked available industry.</p>
         <div class="comparison" hidden>
           <label>Compare strategies<select>
@@ -168,31 +215,32 @@
         </figure>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/extensions/risk.py">Optimization code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/risk.csv">Risk model results ↗</a></div>
       </section>
-      <section id="defensive">
-        <h2>What did 19.6% lower volatility cost?</h2>
-        <p>In a separate historical study, I ranked 49 industries by their trailing three-year volatility, skipped the latest month and split the portfolio equally across the ten least volatile industries. I compared that rule with holding all 49 at equal weights.</p>
-        <p>Across 636 months from 1973 through 2025, annualized volatility fell from 17.08% to 13.73%. A paired block bootstrap with 10,000 draws put the 95% interval for the reduction at 2.54 to 4.17 percentage points.</p>
-        <p>Compound annual growth fell from 11.49% to 10.56% after modeled trading costs. The return penalty was larger in 2015–2025. The evidence supports lower historical risk, while the average return difference remains inconclusive.</p>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/tree/main/defensive">Strategy, code and robustness checks ↗</a></div>
-      </section>
+
       <section id="sources">
         <h2>Research record</h2>
         <p>This independent, AI-assisted study uses revised industry aggregates for historical simulation. The individual-stock workflow uses synthetic histories only. Actual execution costs, liquidity and market impact remain open questions.</p>
         <p>I used NumPy and pandas for portfolio accounting, SciPy for ranks, statsmodels for regression and scikit-learn for covariance estimation. The repository includes tests for weight drift, missing returns and ranking reversals.</p>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/report/paper.pdf">Research paper ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/claims.csv">Results by source ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/reproduce.md">Reproduction guide ↗</a><a href="https://github.com/kianabbasi/equity_research/tree/main/tests">Python tests ↗</a></div>
       </section>
-      <section id="ipm">
-        <h2>Operational controls and recovery</h2>
-        <p>A separate synthetic prototype checks dated input readiness, portfolio positions, proposed changes and release records. Its stale-position fixture detects a mismatch, holds the proposal and records the affected $20,000 sale and $20,000 purchase.</p>
-        <p>Sixteen retries leave one active simulated release. Crash fixtures check restart before commit, after commit and after local export. Eleven unit and recovery tests pass. The 17 scenario fixtures repeat 30 times each, so these are deterministic checks rather than independent reliability estimates.</p>
-        <p>The operational evidence uses generated inputs. It does not establish production reliability, order execution, actual cost savings or analyst time reduction.</p>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/scorecard.html">Synthetic operator scorecard ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/incident.md">Stale-position incident ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/runbook.md">Local runbook ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/one_page.pdf">IPM one-page summary ↗</a></div>
-      </section>
+
       <nav class="case-end" aria-label="More work"><a href="../index.html?project=equity#projects">← Project highlights</a><a href="./silicon-photonics.html">Next · Silicon photonics →</a></nav>
     </article>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner"><a href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a><a href="#top">Back to top ↑</a></div>
   </footer>
+<script>
+(()=>{
+ const panel=document.querySelector('.tradebox'),buttons=panel.querySelectorAll('button'),rows=panel.querySelectorAll('.leg'),status=panel.querySelector('.decision'),initial=status.innerHTML;
+ buttons.forEach((button,n)=>button.addEventListener('click',()=>{
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+   for(let j=1;j<=2;j++){
+     rows[j].children[1].textContent=n?(j===1?'12%':'8%'):'10%';
+     rows[j].children[2].textContent=n?(j===1?'Sell $20,000':'Buy $20,000'):'$0';
+   }
+   status.innerHTML=n?'<b>$40,000 in proposed trades.</b> Purchases and sales offset each other. Net cash change before fees is $0.':initial;
+ }));
+})();
+</script>
 </body>
 </html>
