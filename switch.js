@@ -202,10 +202,24 @@
   const base=document.createElement('canvas');
   base.width=canvas.width; base.height=canvas.height;
   base.getContext('2d').drawImage(canvas,0,0);
+  const control=figure.querySelector('.routing');
+  const slider=control?.querySelector('input');
   function draw(phase,pulse){
     c.clearRect(0,0,width,height);
     c.drawImage(base,0,0,width,height);
     const cross=Math.sin(phase*Math.PI/2)**2;
+    if(slider){
+      const degrees=Math.round(phase*180);
+      const p2=Math.round(cross*100);
+      slider.value=degrees;
+      slider.setAttribute('aria-valuetext',degrees+' degrees, P1 '+(100-p2)+' percent, P2 '+p2+' percent');
+      control.querySelector('#phase-read').textContent=degrees+'°';
+      control.querySelectorAll('div').forEach((meter,i)=>{
+        const power=(i?p2:100-p2)+'%';
+        meter.querySelector('b').textContent=power;
+        meter.style.setProperty('--power',power);
+      });
+    }
     surface(-5);
     c.globalCompositeOperation='lighter';
     guides.forEach((p,i)=>{
@@ -275,6 +289,21 @@
   figure.classList.add('lit');
   button.hidden=false;
   button.addEventListener('click',()=>{target=1-target;play();});
-  motion.addEventListener('change',play);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)play();});
+  if(slider){
+    control.hidden=false;
+    slider.addEventListener('input',()=>{
+      cancelAnimationFrame(frame);
+      phase=slider.valueAsNumber/180;
+      target=phase>=.5?1:0;
+      status.textContent='';
+      draw(phase);
+    });
+  }
+  function settle(){
+    cancelAnimationFrame(frame);
+    if(status.textContent)phase=target;
+    draw(phase);
+  }
+  motion.addEventListener('change',settle);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)settle();});
 })();
