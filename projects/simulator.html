@@ -20,8 +20,8 @@
   <script src="../qpsk.js?v=2" defer></script>
   <link rel="stylesheet" href="../studies.css">
   <script defer src="../studies.js"></script>
-  <link rel="stylesheet" href="../explore.css?v=2">
-  <script defer src="../explore.js?v=2"></script>
+  <link rel="stylesheet" href="../explore.css?v=3">
+  <script defer src="../explore.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -33,11 +33,15 @@
   </header>
   <main id="main">
     <header class="case-hero">
-      <div class="wrap case-width">
+      <div class="wrap study-cover"><div>
         <p class="eyebrow">Monte Carlo simulation · Python</p>
         <h1>Digital link simulator</h1>
         <p class="hero-description">I built a Python transceiver for Gray-coded QPSK and 16-QAM. To check that I had scaled the noise correctly, I compared simulated bit error rates with their theoretical values.</p>
+        <div class="actions"><a class="button" href="#noise">Run the noise sweep ↓</a><a class="button secondary" href="#method">Check the math ↓</a></div>
       </div>
+      <div class="exhibit">
+<div class="plates" role="group" aria-label="Choose a project figure" hidden><button type="button" aria-pressed="true">Constellation</button><button type="button" aria-pressed="false">Error rate</button></div><figure><a href="../assets/iq.svg" class="enlarge"><img src="../assets/iq.svg" alt="Constellation — Four clusters represent the four possible QPSK symbols."><span aria-hidden="true">⤢</span></a><figcaption>Four clusters represent the four possible QPSK symbols.</figcaption></figure><figure hidden><a href="../assets/qpsk-theory.png" class="enlarge"><img src="../assets/qpsk-theory.png" alt="Error rate — The theoretical error rate provides a reference for the simulation."><span aria-hidden="true">⤢</span></a><figcaption>The theoretical error rate provides a reference for the simulation.</figcaption></figure>
+      </div></div>
     </header>
     <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#noise">Noise sweep</a><a href="#density">Density &amp; CSV</a><a href="#method">Validation</a><a href="#filters">Receiver design</a></div><details class="project-menu"><summary>All work</summary><div><a href="./equity-research.html">Quantitative equity research</a><a href="./silicon-photonics.html">Silicon photonics</a><a href="./compass.html">Polarization compass</a><a href="./simulator.html" aria-current="page">Digital link simulator</a><a href="./qset.html">CubeSat antenna</a><a href="./dispenser.html">Automated fluid dispenser</a><a href="./schedulix.html">Schedulix</a><a href="./nokia.html">Nokia optical testing</a></div></details></nav>
     <article class="wrap case-width case-body">

@@ -67,3 +67,15 @@
   }
   select.addEventListener('change',compare);compare();panel.hidden=false;
 })();
+
+(() => {
+  const control=document.querySelector('.plates');
+  if(!control)return;
+  const figures=control.parentElement.querySelectorAll('figure');
+  const buttons=control.querySelectorAll('button');
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    figures.forEach((f,j)=>f.hidden=i!==j);
+  }));
+  control.hidden=false;
+})();

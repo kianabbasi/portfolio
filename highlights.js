@@ -9,6 +9,34 @@
     panel: document.getElementById(button.getAttribute('aria-controls')),
     areas: button.dataset.topics.split(' ')
   }));
+  // Build a compact gallery from the same titles and tools as the case studies.
+  const collection=document.querySelector('.collection');
+  const art={equity:'equity-risk.svg',simulator:'iq.svg',dispenser:'dispenser-prototype.jpg'};
+  for (const project of projects){
+    const {button,panel}=project;
+    const tile=document.createElement('a');
+    tile.href=panel.querySelector('h3 a').href;
+    const pic=panel.querySelector('.card-image').cloneNode();
+    const id=panel.id.slice(8);
+    if(art[id])pic.src='./assets/'+art[id];
+    pic.alt='';
+    const title=document.createElement('strong');
+    title.textContent=button.querySelector('b').textContent;
+    const methods=document.createElement('small');
+    methods.textContent=Array.from(panel.querySelectorAll('.methods-used li'),li=>li.textContent).join(' · ');
+    const frame=document.createElement('div');
+    frame.className=id;
+    frame.append(pic);
+    tile.append(frame,title,methods);
+    collection.append(tile);
+    project.tile=tile;
+  }
+  document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>{
+    const gallery=b.value==='gallery';
+    collection.hidden=!gallery;
+    index.hidden=gallery;
+    note.textContent=gallery?visible.length+' projects in gallery':current?.button.querySelector('b').textContent||'Project list';
+  }));
   const matching = topic => projects.filter(p => topic === 'all' || p.areas.includes(topic));
   let visible = projects;
   let current;
@@ -34,8 +62,9 @@
     filter.addEventListener('click', () => {
       visible = matches;
       for (const item of filters) item.setAttribute('aria-pressed', String(item === filter));
-      for (const project of projects) project.button.hidden = !visible.includes(project);
-      select(visible.includes(current) ? current : visible[0]);
+      for (const project of projects) project.tile.hidden = project.button.hidden = !visible.includes(project);
+      select(visible.includes(current) ? current : visible[0],collection.hidden);
+      if(!collection.hidden)note.textContent=visible.length+" projects in gallery";
     });
   }
   for (const project of projects) {

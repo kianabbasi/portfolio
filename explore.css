@@ -74,3 +74,60 @@ body .toc,body .section-links {gap:.6rem}
   .project-menu[open] div {animation:enter-page .18s ease-out}
   .toc::after,.section-links::after {content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;transform-origin:left;transform:scaleX(var(--progress,0));background:#079889}
 }
+
+/* Project plates */
+.study-cover {display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:6%}
+.study-cover h1{font-size:clamp(2.6rem,4.9vw,4.35rem)}
+.study-cover .button{font-size:.91rem;gap:.65rem;padding:.8rem 1rem}
+.exhibit{min-width:0;background:#102d40;border:1px solid #365568;border-radius:.85rem;box-shadow:0 22px 48px #00101c4f;overflow:hidden}
+.plates:not([hidden]){display:flex;gap:.4rem;padding:.62rem;background:#0b2435}
+.plates button{font:700 .9rem var(--display);flex:1;padding:.66rem .25rem;color:#d4e4ec;border:1px solid transparent;background:none;border-radius:.4rem;cursor:pointer}
+.plates button:hover{background:#173d52}
+.plates button[aria-pressed=true]{color:var(--mint);border-color:#397466;background:#153e45}
+.exhibit a{display:block;position:relative;background:#f7fafb;cursor:zoom-in}
+.exhibit a:focus-visible{outline-offset:-4px}
+.exhibit a span{position:absolute;bottom:.65rem;right:.65rem;color:white;background:#0a2135e8;border:1px solid #7194a5;border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center;font-size:1.25rem}
+.exhibit img{width:100%;aspect-ratio:1.72;display:block;object-fit:contain}
+.exhibit img[src*="kicad"],.exhibit img[src*="prototype"],.exhibit img[src*="iq.svg"]{background:radial-gradient(#33556a,#081b2a)}
+.exhibit img[src*="compass-cad"]{background:#c3cad4}
+.exhibit figcaption{color:#cfe2eb;border-color:#355063;font-size:.92rem;min-height:5.15rem}
+.scope svg{width:100%;display:block}
+.collection:not([hidden]){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.4rem}
+.collection a{grid-column:span 3;color:var(--ink);border:1px solid var(--line);background:white;overflow:hidden;text-decoration:none;border-radius:.6rem;padding-bottom:1.1rem}
+.collection a:nth-child(-n+3),.collection:has(a[hidden]) a{grid-column:span 4}
+.collection:has(a[hidden]):has(a:nth-child(4 of :not([hidden]))) a{grid-column:span 3}
+.collection a>div{aspect-ratio:1.7;overflow:hidden;background:#0d2536;display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.collection .card-image{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.collection a>div {grid-template-rows:100%;grid-template-columns:100%}
+.collection :is(.equity,.qset,.simulator) img{object-fit:contain;background:transparent}
+.collection .equity img{background:white}
+.collection strong,.collection small{display:block;padding:0 1rem}
+.collection strong{font:750 1.07rem/1.3 var(--display);letter-spacing:-.025em;margin-top:1rem}
+.collection strong:after{content:" ↗";color:var(--teal)}
+.collection small{color:var(--muted);margin-top:.4rem;line-height:1.55}
+.collection a:hover{border-color:var(--teal);box-shadow:0 10px 22px #09263813}
+.roles{border-left:1px solid #a1bfc5;padding-left:1.75rem}
+.roles article{position:relative}
+.roles article:before{content:"";position:absolute;left:calc(-1.75rem - 6px);top:.25rem;width:11px;height:11px;background:var(--teal);border-radius:50%;box-shadow:0 0 0 5px #eaf1f4}
+.roles article+article:before{top:2rem}
+@media(min-width:900px){.experience h2{position:sticky;top:3rem;align-self:start}}
+@media(max-width:980px){
+ .study-cover{grid-template-columns:100%;gap:2rem;max-width:700px}
+ .collection:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .collection a{grid-column:auto!important}
+}
+@media(max-width:550px){
+ .collection:not([hidden]){grid-template-columns:1fr;gap:1rem}
+ .study-cover h1{font-size:clamp(2.1rem,9.4vw,2.85rem)}
+ .project-heading .views{width:100%;justify-content:space-between;flex-wrap:nowrap}
+ .project-heading .views button{flex:1;padding:.75rem .22rem;font-size:.84rem}
+ .study-cover .button{font-size:.84rem;padding:.73rem .68rem}
+ .plates button{font-size:.82rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .collection a:not([hidden]),.exhibit figure:not([hidden]){animation:enter-page .35s ease-out}
+ .collection img{transition:transform .4s}
+ .collection a:hover img{transform:scale(1.045)}
+ .scope .pulse{stroke-dasharray:1;animation:scope-scan 2.3s ease-out}
+ @keyframes scope-scan{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
