@@ -202,6 +202,26 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
 }
 .home.still *,.home.still *:before,.home.still *:after{animation:none!important;transition:none!important;translate:none!important}
 .home.still .entering{opacity:1}
+
+.tradebox{background:linear-gradient(120deg,#102940,#080e21);border:1px solid #36546e;color:#f5faff;border-radius:15px;padding:clamp(14px,2.3vw,26px);font-variant-numeric:tabular-nums;min-width:0}
+.tradebox small{display:block;color:#9ad9ee;font:600 .78rem/1.5 var(--mono);margin-bottom:12px}
+.tradebox .modes{display:flex;gap:6px;margin-bottom:1.1rem}
+.tradebox button{cursor:pointer;flex:1;background:#172f48;border:1px solid #38516c;border-radius:7px;color:white;padding:.65rem .2rem;font:650 .88rem var(--display)}
+.tradebox button[aria-pressed=true]{background:#7ef7de;color:#06182d}
+.tradebox button:focus-visible{outline:3px solid #ffc974;outline-offset:2px}
+.tradebox .leg{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:5px;align-items:center;border-top:1px solid #32475f;padding:.65rem 0;font:500 clamp(.77rem,1.2vw,.95rem)/1.5 var(--mono)}
+.tradebox .leg :last-child{text-align:right}
+.tradebox .leg:first-of-type{color:#c6d6ef}
+.tradebox .leg strong{color:#85fae4}
+.tradebox .decision{display:block;color:#e5f1ff;font:500 .92rem/1.55 var(--display);padding-top:1rem;border-top:1px solid #32475f}
+.tradebox .decision b{color:#ffce85}
+.riskbars{margin:1.6rem 0;padding:1.4rem;background:#091c32;color:white;border-radius:12px}
+.riskbars strong{display:block;margin:.7rem 0}
+.riskbars div{display:grid;grid-template-columns:5.4rem 1fr 4.4rem;align-items:center;gap:.5rem;font:500 .86rem/1.9 var(--mono)}
+.riskbars i{height:10px;border-radius:2px;background:#65e6d3}
+.riskbars div:nth-of-type(even) i{background:#a9b9ff}
+.riskbars small{display:block;color:#c5d3e7;margin-top:1rem}
+@media(prefers-reduced-motion:no-preference){.riskbars i{transform-origin:left;animation:barsIn .7s ease-out}@keyframes barsIn{from{transform:scaleX(0)}}}
 </style>
 </head>
 <body id="top" class="home">
@@ -227,7 +247,7 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
           <p class="eyebrow">Queen’s University · Electrical Engineering</p>
           <h1 id="intro-title">Kian Abbasi<span>.</span></h1>
           <p class="hero-focus">Engineering, software &amp; applied research</p>
-          <p class="hero-description">I built a <a href="./projects/compass.html">polarization camera</a> at Queen’s and automated <a href="./projects/nokia.html">optical tests</a> at Nokia. In my <a href="./projects/equity-research.html">equity research</a>, I tested whether a smoother signal could reduce trading costs.</p>
+          <p class="hero-description">I built a <a href="./projects/compass.html">polarization camera</a> at Queen’s and automated <a href="./projects/nokia.html">optical tests</a> at Nokia. I also built a <a href="./projects/equity-research.html">rebalance simulator</a> to test how portfolio software handles stale data and repeated requests.</p>
           <div class="actions">
             <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
             <a class="profile-link" href="https://github.com/kianabbasi">GitHub <span aria-hidden="true">↗</span></a>
@@ -279,20 +299,15 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
             <p>Simulated pixel intensity. Lower the weight to reduce noise and see how long the filter takes to follow a sudden change in light.</p>
           </div>
           <div class="demo-pane" id="demo-equity" hidden>
-            <a href="./projects/equity-research.html#costs">Does less trading improve returns? <span>↗</span></a>
-            <figure class="lab" data-scene="equity">
-          <div class="study-meta"><span>Filtered minus original</span><span>Monthly net return difference</span></div>
-          <div class="lab-panels" aria-hidden="true">
-            <canvas width="420" height="260" aria-hidden="true"></canvas>
-            <canvas width="420" height="260" aria-hidden="true"></canvas>
-          </div>
-          <div class="study-tools">
-            <button type="button">Play</button>
-            <input type="range" min="0" max="4" step="1" value="2" aria-label="Cost per dollar bought or sold, in basis points">
-            <output aria-live="off"></output>
-          </div>
-          </figure>
-            <p>2015–2025 backtest · Drag to vary trading costs. All five confidence intervals include zero, so the data show no clear gain.</p>
+            <a href="./projects/equity-research.html#ipm">How can stale data hide $40,000 in trades? <span>↗</span></a>
+<div class="tradebox">
+<small>SIMULATION · $1M PORTFOLIO · 10% TARGET EACH</small>
+<div class="modes" role="group" aria-label="Position file"><button type="button" aria-pressed="true">Stale holdings</button><button type="button" aria-pressed="false">Current holdings</button></div>
+<div class="leg"><span>Position</span><span>Weight</span><span>Proposal</span></div>
+<div class="leg"><span>I00</span><span>10%</span><strong>$0</strong></div>
+<div class="leg"><span>I01</span><span>10%</span><strong>$0</strong></div>
+<div class="decision" role="status"><b>Hold proposal.</b> Last month’s file shows both positions at target. Switch to current holdings to see what it missed.</div>
+</div><p>Compare the two snapshots. The other eight positions are already at target. This example uses generated holdings.</p>
           </div>
         </div>
       </div>
@@ -323,24 +338,24 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
       <div class="work-index">
         <button type="button" class="pick" data-topics="data software" aria-controls="feature-equity" aria-expanded="false" hidden>
           <img src="./assets/equity-thumb.svg" width="80" height="56" alt="">
-          <span><b>Quantitative equity research</b><small>Backtesting · Statistical inference</small></span>
+          <span><b>Equity portfolio controls</b><small>Rebalancing · Risk analysis</small></span>
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
         </button>
         <article class="feature" id="feature-equity" aria-labelledby="equity-title">
-          <a href="./projects/equity-research.html" class="card-media" data-scene="equity" aria-label="Explore the equity study across five trading costs. All five confidence intervals include zero.">
+          <a href="./projects/equity-research.html#costs" class="card-media" data-scene="equity" aria-label="Secondary study of signal smoothing and trading costs. All five confidence intervals include zero.">
             <img class="card-image drawing" src="./assets/equity-result.svg" alt="The average net return difference was −0.79 basis points per month. Its 95% confidence interval includes zero.">
             <canvas width="420" height="260" aria-hidden="true"></canvas>
             <canvas width="420" height="260" aria-hidden="true"></canvas>
           </a>
           <div class="feature-copy">
-            <p class="eyebrow">Independent research · 2015–2025 backtest</p>
-            <h3 id="equity-title"><a href="./projects/equity-research.html">Does a slower signal make a better portfolio?</a></h3>
-            <p>I tested a filter on momentum and volatility rankings across <strong>49 US industries</strong>. Monthly trading fell from <strong>42.94% to 27.81%</strong> of portfolio value. Over 132 months, I found no clear improvement in returns after costs.</p>
-            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>Time series</li><li>Block bootstrap</li><li>CVXPY</li></ul>
+            <p class="eyebrow">Investment process management · Simulation</p>
+            <h3 id="equity-title"><a href="./projects/equity-research.html">One active release after 16 retries</a></h3>
+            <p>I used a Python simulator to quantify <strong>$40,000</strong> in omitted trade proposals and verify that retries produced no duplicate releases. In a separate 636-month backtest, defensive allocation cut volatility by <strong>19.6%</strong> but reduced compound growth.</p>
+            <ul class="methods-used" aria-label="Tools and skills"><li>Python</li><li>SQLite</li><li>Reconciliation</li><li>Backtesting</li></ul>
             <div class="feature-actions">
               <a href="./projects/equity-research.html">View case study <span aria-hidden="true">→</span></a>
-              <a href="./projects/equity-research.html#costs">Vary trading costs <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/kianabbasi/equity_research">Code &amp; paper <span aria-hidden="true">↗</span></a>
+              <a href="./projects/equity-research.html#defensive">Compare risk and return <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/kianabbasi/equity_research">Code &amp; results <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -507,7 +522,7 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
     <section class="wrap section" id="skills" aria-labelledby="skills-title">
       <div class="section-code">03 / Toolkit</div><h2 id="skills-title">Technical skills</h2>
       <div class="skill-grid">
-        <div><h3>Quantitative equity research</h3><p>Momentum and volatility signals, chronological backtesting, portfolio rebalancing and transaction costs</p><a href="./projects/equity-research.html#method">Trace the ranking rules <span aria-hidden="true">→</span></a></div>
+        <div><h3>Investment process management</h3><p>Python and SQLite, position reconciliation, stale data checks, duplicate prevention and crash recovery</p><a href="./projects/equity-research.html#ipm">Inspect the controls <span aria-hidden="true">→</span></a></div>
         <div><h3>Time-series inference</h3><p>Paired return comparisons, Newey–West confidence intervals, block bootstrap and six-factor regression</p><a href="./projects/equity-research.html#inference">Inspect the uncertainty <span aria-hidden="true">→</span></a></div>
         <div><h3>Portfolio optimization</h3><p>Convex optimization in CVXPY, Ledoit–Wolf covariance shrinkage, tracking error and turnover constraints</p><a href="./projects/equity-research.html#risk">Compare risk forecasts <span aria-hidden="true">→</span></a></div>
         <div><h3>Statistical modelling</h3><p>Linear regression, Monte Carlo simulation, variance analysis, sensitivity testing, root mean square error</p><a href="./projects/simulator.html#method">Check a Monte Carlo estimate <span aria-hidden="true">→</span></a></div>
@@ -570,7 +585,7 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
  const tabs=Array.from(group.children);
  if(!window.HTMLCanvasElement)return;
  window.addEventListener('DOMContentLoaded',()=>{
-   if(!document.querySelector('#demo-equity .ready'))return;
+   if(!document.querySelector('#demo-equity .tradebox'))return;
    group.hidden=false;
    tabs.forEach(tab=>tab.addEventListener('click',()=>{
      tabs.forEach(t=>{
@@ -671,6 +686,19 @@ body.home{--ink:#f2f6ff;--muted:#afbed6;--line:#25314b;--teal:#63f9e1;--mint:#68
    card.addEventListener('pointerleave',()=>card.style.removeProperty('--px'));
  });
  size();sync();
+})();
+</script>
+<script>
+(()=>{
+ const panel=document.querySelector('.tradebox'),buttons=panel.querySelectorAll('button'),rows=panel.querySelectorAll('.leg'),status=panel.querySelector('.decision'),initial=status.innerHTML;
+ buttons.forEach((button,n)=>button.addEventListener('click',()=>{
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+   for(let j=1;j<=2;j++){
+     rows[j].children[1].textContent=n?(j===1?'12%':'8%'):'10%';
+     rows[j].children[2].textContent=n?(j===1?'Sell $20,000':'Buy $20,000'):'$0';
+   }
+   status.innerHTML=n?'<b>$40,000 in proposed trades.</b> Purchases and sales offset each other. Net cash change before fees is $0.':initial;
+ }));
 })();
 </script>
 </body>
