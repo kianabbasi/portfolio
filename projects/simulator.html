@@ -20,13 +20,15 @@
   <script src="../qpsk.js?v=2" defer></script>
   <link rel="stylesheet" href="../studies.css">
   <script defer src="../studies.js"></script>
+  <link rel="stylesheet" href="../explore.css">
+  <script defer src="../explore.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
-      <nav aria-label="Main navigation"><a href="../index.html#projects">Work</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="../index.html?project=simulator#projects">Highlights</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
     </div>
   </header>
   <main id="main">
@@ -37,7 +39,7 @@
         <p class="hero-description">I built a Python transceiver for Gray-coded QPSK and 16-QAM. To check that I had scaled the noise correctly, I compared simulated bit error rates with their theoretical values.</p>
       </div>
     </header>
-    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#noise">Noise sweep</a><a href="#density">Density &amp; CSV</a><a href="#method">Validation</a><a href="#filters">Receiver design</a></div></nav>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#noise">Noise sweep</a><a href="#density">Density &amp; CSV</a><a href="#method">Validation</a><a href="#filters">Receiver design</a></div><details class="project-menu"><summary>All work</summary><div><a href="./equity-research.html">Quantitative equity research</a><a href="./silicon-photonics.html">Silicon photonics</a><a href="./compass.html">Polarization compass</a><a href="./simulator.html" aria-current="page">Digital link simulator</a><a href="./qset.html">CubeSat antenna</a><a href="./dispenser.html">Automated fluid dispenser</a><a href="./schedulix.html">Schedulix</a><a href="./nokia.html">Nokia optical testing</a></div></details></nav>
     <article class="wrap case-width case-body">
     <section id="noise">
       <h2>Where bit errors come from</h2>
@@ -120,7 +122,7 @@
     <figure class="evidence-figure"><a href="../assets/qpsk-theory.png"><img loading="lazy" src="../assets/qpsk-theory.png" alt="The theoretical coherent Gray-coded QPSK BER curve drops as Eb over N0 increases" width="1320" height="600"></a><figcaption>Analytical QPSK reference over AWGN, calculated as ½ erfc(√(Eᵦ/N₀)). Simulator output can be compared against this curve.</figcaption></figure>
     </section>
       <nav class="case-end" aria-label="More work">
-        <a href="../index.html#projects">← All projects</a>
+        <a href="../index.html?project=simulator#projects">← All projects</a>
         <a href="./qset.html">Next · CubeSat antenna →</a>
       </nav>
     </article>

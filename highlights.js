@@ -65,5 +65,10 @@
   index.style.setProperty('--study-count', projects.length);
   index.classList.add('enhanced');
   topics.hidden = false;
-  select(projects[0], false);
+  const key=new URLSearchParams(location.search).get('project');
+  const initial=projects.find(p=>p.panel.id==='feature-'+key);
+  select(initial||projects[0], false);
+  if(initial && mobile.matches && location.hash==='#projects'){
+    window.addEventListener('load',()=>requestAnimationFrame(()=>initial.button.scrollIntoView({block:'start'})),{once:true});
+  }
 })();

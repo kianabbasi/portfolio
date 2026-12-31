@@ -28,13 +28,15 @@
     @media(max-width:420px){.case-body .diagram {grid-template-columns:1fr}}
   </style>
   <script defer src="../studies.js?v=4"></script>
+  <link rel="stylesheet" href="../explore.css">
+  <script defer src="../explore.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html"><img src="../assets/mark.svg" alt="" width="38" height="38"> Kian Abbasi</a>
-      <nav aria-label="Main navigation"><a href="../index.html#projects">Highlights</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
+      <nav aria-label="Main navigation"><a href="../index.html?project=equity#projects">Highlights</a><a href="../index.html#experience">Experience</a><a href="../index.html#skills">Skills</a><a href="../index.html#contact" class="nav-contact">Contact</a></nav>
     </div>
   </header>
   <main id="main">
@@ -42,7 +44,7 @@
       <div class="wrap case-width">
         <p class="eyebrow">Quantitative equity research · Python</p>
         <h1>Does a slower signal make a better portfolio?</h1>
-        <p class="hero-description">When an industry slips from tenth to eleventh place, a top-ten portfolio sells it. If it rebounds next month, the portfolio pays to buy it back. I tested whether smoothing those rankings saved enough in fees to justify waiting.</p>
+        <p class="hero-description">I tested monthly rankings across 49 US industries. Smoothing cut trading by 35% relative to the original strategy, but the fee savings fell short of the lost gross return. I kept the original rule as my benchmark.</p>
         <div class="actions">
           <a class="button" href="#costs">Explore the results ↓</a>
           <a class="button secondary" href="https://github.com/kianabbasi/equity_research">View source code ↗</a>
@@ -51,14 +53,14 @@
       </div>
     </header>
     <nav class="toc" aria-label="Project sections"><div class="wrap case-width">
-      <a href="#costs">Trading costs</a><a href="#method">Signal design</a><a href="#inference">Uncertainty</a><a href="#risk">Optimization</a><a href="#sources">Code &amp; paper</a>
-    </div></nav>
+      <a href="#costs">Trading costs</a><a href="#benchmarks">Benchmarks</a><a href="#method">Signal design</a><a href="#inference">Uncertainty</a><a href="#risk">Optimization</a><a href="#sources">Code &amp; paper</a>
+    </div><details class="project-menu"><summary>All work</summary><div><a href="./equity-research.html" aria-current="page">Quantitative equity research</a><a href="./silicon-photonics.html">Silicon photonics</a><a href="./compass.html">Polarization compass</a><a href="./simulator.html">Digital link simulator</a><a href="./qset.html">CubeSat antenna</a><a href="./dispenser.html">Automated fluid dispenser</a><a href="./schedulix.html">Schedulix</a><a href="./nokia.html">Nokia optical testing</a></div></details></nav>
     <article class="wrap case-width case-body">
       <section id="costs">
         <p class="eyebrow">49 US industry portfolios · January 2015 – December 2025</p>
         <h2>Less trading, no clear gain after costs</h2>
         <p>In the 132-month test, smoothing reduced average monthly purchases and sales from <strong>42.94% to 27.81%</strong> of portfolio value. At a cost of 10 basis points per dollar bought or sold, the filter saved 1.53 basis points a month in fee drag. It also gave up 2.31 basis points in gross return.</p>
-        <p>I kept the original ranking as the benchmark. The filtered portfolio trailed by <strong>0.79 basis points per month</strong> on average, but the confidence interval included both gains and losses.</p>
+        <p>The filtered portfolio trailed by <strong>0.79 basis points per month</strong> on average, but the confidence interval included both gains and losses.</p>
         <figure class="lab" data-scene="equity">
           <div class="study-meta"><span>Filtered minus original</span><span>Monthly net return difference</span></div>
           <div class="lab-panels" aria-hidden="true">
@@ -91,6 +93,31 @@
         </details>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/grid.csv">Cost estimates ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/effects.csv">Return breakdown ↗</a><a href="../assets/equity-result.svg">Open results chart ↗</a></div>
       </section>
+      <section id="benchmarks">
+        <p class="eyebrow">Historical simulation · 2015–2025 · 10 bp per side</p>
+        <h2>Could a simpler rule do the same job?</h2>
+        <p>When an industry drops from tenth to eleventh, a top-ten strategy sells it. Buying it back the next month costs another fee. I tested a simpler alternative to filtering. Keep each holding until it falls below rank 15, then fill the vacancy with the highest-ranked available industry.</p>
+        <div class="comparison" hidden>
+          <label>Compare strategies<select>
+            <option data-note="The rank-15 rule traded even less than the filter. Both strategies still concentrated the portfolio in ten industries.">Monthly trading</option>
+            <option data-note="Equal weighting earned the most over this sample, with a deeper drawdown. These are compound growth rates after simulated fees.">Annualized growth</option>
+            <option data-note="Longer bars show larger peak-to-trough losses. Smoothing barely changed the worst decline.">Maximum drawdown</option>
+            <option data-note="The filtered portfolio earned slightly less excess return per unit of volatility. The paired bootstrap interval for the Sharpe difference included zero.">Sharpe ratio</option>
+          </select></label>
+          <div class="measures"></div><output aria-live="polite"></output>
+        </div>
+        <details class="cost-table"><summary>Compare all four measures</summary><div class="table-wrap"><table>
+          <caption>Monthly purchases plus sales, compound annual growth, maximum drawdown and annualized Sharpe ratio</caption>
+          <thead><tr><th>Strategy</th><th>Trading</th><th>Growth</th><th>Drawdown</th><th>Sharpe</th></tr></thead>
+          <tbody>
+            <tr><th>Original</th><td>42.94%</td><td>9.32%</td><td>−21.98%</td><td>0.57</td></tr>
+            <tr><th>Filtered</th><td>27.81%</td><td>9.17%</td><td>−21.95%</td><td>0.55</td></tr>
+            <tr><th>Keep to 15</th><td>25.22%</td><td>9.79%</td><td>−21.98%</td><td>0.59</td></tr>
+            <tr><th>Equal weight</th><td>3.44%</td><td>11.42%</td><td>−25.97%</td><td>0.62</td></tr>
+          </tbody></table></div></details>
+        <p>The original and filtered strategies isolate the effect of smoothing. The other two comparisons are exploratory. Equal weighting holds every eligible industry, so it also changes diversification.</p>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/summary.csv">Source results ↗</a></div>
+      </section>
       <section id="method">
         <h2>Two portfolios, one change to the signal</h2>
         <p>RAW and FILTER both use value-weighted monthly returns from the Kenneth French Data Library. For each holding month I left one full month between the latest input and the trade. A January allocation, for example, used returns only through November.</p>
@@ -115,7 +142,7 @@
           <div><strong>−12.54 to +10.97 bp</strong>95% Newey–West interval for the monthly gap</div>
           <div><strong>−11.92 to +9.94 bp</strong>95% block bootstrap interval for the same gap</div>
         </div>
-        <p>A six-factor regression also left the adjusted difference uncertain. A simpler rule that kept existing holdings through rank 15 traded just 25.22% per month. That comparison showed I could reduce trading without smoothing the scores.</p>
+        <p>A six-factor regression also left the adjusted difference uncertain. My next test would compare the filter and the rank-15 rule on a new sample using independently measured execution costs.</p>
         <figure class="evidence-figure">
           <a href="../assets/equity-risk.svg"><img loading="lazy" src="../assets/equity-risk.svg" alt="Simulated growth of one dollar and drawdown for the original, filtered and equal-weight portfolios from 2015 through 2025."></a>
           <figcaption>At 10 bp per side, the worst peak-to-trough losses were 21.98% for RAW and 21.95% for FILTER. Equal weighting across all eligible industries (EW) had the highest compound growth and the deepest drawdown.</figcaption>
@@ -139,7 +166,7 @@
         <p>I used NumPy and pandas for portfolio accounting, SciPy for ranks, statsmodels for regression and scikit-learn for covariance estimation. The repository includes tests for weight drift, missing returns and ranking reversals.</p>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/paper.pdf">Research paper ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/claims.csv">Results by source ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/docs/reproduce.md">Reproduction guide ↗</a><a href="https://github.com/kianabbasi/equity_research/tree/218b65305aa886ebc38d9f4114d6a532c01a77fc/tests">Python tests ↗</a></div>
       </section>
-      <nav class="case-end" aria-label="More work"><a href="../index.html#projects">← Project highlights</a><a href="./silicon-photonics.html">Next · Silicon photonics →</a></nav>
+      <nav class="case-end" aria-label="More work"><a href="../index.html?project=equity#projects">← Project highlights</a><a href="./silicon-photonics.html">Next · Silicon photonics →</a></nav>
     </article>
   </main>
   <footer class="site-footer">
