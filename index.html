@@ -18,7 +18,7 @@
   <title>Kian Abbasi | Electrical engineering, software &amp; research</title>
   <link rel="stylesheet" href="./styles.css?v=9">
   <link rel="stylesheet" href="./cover.css">
-  <script src="./switch.js" defer></script>
+  <script src="./switch.js?v=phase1" defer></script>
   <script src="./qpsk.js?v=3" defer></script>
   <link rel="stylesheet" href="./studies.css">
   <link rel="stylesheet" href="./highlights.css?v=2">
@@ -82,6 +82,46 @@
 .home .credentials a strong:after,.home .skill-grid>div,.demo-tabs button{transition:all .23s ease}
 .home .credentials a:hover strong:after{transform:translate(3px,-3px)}
 }
+/* Optical bench */
+.home{--mint:#76fbe0}
+.home .site-header{background:#040e19;border-color:#1b3445}
+.home .hero{overflow:hidden;background:radial-gradient(ellipse at 72% 35%,#0d374a 0%,transparent 50%),linear-gradient(110deg,#040e19,#071927)}
+.home .hero:before{background-image:radial-gradient(#6fc9eb45 1px,transparent 1.3px);background-size:20px 20px;mask-image:linear-gradient(100deg,transparent 15%,black 85%)}
+.fibres{position:absolute;inset:auto 0 0;width:100%;height:50%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to top,transparent 2%,black 40%,transparent)}
+.home .bio .eyebrow:before{width:7px;height:7px;background:var(--mint);box-shadow:0 0 14px #71ffe8}
+.home .bio h1 span{text-shadow:0 0 26px #61ffe077}
+.home .hero-focus{color:#e7f7ff}
+.home .bio .button,.home .views,.home .views button,.home .pick,.home .feature,.home .collection a,.home .skill-grid>div{border-radius:6px}
+.home .bio .button{background:linear-gradient(110deg,#83ffe1,#6fdcea);color:#031924;border:0}
+.home .bio .button:hover{box-shadow:0 0 28px #58ffdc35}
+.home .showroom{border:1px solid #40758a77;border-radius:8px;background:linear-gradient(140deg,#0e3042cf,#041422ef);box-shadow:0 24px 64px #01071052,inset 0 1px #aaf8ff13}
+.home .demo-tabs{width:100%;padding:0;border:0;border-radius:7px 7px 0 0;border-bottom:1px solid #305061;background:#051523c9;gap:0}
+.home .demo-tabs button{flex:1;border-radius:0;padding:.86rem .25rem;position:relative}
+.home .demo-tabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--mint);background:linear-gradient(0deg,#61fdda20,transparent);color:var(--mint)}
+.home .demo-tabs button:before{content:attr(data-index);font:500 .72rem var(--mono);opacity:.72;margin-right:.55rem}
+.home .demo-pane{padding:1.2rem;min-height:clamp(380px,35vw,500px)}
+.home .chip-stage{aspect-ratio:1.88;background:radial-gradient(ellipse,#14708b47,transparent 70%),linear-gradient(#68ccea0d 1px,transparent 1px),linear-gradient(90deg,#68ccea0d 1px,transparent 1px);background-size:auto,30px 30px,30px 30px;overflow:hidden}
+.home .chip-stage canvas{height:120%;top:-10%}
+.home .chip-stage:after{content:"";position:absolute;inset:12px;pointer-events:none;--tick:linear-gradient(#7cbccc,#7cbccc);background:var(--tick) top left,var(--tick) top right,var(--tick) bottom left,var(--tick) bottom right,var(--tick) top left,var(--tick) top right,var(--tick) bottom left,var(--tick) bottom right;background-size:12px 1px,12px 1px,12px 1px,12px 1px,1px 12px,1px 12px,1px 12px,1px 12px;background-repeat:no-repeat}
+.home .optical-switch figcaption{justify-content:space-between;padding:.65rem 1rem;gap:.5rem}
+.home .optical-switch button:not([hidden]){border-radius:5px;background:#0c343c}
+.routing{display:grid;grid-template-columns:minmax(115px,1.3fr) 1fr 1fr;gap:1rem;align-items:center;padding:.75rem 1.15rem 1rem;background:#03121eb3;border-top:1px solid #335364;font:500 .81rem/1.6 var(--mono);color:#b4d4e8}
+.routing b{font-weight:500;float:right;color:#effcff}
+.routing input{display:block;width:100%;margin:0;height:20px;accent-color:var(--mint);cursor:pointer}
+.routing i{display:block;height:5px;border-radius:2px;background:#203e52;margin:8px 0 7px;overflow:hidden}
+.routing i:before{content:"";display:block;width:var(--power);height:100%;background:var(--mint)}
+.routing div:last-child i:before{background:#72caff}
+.home .credentials{position:relative;border:1px solid #294557;border-width:1px 0 0;padding-block:1.6rem 2rem}
+.home .credentials a:before,.section-code{content:attr(data-label);font:550 .71rem/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#78dcdb}
+.section-code{display:flex;gap:12px;align-items:center;color:#116764;margin-bottom:.7rem}
+.section-code:after{content:"";height:1px;width:3.25rem;background:#70bdb8}
+.home .skill-grid>div:before{content:"/ " counter(skill,decimal-leading-zero)}
+.home .roles article:before{border-radius:2px;transform:rotate(45deg)}
+@media(min-width:761px){.home .lead{padding-block:clamp(1.8rem,3vw,3rem)}.home .site-header .nav-contact{border:1px solid #356576;padding:.5rem 1rem;border-radius:5px}}
+@media(max-width:1050px){.home .demo-tabs button:before{display:none}.routing{gap:.6rem;padding-inline:.75rem;font-size:.75rem}.home .demo-pane{padding:.8rem}.home .demo-pane .lab-panels{grid-template-columns:100%}.home .demo-pane .lab canvas{max-height:215px;object-fit:contain}}
+@media(max-width:760px){.home .credentials a:before{display:none}.home .chip-stage{aspect-ratio:1.6}.home .chip-stage canvas{height:108%;top:-4%}.home .showroom .optical-switch{width:100%}.home .demo-pane{min-height:0}}
+@media(max-width:440px){.routing{grid-template-columns:1fr 1fr;gap:.32rem 1rem}.routing label{grid-column:1/-1}.home .optical-switch figcaption{padding:.6rem;gap:.35rem}.home .optical-switch button:not([hidden]){padding:.6rem;font-size:.78rem}.home .optical-switch figcaption a{font-size:.8rem}.home .demo-tabs button{font-size:.78rem}}
+@media(prefers-reduced-motion:no-preference){.fibres .packet{stroke-dasharray:46 1700;animation:transmit 4.5s linear 1}.home .demo-tabs button{transition:color .25s,box-shadow .25s}@keyframes transmit{from{stroke-dashoffset:46}to{stroke-dashoffset:-1680}}}
 </style>
 </head>
 <body id="top" class="home">
@@ -100,6 +140,7 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="intro-title">
+      <svg class="fibres" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#36e6e1" stroke-opacity=".18"><path d="M-5 210 C410 610 720 110 1000 235 S1320 60 1460 18"/><path d="M-5 215 C410 595 720 122 1000 232 S1320 70 1460 23"/><path d="M-5 220 C410 580 720 134 1000 229 S1320 80 1460 28"/><path d="M-5 225 C410 565 720 146 1000 226 S1320 90 1460 33"/><path d="M-5 230 C410 550 720 158 1000 223 S1320 100 1460 38"/><path d="M-5 235 C410 535 720 170 1000 220 S1320 110 1460 43"/><path d="M-5 240 C410 520 720 182 1000 217 S1320 120 1460 48"/><path d="M-5 245 C410 505 720 194 1000 214 S1320 130 1460 53"/><path d="M-5 250 C410 490 720 206 1000 211 S1320 140 1460 58"/><path d="M-5 255 C410 475 720 218 1000 208 S1320 150 1460 63"/><path d="M-5 260 C410 460 720 230 1000 205 S1320 160 1460 68"/><path d="M-5 265 C410 445 720 242 1000 202 S1320 170 1460 73"/><path d="M-5 270 C410 430 720 254 1000 199 S1320 180 1460 78"/><path d="M-5 275 C410 415 720 266 1000 196 S1320 190 1460 83"/><path d="M-5 280 C410 400 720 278 1000 193 S1320 200 1460 88"/><path d="M-5 285 C410 385 720 290 1000 190 S1320 210 1460 93"/><path d="M-5 290 C410 370 720 302 1000 187 S1320 220 1460 98"/><path d="M-5 295 C410 355 720 314 1000 184 S1320 230 1460 103"/><path d="M-5 300 C410 340 720 326 1000 181 S1320 240 1460 108"/><path d="M-5 305 C410 325 720 338 1000 178 S1320 250 1460 113"/><path d="M-5 310 C410 310 720 350 1000 175 S1320 260 1460 118"/><path d="M-5 315 C410 295 720 362 1000 172 S1320 270 1460 123"/><path d="M-5 320 C410 280 720 374 1000 169 S1320 280 1460 128"/><path d="M-5 325 C410 265 720 386 1000 166 S1320 290 1460 133"/><path class="packet" stroke-opacity=".86" stroke-width="2" d="M-5 255 C410 475 720 218 1000 208 S1320 150 1460 63"/></svg>
       <div class="wrap lead">
         <div class="bio">
           <p class="eyebrow">Queen’s University · Electrical Engineering</p>
@@ -114,18 +155,23 @@
         </div>
         <div class="showroom">
           <div class="demo-tabs" role="group" aria-label="Interactive project previews" hidden>
-            <button type="button" aria-pressed="true" aria-controls="demo-chip">Photonics</button>
-            <button type="button" aria-pressed="false" aria-controls="demo-noise">Denoising</button>
-            <button type="button" aria-pressed="false" aria-controls="demo-equity">Equities</button>
+            <button type="button" aria-pressed="true" data-index="01" aria-controls="demo-chip">Photonics</button>
+            <button type="button" aria-pressed="false" data-index="02" aria-controls="demo-noise">Denoising</button>
+            <button type="button" aria-pressed="false" data-index="03" aria-controls="demo-equity">Equities</button>
           </div>
           <figure class="optical-switch" id="demo-chip">
           <div class="chip-stage">
             <img src="./assets/photonics/klayout-ports.png" alt="KLayout view of the input waveguides of the silicon photonic switch">
             <canvas width="1440" height="980" role="img" aria-label="Concept illustration of a Mach–Zehnder switch. Light splits between two arms and recombines at one of two output ports."></canvas>
           </div>
+          <div class="routing" hidden>
+            <label>Phase <b id="phase-read">0°</b><input id="optical-phase" type="range" aria-label="Relative optical phase in degrees" aria-describedby="power-split" min="0" max="180" step="1" value="0"></label>
+            <div>P1 <b>100%</b><i></i></div>
+            <div>P2 <b>0%</b><i></i></div>
+          </div>
           <figcaption>
             <a href="./projects/silicon-photonics.html">Mach–Zehnder switch <span aria-hidden="true">↗</span></a>
-            <span class="model-label">Concept view</span>
+            <span id="power-split" class="model-label">Ideal power split</span>
             <button type="button" hidden>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="19" height="19"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>
               Switch output
@@ -170,14 +216,14 @@
         </div>
       </div>
       <div class="wrap credentials">
-        <a href="./projects/compass.html"><strong>NSERC USRA</strong><span>One of eight recipients in Queen’s ECE · 2025</span></a>
-        <a href="#education"><strong>3.9 <small>/ 4.3</small></strong><span>GPA · Electrical Engineering</span></a>
-        <a href="./projects/nokia.html"><strong>~75%</strong><span>Less time spent on test reports at Nokia</span></a>
+        <a data-label="Research award" href="./projects/compass.html"><strong>NSERC USRA</strong><span>One of eight recipients in Queen’s ECE · 2025</span></a>
+        <a data-label="Academics" href="#education"><strong>3.9 <small>/ 4.3</small></strong><span>GPA · Electrical Engineering</span></a>
+        <a data-label="Test automation" href="./projects/nokia.html"><strong>~75%</strong><span>Less time spent on test reports at Nokia</span></a>
       </div>
     </section>
 
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <div class="project-heading">
+      <div class="section-code">01 / Selected work</div><div class="project-heading">
         <h2 id="projects-title">Project highlights</h2>
         <div class="views" hidden role="group" aria-label="Project previews">
           <button type="button" value="motion" aria-pressed="true">Animations</button>
@@ -354,7 +400,7 @@
     </section>
     <div class="experience-band">
       <section class="wrap section experience" id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience<br> &amp; education</h2>
+        <h2 id="experience-title"><span class="section-code">02 / Background</span>Experience<br> &amp; education</h2>
         <div class="roles">
           <article>
             <p class="eyebrow">Nokia · Jan – Dec 2026</p>
@@ -378,7 +424,7 @@
       </section>
     </div>
     <section class="wrap section" id="skills" aria-labelledby="skills-title">
-      <h2 id="skills-title">Technical skills</h2>
+      <div class="section-code">03 / Toolkit</div><h2 id="skills-title">Technical skills</h2>
       <div class="skill-grid">
         <div><h3>Quantitative equity research</h3><p>Momentum and volatility signals, chronological backtesting, portfolio rebalancing and transaction costs</p><a href="./projects/equity-research.html#method">Trace the ranking rules <span aria-hidden="true">→</span></a></div>
         <div><h3>Time-series inference</h3><p>Paired return comparisons, Newey–West confidence intervals, block bootstrap and six-factor regression</p><a href="./projects/equity-research.html#inference">Inspect the uncertainty <span aria-hidden="true">→</span></a></div>
