@@ -21,6 +21,19 @@
   <script defer src="../studies.js"></script>
   <link rel="stylesheet" href="../explore.css?v=3">
   <script defer src="../explore.js?v=3"></script>
+<style>
+#denoising h3{margin:2rem 0 .75rem;font-size:1.3rem;line-height:1.35}
+.noise-lab{background:#091e30;color:white;padding:clamp(14px,3vw,28px);border-radius:14px;margin:1.6rem 0;font-variant-numeric:tabular-nums}
+.noise-lab svg{width:100%;display:block;margin:1rem 0}
+.trace-key,.noise-lab label{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-top:.7rem;font-size:.92rem}
+.trace-key span:first-child{color:#efb76d}
+.trace-key span:nth-child(2),.noise-lab output,.noise-stats{color:#79efd4}
+.noise-lab input{accent-color:#79efd4;width:100%;height:30px;cursor:pointer;margin:0}
+.noise-lab small{display:block;color:#c3d6e2;margin-top:.8rem;line-height:1.6}
+.paper-errors>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font-size:clamp(.8rem,2vw,1rem);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);padding:12px 0}
+.paper-errors i{display:block;background:#a27740;height:7px;margin:4px 0;border-radius:2px}
+.paper-errors i+i{background:#007769}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,13 +49,13 @@
         <p class="eyebrow">Queen’s University · Summer 2025</p>
         <h1>Skylight polarization compass</h1>
         <p class="hero-description">Can a camera estimate the Sun’s direction from the pattern of polarized light in the sky? I designed the camera, trained a linear regression model and tested its predictions against a physical model of the atmosphere.</p>
-        <div class="actions"><a class="button" href="#optics">Rotate the polarizer ↓</a><a class="button secondary" href="#evaluation">Model evaluation ↓</a></div>
+        <div class="actions"><a class="button" href="#optics">Rotate the polarizer ↓</a><a class="button secondary" href="#denoising">Explore noise filtering ↓</a></div>
       </div>
       <div class="exhibit">
 <div class="plates" role="group" aria-label="Choose a project figure" hidden><button type="button" aria-pressed="true">SolidWorks</button><button type="button" aria-pressed="false">Assembly sketch</button></div><figure><a href="../assets/compass-cad.webp" class="enlarge"><img src="../assets/compass-cad.webp" alt="SolidWorks — The geared ring turns the polarizer while the camera stays fixed."><span aria-hidden="true">⤢</span></a><figcaption>The geared ring turns the polarizer while the camera stays fixed.</figcaption></figure><figure hidden><a href="../assets/compass-layout.webp" class="enlarge"><img src="../assets/compass-layout.webp" alt="Assembly sketch — The encoder gives an angle reference for each exposure."><span aria-hidden="true">⤢</span></a><figcaption>The encoder gives an angle reference for each exposure.</figcaption></figure>
       </div></div>
     </header>
-    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#optics">Optical model</a><a href="#camera">Camera &amp; CAD</a><a href="#evaluation">Regression &amp; filtering</a><a href="#sources">Papers</a></div><details class="project-menu"><summary>All work</summary><div><a href="./equity-research.html">Quantitative equity research</a><a href="./silicon-photonics.html">Silicon photonics</a><a href="./compass.html" aria-current="page">Polarization compass</a><a href="./simulator.html">Digital link simulator</a><a href="./qset.html">CubeSat antenna</a><a href="./dispenser.html">Automated fluid dispenser</a><a href="./schedulix.html">Schedulix</a><a href="./nokia.html">Nokia optical testing</a></div></details></nav>
+    <nav class="toc" aria-label="Project sections"><div class="wrap case-width"><a href="#optics">Optical model</a><a href="#camera">Camera &amp; CAD</a><a href="#evaluation">Regression</a><a href="#denoising">Noise filtering</a><a href="#sources">Papers</a></div><details class="project-menu"><summary>All work</summary><div><a href="./equity-research.html">Quantitative equity research</a><a href="./silicon-photonics.html">Silicon photonics</a><a href="./compass.html" aria-current="page">Polarization compass</a><a href="./simulator.html">Digital link simulator</a><a href="./qset.html">CubeSat antenna</a><a href="./dispenser.html">Automated fluid dispenser</a><a href="./schedulix.html">Schedulix</a><a href="./nokia.html">Nokia optical testing</a></div></details></nav>
     <article class="wrap case-width case-body">
     <section class="award" aria-label="Research award">
       <div><strong>1 of 8</strong><span>Queen’s ECE · 2025</span></div>
@@ -80,19 +93,45 @@
       <p>RMSE gives extra weight to large misses. Variance describes how widely the errors spread around their mean. A model can give consistent answers and still point several degrees off course. The simulation provided a controlled reference. Establishing outdoor accuracy would require independent measurements of the Sun’s position.</p>
       <aside><strong>Why angles need special treatment</strong>Polarization has a 180° period. Measurements of 179° and 1° differ by only 2° in orientation, yet their arithmetic mean is 90°. I examined this wraparound problem when prototyping filters in MATLAB. Solar azimuth, by contrast, has a full 360° period.</aside>
     </section>
-    <section>
-      <h2>Filtering weak signals</h2>
-      <p>My MATLAB prototypes let me examine how initialization and parameter choices affected filter stability and transient response. I also studied how other researchers recover orientation from noisy polarization images, including the underwater compass method developed by <a href="https://doi.org/10.1016/j.optcom.2024.130650">Wu et al.</a></p>
+    <section id="denoising">
+      <h2>How an underwater compass filters noise</h2>
+      <p>During my NSERC term, I studied a problem shared by skylight and underwater compasses. When the polarization signal is weak, small intensity errors can cause large swings in the estimated angle. Which details should a filter keep?</p>
+      <p>I studied <a href="https://doi.org/10.1016/j.optcom.2024.130650">Wu et al.’s hoverfly-inspired underwater compass</a> and used MATLAB prototypes to explore filter initialization, stability and response time. The four stages below describe the paper’s method. My own camera used a rotating polarizer and a separate linear regression model to estimate solar azimuth.</p>
+      <h3>01 &nbsp; Adaptive IIR filtering</h3>
+      <p>At each pixel, the photoreceptor model blends the current intensity with its previous estimate. This infinite impulse response (IIR) filter gives older frames progressively less weight. Wu et al. adjust the cutoff using local brightness, so dark regions receive more smoothing and brighter regions respond faster.</p>
+      <div class="noise-lab" hidden>
+        <strong>How quickly should a pixel respond?</strong>
+        <div class="trace-key"><span>● Noisy input</span><span>● Filtered output</span><span>┄ True intensity</span></div>
+        <svg viewBox="0 0 540 172" role="img" aria-label="A simulated pixel brightens at frame 40. The smoothed intensity follows the step with a delay.">
+          <path d="M34 20H522 M34 84H522 M34 148H522" stroke="#375568" fill="none"/>
+          <g fill="#c3d6e2" font-size="13"><text x="4" y="24">1.0</text><text x="4" y="88">0.5</text><text x="4" y="150">0</text><text x="32" y="166">0</text><text x="231" y="166">Frame 40</text><text x="506" y="166">80</text></g>
+          <path class="input-trace" stroke="#efb76d" stroke-width="1.6" fill="none"/>
+          <path d="M34 116H278V52H522" fill="none" stroke="white" stroke-dasharray="5 5" stroke-width="2"/>
+          <path class="output-trace" stroke="#79efd4" stroke-width="3" fill="none"/>
+        </svg>
+        <label for="weight">Weight on current frame (α) <output for="weight" id="alpha"></output></label>
+        <input id="weight" type="range" min="5" max="100" step="5" value="20">
+        <div class="noise-stats" aria-live="polite"></div>
+        <small>Synthetic pixel intensity, scaled from 0 to 1. The slider holds α constant to isolate one stage of Eq. 7. Noise is the standard deviation over frames 10–39. Delay counts additional frames to reach 90% of a noise-free step.</small>
+      </div>
+      <p><strong>y[t] = αx[t] + (1 − α)y[t−1]</strong></p>
+      <p>With α = 0.20, the newest frame contributes 20% of the estimate. The other 80% comes from the filter’s memory. That memory suppresses flicker, but on a rotating camera it can also mix readings from different polarizer angles.</p>
       <dl class="methods">
-        <dt>Adaptive IIR filtering</dt>
-        <dd>A recursive low-pass filter combines the latest sample with the previous estimate. I studied how changing the cutoff trades noise suppression against the delay in tracking a real change in direction.</dd>
-        <dt>Photoreceptor models</dt>
-        <dd>I examined how a hoverfly-inspired model adapts to brightness through divisive feedback and a saturating Naka–Rushton response. A subsequent centre-surround filter highlights local contrast.</dd>
-        <dt>Sparse coding for denoising</dt>
-        <dd>I studied how grouping similar image patches and reconstructing them from a few elements of a learned dictionary can suppress noise while preserving the polarization pattern.</dd>
-        <dt>Multiscale denoising</dt>
-        <dd>I reviewed wavelet denoising, multiscale principal component analysis and mode decomposition for separating noise from changes in heading.</dd>
+        <dt>02 &nbsp; Photoreceptor adaptation</dt>
+        <dd>Two feedback loops adjust the response to illumination. The first divides the signal by a quickly updated reference. The second uses slower exponential feedback to follow gradual brightness changes. A Naka–Rushton response, H/(H + q), compresses bright values. At H = q the response is already half its maximum.</dd>
+        <dt>03 &nbsp; Non-local sparse coding</dt>
+        <dd>The algorithm finds similar image patches by comparing their squared Euclidean distances. It learns a dictionary of small patterns and encourages each group to use the same few patterns. Repeated edges survive reconstruction, while isolated speckles are harder to represent. The reconstruction error limit controls how much detail the model can discard.</dd>
+        <dt>04 &nbsp; Centre-surround filtering</dt>
+        <dd>The lamina monopolar cell model subtracts the mean and a scaled, slowly varying signal. A spatial high-pass filter then contrasts each pixel with its neighbours. This makes the symmetry axis used to estimate heading easier to locate. Applying this stage last limits how much residual speckle it amplifies.</dd>
       </dl>
+      <h3>What changed in the underwater experiment?</h3>
+      <p>Wu et al. compared their compass against an inertial navigation reference in a water tank. These are three individual low-light images from <a href="#wu-paper">Table 2</a>. Each row shows heading error before and after the full method.</p>
+      <div class="paper-errors" role="group" aria-label="Heading errors in degrees on a common scale from zero to seven">
+        <div><b>ISO 200</b><span><i style="width:88.85%"></i><i style="width:28.26%"></i></span>6.22° → 1.98°</div>
+        <div><b>ISO 350</b><span><i style="width:70.91%"></i><i style="width:25.25%"></i></span>4.96° → 1.77°</div>
+        <div><b>ISO 500</b><span><i style="width:41.10%"></i><i style="width:21.38%"></i></span>2.88° → 1.50°</div>
+      </div>
+      <p>The largest reduction was 68.2% at ISO 200. These examples show the combined effect of the pipeline. They cannot tell us how much improvement came from sparse coding alone. To isolate that contribution, I would compare the same frames with and without the sparse reconstruction stage, holding the filters and heading estimator fixed.</p>
     </section>
     <section>
       <h2>How skylight encodes direction</h2>
@@ -104,7 +143,7 @@
       <ol class="references">
         <li>Agarwal et al., IEEE Access (2025). Uses sky images and linear regression to estimate solar azimuth under clear and cloudy conditions. <a href="https://doi.org/10.1109/ACCESS.2024.3523249"><cite>Bio-Inspired Polarization Compass for Solar Azimuth Prediction Under Clear and Cloudy Sky Conditions</cite></a></li>
         <li>Tang et al., Optics Express (2016). Uses degree of polarization to identify regions with more reliable angle estimates when parts of the sky pattern are disrupted. <a href="https://doi.org/10.1364/OE.24.015834"><cite>Novel robust skylight compass method based on full-sky polarization imaging under harsh conditions</cite></a></li>
-        <li>Wu et al., <em>Optics Communications</em> (2024). Photoreceptor/lamina-monopolar visual modeling, adaptive recursive filters, Naka–Rushton response and non-local sparse coding for weak, noisy polarization fields. <a href="https://doi.org/10.1016/j.optcom.2024.130650"><cite>Biomimetic enhanced polarization orientation method for underwater scenes</cite></a></li>
+        <li id="wu-paper">Wu et al., <em>Optics Communications</em> (2024). Photoreceptor/lamina-monopolar visual modeling, adaptive recursive filters, Naka–Rushton response and non-local sparse coding for weak, noisy polarization fields. <a href="https://doi.org/10.1016/j.optcom.2024.130650"><cite>Biomimetic enhanced polarization orientation method for underwater scenes</cite></a></li>
         <li>Zhao et al., <em>Chinese Journal of Aeronautics</em> (2022). Multiscale PCA and bi-dimensional empirical-mode decomposition for polarization images, ensemble decomposition and time–frequency peak filtering for heading data. <a href="https://doi.org/10.1016/j.cja.2021.04.028"><cite>A multiscale transform denoising method of the bionic polarized light compass for improving the unmanned aerial vehicle navigation accuracy</cite></a></li>
         <li>Zhao et al., <em>IEEE Sensors Journal</em> (2023). Optimized variational-mode decomposition and adaptive singular-spectrum analysis for polarization-compass heading denoising. <a href="https://doi.org/10.1109/JSEN.2022.3224761"><cite>An Optimized Heading De-Noising Method of the Polarization Compass for Improving Orientation Accuracy</cite></a></li>
         <li>Shen et al., <em>IEEE Access</em> (2020). Iterative variance-stabilizing transformation, adaptive soft interval thresholding and tilt-error compensation using an efficient extreme learning machine. <a href="https://doi.org/10.1109/ACCESS.2020.3028418"><cite>Comprehensive Heading Error Processing Technique Using Image Denoising and Tilt-Induced Error Compensation for Polarization Compass</cite></a></li>
@@ -119,5 +158,35 @@
   <footer class="site-footer">
     <div class="wrap footer-inner"><a href="mailto:kabbasi1384@gmail.com">kabbasi1384@gmail.com</a><a href="#top">Back to top ↑</a></div>
   </footer>
+<script>
+(()=>{
+ const lab=document.querySelector('.noise-lab'), slider=lab.querySelector('input');
+ let seed=2025;
+ const raw=Array.from({length:81},(_,i)=>{
+   seed=seed*16807%2147483647;
+   return (i < 40 ? .25 : .75)+.32*(seed/2147483647-.5);
+ });
+ function draw(cls,values){
+   lab.querySelector(cls).setAttribute('d',values.map((v,i)=>(i?'L':'M')+(34+6.1*i)+' '+(148-128*v).toFixed(2)).join(' '));
+ }
+ function noise(values){
+   const segment=values.slice(10,40),avg=segment.reduce((a,b)=>a+b,0)/30;
+   return Math.sqrt(segment.reduce((a,b)=>a+(b-avg)**2,0)/30).toFixed(3);
+ }
+ function update(){
+   const a=Number(slider.value)/100;
+   let y=raw[0];
+   const smooth=raw.map(x=>y=a*x+(1-a)*y);
+   const delay=a===1?0:Math.ceil(Math.log(.1)/Math.log1p(-a))-1;
+   draw('.output-trace',smooth);
+   lab.querySelector('output').value=a.toFixed(2);
+   lab.querySelector('.noise-stats').textContent='Noise σ  '+noise(raw)+' → '+noise(smooth)+'   ·   90% delay  '+delay+(delay===1?' frame':' frames');
+ }
+ draw('.input-trace',raw);
+ slider.addEventListener('input',update);
+ update();
+ lab.hidden=false;
+})();
+</script>
 </body>
 </html>
