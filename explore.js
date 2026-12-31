@@ -1,4 +1,29 @@
 (() => {
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  if('IntersectionObserver' in window && motion.matches){
+    const reveal=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        reveal.unobserve(entry.target);
+        if(motion.matches)entry.target.animate([{opacity:.45,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+      }
+    },{threshold:.08});
+    document.querySelectorAll('.skill-grid>div,.roles article,.evidence-figure,.comparison,.case-body .stats,.project-heading').forEach(el=>reveal.observe(el));
+  }
+  const series=Array.from(document.querySelectorAll('.track .series'));
+  document.querySelectorAll('.track .key span').forEach((label,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label.textContent;
+    button.title='Highlight '+label.textContent+' or restore all lines';
+    button.setAttribute('aria-pressed','false');
+    label.replaceWith(button);
+    button.addEventListener('click',()=>{
+      const reset=button.getAttribute('aria-pressed')==='true';
+      series.forEach((line,j)=>line.classList.toggle('dim',!reset&&i!==j));
+      document.querySelectorAll('.track button').forEach(b=>b.setAttribute('aria-pressed',String(!reset&&b===button)));
+    });
+  });
   const nav=document.querySelector('.toc,.section-links');
   if(!nav)return;
   const menu=nav.querySelector('details');
@@ -9,6 +34,7 @@
   const links=Array.from(nav.querySelectorAll('.wrap a[href^="#"]'));
   let last;
   function highlight(){
+    nav.style.setProperty("--progress",Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
     const active=links.filter(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top<=115).pop();
     if(active===last)return;
     last?.removeAttribute('aria-current');
