@@ -11,7 +11,7 @@
   <meta property="og:description" content="A Python backtest of momentum and volatility signals across 49 US industries. Explore trading costs, confidence intervals and portfolio risk.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kianabbasi.github.io/portfolio/projects/equity-research.html">
-  <meta property="og:image" content="https://raw.githubusercontent.com/kianabbasi/equity_research/218b65305aa886ebc38d9f4114d6a532c01a77fc/portfolio/figures/04_result.png">
+  <meta property="og:image" content="https://raw.githubusercontent.com/kianabbasi/equity_research/main/portfolio/figures/04_result.png">
   <meta property="og:image:alt" content="The impact of smoothing on gross returns, fees and net returns">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#081b2a">
@@ -48,7 +48,7 @@
         <div class="actions">
           <a class="button" href="#costs">Explore the results ↓</a>
           <a class="button secondary" href="https://github.com/kianabbasi/equity_research">View source code ↗</a>
-          <a class="button secondary" href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/one_page.pdf">One-page summary ↗</a>
+          <a class="button secondary" href="https://github.com/kianabbasi/equity_research/blob/main/report/one_page.pdf">One-page summary ↗</a>
         </div>
       </div>
       <figure class="track">
@@ -99,7 +99,7 @@
           </div>
           <p>I let each holding’s weight drift with its return, then summed the absolute trades needed to reach the next target. A 50/50 portfolio that drifts to 55/45 trades 10% of its value to reset. At 10 bp per side, that costs 1 bp. I deducted the fee before applying the next month’s return.</p>
         </details>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/grid.csv">Cost estimates ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/effects.csv">Return breakdown ↗</a><a href="../assets/equity-result.svg">Open results chart ↗</a></div>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/report/grid.csv">Cost estimates ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/effects.csv">Return breakdown ↗</a><a href="../assets/equity-result.svg">Open results chart ↗</a></div>
       </section>
       <section id="benchmarks">
         <p class="eyebrow">Historical simulation · 2015–2025 · 10 bp per side</p>
@@ -124,7 +124,7 @@
             <tr><th>Equal weight</th><td>3.44%</td><td>11.42%</td><td>−25.97%</td><td>0.62</td></tr>
           </tbody></table></div></details>
         <p>The original and filtered strategies isolate the effect of smoothing. The other two comparisons are exploratory. Equal weighting holds every eligible industry, so it also changes diversification.</p>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/summary.csv">Source results ↗</a></div>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/report/summary.csv">Source results ↗</a></div>
       </section>
       <section id="method">
         <h2>Two portfolios, one change to the signal</h2>
@@ -140,7 +140,7 @@
           <figcaption>In the synthetic example on the right, the two candidates for tenth place switch ranks. The filtered ranking keeps the old holding for one extra month.</figcaption>
         </figure>
         <p>I developed the rules on 1970–2004 data and validated them on 2005–2014. I froze the primary specification before evaluating 2015–2025. The code checks for missing months and stops if a held industry has no return.</p>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/src/equity_research/core.py">Scoring and accounting ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/src/equity_research/study.py">Backtest implementation ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/configs/industry_v1.yaml">Study settings ↗</a></div>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/src/equity_research/core.py">Scoring and accounting ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/src/equity_research/study.py">Backtest implementation ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/configs/industry_v1.yaml">Study settings ↗</a></div>
       </section>
       <section id="inference">
         <h2>How much did one month matter?</h2>
@@ -155,7 +155,7 @@
           <a href="../assets/equity-risk.svg"><img loading="lazy" src="../assets/equity-risk.svg" alt="Simulated growth of one dollar and drawdown for the original, filtered and equal-weight portfolios from 2015 through 2025."></a>
           <figcaption>At 10 bp per side, the worst peak-to-trough losses were 21.98% for RAW and 21.95% for FILTER. Equal weighting across all eligible industries (EW) had the highest compound growth and the deepest drawdown.</figcaption>
         </figure>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/src/equity_research/inference.py">Inference code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/bootstrap.csv">Bootstrap intervals ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/exposures.csv">Factor exposures ↗</a></div>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/src/equity_research/inference.py">Inference code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/bootstrap.csv">Bootstrap intervals ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/exposures.csv">Factor exposures ↗</a></div>
       </section>
       <section id="risk">
         <p class="eyebrow">Separate allocation experiment</p>
@@ -166,13 +166,20 @@
           <a href="../assets/equity-covariance.svg"><img loading="lazy" src="../assets/equity-covariance.svg" alt="Sample covariance predicted 1.33% annual tracking error versus 2.73% realized. Ledoit–Wolf predicted 1.69% versus 2.52% realized."></a>
           <figcaption>Without the turnover cap, shrinkage narrowed the gap between predicted and realized tracking error from about 1.40 to 0.83 percentage points. The right panel shows how much variance the largest principal component explains.</figcaption>
         </figure>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/extensions/risk.py">Optimization code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/risk.csv">Risk model results ↗</a></div>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/extensions/risk.py">Optimization code ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/risk.csv">Risk model results ↗</a></div>
       </section>
       <section id="sources">
         <h2>Research record</h2>
         <p>This independent, AI-assisted study uses revised industry aggregates for historical simulation. The individual-stock workflow uses synthetic histories only. Actual execution costs, liquidity and market impact remain open questions.</p>
         <p>I used NumPy and pandas for portfolio accounting, SciPy for ranks, statsmodels for regression and scikit-learn for covariance estimation. The repository includes tests for weight drift, missing returns and ranking reversals.</p>
-        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/paper.pdf">Research paper ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/report/claims.csv">Results by source ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/218b65305aa886ebc38d9f4114d6a532c01a77fc/docs/reproduce.md">Reproduction guide ↗</a><a href="https://github.com/kianabbasi/equity_research/tree/218b65305aa886ebc38d9f4114d6a532c01a77fc/tests">Python tests ↗</a></div>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/report/paper.pdf">Research paper ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/report/claims.csv">Results by source ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/reproduce.md">Reproduction guide ↗</a><a href="https://github.com/kianabbasi/equity_research/tree/main/tests">Python tests ↗</a></div>
+      </section>
+      <section id="ipm">
+        <h2>Operational controls and recovery</h2>
+        <p>A separate synthetic prototype checks dated input readiness, portfolio positions, proposed changes and release records. Its stale-position fixture detects a mismatch, holds the proposal and records the affected $20,000 sale and $20,000 purchase.</p>
+        <p>Sixteen retries leave one active simulated release. Crash fixtures check restart before commit, after commit and after local export. Eleven unit and recovery tests pass. The 17 scenario fixtures repeat 30 times each, so these are deterministic checks rather than independent reliability estimates.</p>
+        <p>The operational evidence uses generated inputs. It does not establish production reliability, order execution, actual cost savings or analyst time reduction.</p>
+        <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/scorecard.html">Synthetic operator scorecard ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/incident.md">Stale-position incident ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/runbook.md">Local runbook ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/docs/ipm/one_page.pdf">IPM one-page summary ↗</a></div>
       </section>
       <nav class="case-end" aria-label="More work"><a href="../index.html?project=equity#projects">← Project highlights</a><a href="./silicon-photonics.html">Next · Silicon photonics →</a></nav>
     </article>
