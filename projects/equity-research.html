@@ -73,7 +73,7 @@
       <div class="wrap research-lead"><div>
         <p class="eyebrow">Independent study · Python &amp; SQLite</p>
         <h1>Equity portfolio risk and rebalance controls</h1>
-        <p class="hero-description">I built a Python simulator to test how stale holdings and duplicate requests affect a rebalance. In two historical studies, I examined what investors gave up for lower volatility and whether fewer trades improved returns.</p>
+        <p class="hero-description">My Python simulation showed how stale holdings could hide <strong>$40,000 in proposed trades</strong>. After 16 retries, the database still held <strong>one active proposal</strong>. In separate historical tests, a defensive portfolio reduced annualized volatility by <strong>19.6%</strong> but grew more slowly. Smoothing industry rankings cut trading by <strong>35.23%</strong> without a clear gain in net returns.</p>
         <div class="actions"><a class="button" href="#ipm">Follow the rebalance ↓</a><a class="button secondary" href="#defensive">See backtest results ↓</a></div>
       </div>
       <div class="tradebox">
@@ -93,16 +93,23 @@
       <section id="ipm">
         <p class="eyebrow">01 · Process controls · Synthetic data</p>
         <h2>How a balanced cash total hid $40,000 in trades</h2>
-        <p>I wanted to know whether a rebalance could pass a cash check even when the position file was wrong. I focused on two of ten holdings in a simulated $1 million portfolio. Each had a 10% target weight. Last month’s file showed both at target. The current file showed 12% and 8%.</p>
+        <p>Rebalancing means buying or selling assets to bring each holding back to its target share of the portfolio. I wanted to know whether a cash check could catch an outdated list of holdings. I focused on two of ten holdings in a simulated $1 million portfolio. Each had a 10% target weight. Last month’s file showed both at target. The current file showed 12% and 8%.</p>
         <p>To get back to target, the portfolio needed to sell $20,000 of the first holding and buy $20,000 of the second. The stale file proposed no trades. <strong>Both proposals netted to zero before fees.</strong> A cash check alone could never distinguish them.</p>
         <p class="finding">In the scripted incident, I recorded a hold because the position file belonged to the previous rebalance cycle. After I supplied the current file, the simulator reproduced the clean proposal. The $40,000 measures omitted purchases and sales. No orders went to a broker.</p>
         <h3>Could a retry release the same proposal twice?</h3>
         <p>A second failure can occur when a process saves a proposal but stops before confirming success. I used Python’s <code>ThreadPoolExecutor</code> to send 16 retries through eight workers for the same rebalance. All returned the same export path, and a separate database query found <strong>one active release</strong>.</p>
         <details class="technical"><summary>Implementation · Python, SQLite and recovery tests</summary>
-        <p>I used <code>sqlite3</code> to track each proposal by cycle and revision. A unique index limits each cycle to one active release. The database enforces this rule even if two workers try to write at once.</p>
+        <p><strong>Build the trade list.</strong> For each holding, I subtract its current weight from its target weight and multiply by the portfolio value. A negative amount means sell. A positive amount means buy.</p>
+        <pre><code>I00   (10% − 12%) × $1,000,000 = −$20,000
+I01   (10% −  8%) × $1,000,000 = +$20,000
+
+Net cash before fees       $0
+Gross proposed trades  $40,000</code></pre>
+        <p><strong>Check the proposal.</strong> The Python function <a href="https://github.com/kianabbasi/equity_research/blob/main/ipm/demo.py#L62"><code>check_proposal()</code></a> checks when the scores became available, whether all 49 scores are present and finite, and whether the target weights total 100% with no position above 10% or below zero. It independently adds up the absolute weight changes and compares the result with the reported trading volume. The stale-file example is a separate scripted test.</p>
+        <p><strong>Save one active version.</strong> A cycle identifies the rebalance month. A revision identifies a version of that month’s proposal. A release is the saved proposal that another process can pick up. I used Python’s <code>sqlite3</code> library to record these in a local database. A unique index limits each cycle to one active release. The database enforces this rule even if two workers try to write at once.</p>
         <pre><code>CREATE UNIQUE INDEX IF NOT EXISTS one_active_release
 ON release(cycle) WHERE status='active';</code></pre>
-        <p>Inside <code>Ledger.release()</code>, <code>BEGIN IMMEDIATE</code> reserves the write transaction before checking for a previous release. A matching content digest lets a retry reuse the existing export. A different digest for the same revision triggers a hold.</p>
+        <p>Inside <code>Ledger.release()</code>, <code>BEGIN IMMEDIATE</code> reserves the write transaction before checking for a previous release. A digest is a fingerprint of the proposal’s contents. If the database record and exported file both match the retry, the function returns the existing file. If the same revision contains different instructions, it stops for review. If the database saved the proposal but the file is missing, the retry can rebuild it.</p>
         <p>I also interrupted the process before commit, after commit and after the file rename. The export step checks a temporary JSON file before <code>os.replace()</code> publishes it. In all three tests, the recovered proposal matched the clean run by digest. These checks cover local failure scenarios only.</p>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/ipm/demo.py#L94">Stale input test ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/ipm/store.py#L69">Release transaction ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/ipm/demo.py#L161">Retry and recovery tests ↗</a></div>
         </details>
@@ -120,8 +127,18 @@ ON release(cycle) WHERE status='active';</code></pre>
         <p class="finding">Over 636 months, the defensive portfolio had <strong>19.6% lower annualized volatility</strong>. Its worst month-end drawdown was also smaller, 46.41% versus 52.66%. The trade-off was slower compounding, especially in 2015–2025, when annual growth was 7.61% versus 11.42%.</p>
         <h3>Did fees explain the growth gap?</h3>
         <p>The defensive rule traded 15.35% of assets per month on average, compared with 3.42% for the benchmark. I reran the comparison without fees. Annual growth still trailed at 10.77% versus 11.53%. The choice of holdings mattered too. Selecting ten industries changes diversification, so this comparison measures the strategy as a whole.</p>
-        <details class="technical"><summary>Validation · NumPy backtest and uncertainty estimates</summary>
-        <p>The defensive study checks source file hashes, dates and missing values before running the two allocations. I resampled the same 12-month blocks for both portfolios in 10,000 NumPy draws, keeping market conditions aligned within each pair.</p>
+        <details class="technical"><summary>How the backtest calculates risk, growth and uncertainty</summary>
+        <p><strong>Replay one month at a time.</strong> A backtest applies a rule to past data as if each decision were being made in sequence. After checking file versions, dates and missing values, I stored the monthly returns in a NumPy array. Each row is a month and each column is an industry.</p>
+        <pre><code>risk = r[t-37:t-1].std(axis=0, ddof=1)
+weights[0, risk.argsort(kind="stable")[:10]] = .1</code></pre>
+        <p>For decision month <code>t</code>, the slice takes 36 rows and stops before the immediately preceding month. <code>std(axis=0)</code> measures how much each industry’s monthly returns varied. Sorting those values gives the column numbers of the ten least volatile industries. Each gets a weight of 0.1, or 10%.</p>
+        <p><strong>Measure the outcome.</strong> I multiplied each industry’s return by its weight, summed the contributions and applied trading costs. I then calculated three measures from the resulting monthly returns.</p>
+        <dl class="methods">
+          <dt>Volatility</dt><dd>The standard deviation of monthly returns multiplied by √12. The drop from 17.08% to 13.73% is 3.35 percentage points. Dividing that drop by 17.08% gives the <strong>19.6% relative reduction</strong>.</dd>
+          <dt>Compound growth</dt><dd>The constant yearly rate that would turn the starting balance into the final balance. I compounded monthly returns and took the 53rd root of the ending value of $1, then subtracted one.</dd>
+          <dt>Drawdown</dt><dd>The decline from the highest balance reached so far. A fall from $125 to $100 is a 20% drawdown even if the portfolio originally started at $100.</dd>
+        </dl>
+        <p><strong>Check how much the result depends on the sample.</strong> Resampling both strategies together means they experience the same market months. For each of 10,000 trials, I used NumPy to assemble a 53-year history from randomly selected 12-month blocks.</p>
         <p>The volatility reduction was 3.35 percentage points, with a 95% bootstrap interval of 2.54 to 4.17 points. Using 36-month blocks gave a similar range of 2.48 to 4.29 points. These estimates describe variation in the observed history. I had already examined part of this period in the signal study, so I treated the defensive test as exploratory.</p>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/defensive/study.py#L34">Portfolio simulation ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/defensive/study.py#L66">Block bootstrap ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/defensive/protocol.md">Study protocol ↗</a></div>
         </details>
@@ -134,8 +151,16 @@ ON release(cycle) WHERE status='active';</code></pre>
         <p>For this experiment I used a different selection rule. I combined momentum and low-volatility ranks in equal proportions. The original portfolio used the latest score. The filtered portfolio gave half the weight to that score and half to the previous filtered score. Both held ten industries at equal weights.</p>
         <p>I developed the rules on 1970–2004 data, validated them on 2005–2014 and fixed the primary settings before comparing the strategies across the same 132 months in 2015–2025.</p>
         <details id="method" class="technical"><summary>Implementation · From monthly returns to portfolio value</summary>
+        <p><strong>What is a signal?</strong> Here it’s a number used to decide which industries to hold next month. Momentum rewards stronger recent returns. The low-volatility component rewards steadier returns. I ranked each measure separately so neither could dominate simply because its raw numbers were larger.</p>
         <p><strong>Check the inputs.</strong> In <code>scores()</code>, pandas checks the monthly calendar and unique industry identifiers. NumPy’s <code>sliding_window_view</code> builds rolling windows. A January allocation uses data only through November, leaving December out.</p>
-        <p><strong>Rank and filter.</strong> I used SciPy’s <code>rankdata</code> to put 11-month compounded returns and negative 12-month volatility on the same scale. The filter restarts from the current score after a missing value. Stable sorting breaks ties by industry ID.</p>
+        <p><strong>Rank and filter.</strong> I used SciPy’s <code>rankdata</code> to put 11-month compounded returns and negative 12-month volatility on the same scale. I averaged the two ranks to form each industry’s score. The filter restarts from the current score after a missing value. Stable sorting breaks ties by industry ID.</p>
+        <p><strong>Follow the last portfolio slot.</strong> Suppose nine places are settled and two industries are competing for tenth. The following scores are illustrative. Higher is better.</p>
+        <pre><code>Filtered score = ½ × latest score
+               + ½ × previous filtered score
+
+A     ½ × 0.20 + ½ × 0.40 = 0.30
+B     ½ × 0.30 + ½ × 0.10 = 0.20</code></pre>
+        <p>The latest scores favour B. The filtered scores still favour A. If the portfolio already owns A, smoothing avoids selling A and buying B this month. That saves fees if the reversal is brief, but delays the switch if B keeps pulling ahead.</p>
         <figure class="evidence-figure">
           <a href="../assets/equity-filter.svg"><img loading="lazy" src="../assets/equity-filter.svg" alt="Synthetic step, alternating signal and rank crossing. Filtering dampens rapid reversals but delays a persistent rank change."></a>
           <figcaption>In the synthetic example on the right, the two candidates for tenth place switch ranks. The filtered ranking keeps the old holding for one extra month.</figcaption>
@@ -146,6 +171,7 @@ d = abs(trade).sum(1)
 fee = d * cost / 1e4
 n = (1 - fee) * (1 + g) - 1</code></pre>
         <p>Here <code>w</code> contains target weights, <code>v</code> contains pre-trade weights and <code>g</code> is the monthly gross return. The code rejects negative weights, rows that fail to sum to one and missing returns on held positions. It also checks that the cash calculation matches the compounded portfolio value.</p>
+        <p><strong>Follow $10,000 through one rebalance.</strong> Suppose two holdings worth $5,500 and $4,500 need to return to equal weights. Selling $500 and buying $500 means $1,000 traded. At 10 basis points (0.10%), fees cost $1. If the portfolio then earns 2%, the month ends at $9,999 × 1.02 = <strong>$10,198.98</strong>. The next month starts from that balance.</p>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/src/equity_research/core.py#L6">Scoring and filtering ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/src/equity_research/core.py#L56">Portfolio accounting ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/src/equity_research/study.py#L6">Strategy construction ↗</a><a href="https://github.com/kianabbasi/equity_research/blob/main/configs/industry_v1.yaml">Test settings ↗</a></div>
         </details>
         <h3>What the filter saved and what it gave up</h3>
@@ -185,7 +211,7 @@ n = (1 - fee) * (1 + g) - 1</code></pre>
         <h3 id="inference">Why a single month mattered</h3>
         <p>In April 2022, the filter retained two industries that had dropped out of the original top ten. It traded more that month and fell behind by 2.94 percentage points. Excluding April would flip the mean difference to +1.45 basis points per month. I kept it in the test because slow reactions were precisely the risk I wanted to measure.</p>
         <details class="technical"><summary>Statistical checks · Serial correlation and drawdowns</summary>
-        <p>I paired monthly returns before estimating the average difference. Because consecutive observations can be correlated, I used statsmodels to calculate a Newey–West interval with six lags. I checked it against 10,000 paired bootstrap samples drawn in 12-month blocks. Both intervals include zero.</p>
+        <p>For each month I subtracted the original portfolio’s net return from the filtered portfolio’s net return. Comparing the same month removes the problem of one strategy facing a different market period. I then averaged the 132 differences. Because consecutive observations can be correlated, I used statsmodels to calculate a Newey–West interval with six lags. I checked it against 10,000 paired bootstrap samples drawn in 12-month blocks. The blocks preserve runs of good or bad months that shuffling individual months would break up. Both intervals include zero, so the sample is consistent with a gain or a loss. That leaves the size and direction of the effect uncertain.</p>
         <div class="stats">
           <div><strong>−12.54 to +10.97 bp</strong>95% Newey–West interval for the monthly gap</div>
           <div><strong>−11.92 to +9.94 bp</strong>95% block bootstrap interval for the same gap</div>
@@ -232,7 +258,8 @@ n = (1 - fee) * (1 + g) - 1</code></pre>
         <div class="study-links"><a href="https://github.com/kianabbasi/equity_research/blob/main/report/summary.csv">Source results ↗</a></div>
         <details class="technical" id="risk"><summary>Risk model extension · Forecasting tracking error with CVXPY</summary>
         <p>I also tested whether a more stable covariance estimate could improve forecasts of tracking error, the volatility of a portfolio’s return relative to its benchmark.</p>
-        <p>I used CVXPY to minimize the variance of returns relative to an equal-weight benchmark. Each industry could receive up to 10% of the portfolio. The optimizer had to preserve at least half the top-ten portfolio’s score advantage over equal weighting. I also tested a 20% cap on one-way turnover.</p>
+        <p>Instead of choosing ten winners outright, I let CVXPY solve for the share to invest in each industry. The objective was to minimize the variance of returns relative to an equal-weight benchmark. Each industry could receive up to 10% of the portfolio. The optimizer had to preserve at least half the top-ten portfolio’s score advantage over equal weighting. I also tested a 20% cap on one-way turnover.</p>
+        <p>The key input was a covariance matrix, a table describing how industries move together. Two industries can each be volatile but partly offset one another if they tend to move in opposite directions. The optimizer uses those relationships to estimate how much a proposed mix could deviate from the benchmark.</p>
         <p>I used 60 months of trailing returns and compared the sample covariance matrix with scikit-learn’s <code>LedoitWolf</code> estimator. It reduces the influence of noisy estimates by pulling the matrix toward a scaled identity matrix. Both approaches underestimated tracking error.</p>
         <figure class="evidence-figure">
           <a href="../assets/equity-covariance.svg"><img loading="lazy" src="../assets/equity-covariance.svg" alt="Sample covariance predicted 1.33% annual tracking error versus 2.73% realized. Ledoit–Wolf predicted 1.69% versus 2.52% realized."></a>
